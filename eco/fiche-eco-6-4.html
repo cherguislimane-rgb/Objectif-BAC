@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Éco 6.4 — Les politiques sociales</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--card-border:#f0eeea;--eco:#5B2C6F;--eco-light:#F3E8F9;--eco-accent:#AF7AC5;--eco-glass:rgba(91,44,111,.06);--text:#2D2D2D;--text-muted:#6B7280;--success:#34D399;--success-bg:#D1FAE5;--success-text:#065F46;--warning:#FBBF24;--warning-bg:#FEF3C7;--warning-text:#92400E;--danger:#F87171;--danger-bg:#FEE2E2;--danger-text:#991B1B;--info-bg:#E8DAEF;--info-text:#5B2C6F;--shadow:0 2px 16px rgba(91,44,111,.08);--radius:16px;--sit-bg1:#FEF9E7;--sit-bg2:#FEF3C7;--sit-text:#78350F;--sit-strong:#92400E;--sit-border:#F59E0B40}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#22223b;--card-border:#333355;--eco-light:#2d1f3d;--eco-glass:rgba(175,122,197,.12);--text:#e0e0e0;--text-muted:#9ca3af;--shadow:0 2px 16px rgba(0,0,0,.3);--sit-bg1:#2d2615;--sit-bg2:#3d3320;--sit-text:#e8d5a0;--sit-strong:#f0c050;--sit-border:#f59e0b30;--info-bg:#3d2d4d;--info-text:#d4a5e8;--success-bg:#1a3d2a;--success-text:#6ee7a0;--warning-bg:#3d3320;--warning-text:#fcd34d;--danger-bg:#3d1a1a;--danger-text:#fca5a5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+.header{background:var(--eco);padding:20px 24px 24px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:60px;background:var(--bg);border-radius:50% 50% 0 0;transition:background .3s}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;color:var(--eco-accent);letter-spacing:.5px;text-transform:uppercase}
+.header h1{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;color:#fff;line-height:1.2;margin-bottom:4px}
+.header .theme-ref{color:var(--eco-accent);font-size:14px;font-weight:500}
+.theme-toggle{background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:#fff;font-size:20px}
+.theme-toggle:hover{background:rgba(255,255,255,.25)}
+.mode-bar{display:flex;gap:8px;padding:12px 16px 0;max-width:600px;margin:0 auto}
+.mode-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .2s;text-align:center}
+.mode-btn.active{background:var(--eco);color:#fff;border-color:var(--eco)}
+.content{padding:12px 16px 100px;max-width:600px;margin:0 auto}
+.zone{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;animation:slideUp .5s ease-out both;transition:background .3s,box-shadow .3s}
+.zone:nth-child(1){animation-delay:.1s}.zone:nth-child(2){animation-delay:.15s}.zone:nth-child(3){animation-delay:.2s}.zone:nth-child(4){animation-delay:.25s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.zone-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--card-border)}
+.zone-number{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.zone-number.z1{background:var(--warning-bg);color:var(--warning-text)}.zone-number.z2{background:var(--eco-light);color:var(--eco)}.zone-number.z3{background:var(--success-bg);color:var(--success-text)}.zone-number.z4{background:var(--info-bg);color:var(--info-text)}
+.zone-title{font-weight:700;font-size:16px}.zone-subtitle{font-size:12px;color:var(--text-muted);font-weight:500}
+.zone-body{padding:20px}
+.situation-box{background:linear-gradient(135deg,var(--sit-bg1),var(--sit-bg2));border-radius:12px;padding:20px}
+.doc-extract{font-size:14px;line-height:1.8;color:var(--sit-text);font-style:italic;padding:0 4px}
+.doc-extract strong{font-style:normal;color:var(--sit-strong)}
+.doc-source-tag{display:inline-flex;align-items:center;gap:6px;background:var(--eco);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:12px}
+.mini-doc{margin-top:16px;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden}
+.mini-doc-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--eco-glass);font-size:12px;font-weight:700;color:var(--eco);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--card-border)}
+.mini-doc-body{padding:14px 16px}
+.doc-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc-data-item{background:var(--eco-glass);border-radius:8px;padding:10px 12px;text-align:center}
+.doc-data-value{font-size:20px;font-weight:800;color:var(--eco);font-family:'Playfair Display',serif}
+.doc-data-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px}
+.mini-doc-source{font-size:11px;color:var(--text-muted);text-align:right;margin-top:8px;font-style:italic}
+.doc-question-box{margin-top:16px;padding:14px 16px;background:var(--eco-glass);border-radius:10px;border:1.5px solid var(--eco-accent)}
+.doc-question-box .q-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--eco);letter-spacing:.4px;margin-bottom:4px}
+.doc-question-box .q-text{font-weight:700;font-size:15px;color:var(--eco);line-height:1.5}
+.notions-grid{display:flex;flex-direction:column;gap:10px}
+.notion-card{border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s ease;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--card)}
+.notion-card:hover{border-color:var(--eco-accent);box-shadow:0 2px 12px rgba(175,122,197,.15)}
+.notion-card.open{border-color:var(--eco-accent);background:var(--eco-light)}
+.notion-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.notion-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--eco)}
+.notion-icon{width:32px;height:32px;border-radius:8px;background:var(--eco-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notion-card.open .notion-icon{background:var(--eco)}.notion-card.open .notion-icon span{filter:brightness(10)}
+.notion-chevron{transition:transform .3s ease;color:var(--text-muted)}.notion-card.open .notion-chevron{transform:rotate(180deg);color:var(--eco)}
+.notion-def{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 16px}
+.notion-card.open .notion-def{max-height:2500px;padding:0 16px 16px}
+.n-def-simple{font-size:15px;font-weight:600;color:var(--eco);margin-bottom:10px;padding:10px 14px;background:var(--eco-glass);border-radius:10px;border-left:4px solid var(--eco);line-height:1.5}
+.n-detail{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:14px;margin:10px 0;font-size:13.5px;line-height:1.7}
+.n-detail-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco);margin-bottom:8px}
+.n-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.n-step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--eco);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}.n-step-text{font-size:13.5px;line-height:1.6}
+.n-retenir{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--warning-bg),#fef6d5);border-radius:10px;font-size:13px;line-height:1.6;color:var(--warning-text);border-left:4px solid var(--warning)}
+.n-retenir::before{content:'🧠 À retenir — ';font-weight:700}
+[data-theme="dark"] .n-retenir{background:linear-gradient(135deg,#3d3320,#3a3015)}
+.n-example{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--success-bg),#e8faf0);border-radius:10px;font-size:13px;line-height:1.6;color:var(--success-text);border-left:4px solid var(--success)}
+.n-example::before{content:'🔎 Exemple concret — ';font-weight:700}
+[data-theme="dark"] .n-example{background:linear-gradient(135deg,#1a3d2a,#1f4030)}
+.n-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.n-kw{display:inline-flex;flex-direction:column;background:var(--eco);color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;line-height:1.3}
+.n-kw-term{font-weight:700}.n-kw-def{font-weight:400;opacity:.85;font-size:10px}
+.notion-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.nc-col{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.nc-col.gen{background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border:1px solid #AED6F1}
+.nc-col.prov{background:linear-gradient(135deg,var(--eco-light),#E8DAEF);border:1px solid var(--eco-accent)}
+[data-theme="dark"] .nc-col.gen{background:linear-gradient(135deg,#1a2e3d,#1f3347);border-color:#2c5f7a}
+[data-theme="dark"] .nc-col.prov{background:linear-gradient(135deg,#2d1f3d,#3a2552);border-color:#7d3c98}
+.nc-title{text-align:center;font-size:13px;font-weight:700}
+.nc-col.gen .nc-title{color:#1A5276}[data-theme="dark"] .nc-col.gen .nc-title{color:#85C1E9}
+.nc-col.prov .nc-title{color:var(--eco)}[data-theme="dark"] .nc-col.prov .nc-title{color:var(--eco-accent)}
+.nc-item{font-size:12px;line-height:1.4;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}.nc-item:first-of-type{border-top:none}
+.n-schema{margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--card-border)}
+.n-schema-title{background:var(--eco-glass);padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco)}
+.n-schema-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.n-schema-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;color:var(--text)}
+.n-schema-row strong{color:var(--eco);font-weight:700}
+.n-arr{color:var(--eco-accent);font-weight:700;font-size:15px}
+.flashcard-mode{display:none}
+.fc-container{position:relative;min-height:280px;perspective:1000px}
+.fc-card{width:100%;min-height:260px;border-radius:16px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;min-height:260px;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--eco),#7D3C98);color:#fff}
+.fc-back{background:var(--card);border:2px solid var(--eco-accent);transform:rotateY(180deg);color:var(--text);justify-content:flex-start;align-items:flex-start;text-align:left;overflow-y:auto;max-height:400px}
+.fc-num{font-size:12px;opacity:.7;margin-bottom:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.fc-front h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-bottom:12px}
+.fc-tap{font-size:13px;opacity:.6;margin-top:16px}
+.fc-back p{font-size:14px;line-height:1.7;margin-bottom:12px}
+.fc-exemple{font-size:13px;background:var(--eco-glass);border-radius:8px;padding:10px 12px;line-height:1.6;width:100%}
+.fc-rating{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.fc-rate{padding:10px 18px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.fc-rate:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fc-rate.green:hover{border-color:var(--success);background:var(--success-bg)}
+.fc-rate.yellow:hover{border-color:var(--warning);background:var(--warning-bg)}
+.fc-rate.red:hover{border-color:var(--danger);background:var(--danger-bg)}
+.fc-score-bar{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fc-score-tag{padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.fc-nav-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--card-border);background:var(--card);font-size:18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.fc-nav-btn:hover{border-color:var(--eco);background:var(--eco-light)}
+.fc-counter{font-size:14px;font-weight:600;color:var(--text-muted)}
+.analyse-step{border:1.5px solid var(--card-border);border-radius:12px;margin-bottom:16px;overflow:hidden;transition:border-color .3s}
+.analyse-step.completed{border-color:var(--success)}
+.analyse-step-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--eco-glass)}
+.analyse-step-num{width:30px;height:30px;border-radius:50%;background:var(--eco);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.analyse-step-label{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.analyse-step-title{font-weight:700;font-size:14px;color:var(--eco)}
+.analyse-step-body{padding:16px}
+.analyse-q{font-weight:600;font-size:14px;line-height:1.5;margin-bottom:4px}
+.q-ref{display:inline-block;background:var(--eco);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.analyse-q-sub{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+.analyse-multi-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--card-border);border-radius:10px;margin-bottom:8px;font-size:13px;line-height:1.5;cursor:pointer;transition:all .2s;user-select:none}
+.analyse-multi-opt:hover{border-color:var(--eco-accent);background:var(--eco-glass)}
+.analyse-multi-opt.selected{border-color:var(--eco);background:var(--eco-light)}
+.analyse-multi-opt.locked{pointer-events:none;cursor:default}
+.analyse-multi-opt.good{border-color:var(--success);background:var(--success-bg);color:var(--success-text)}
+.analyse-multi-opt.bad{border-color:var(--danger);background:var(--danger-bg);color:var(--danger-text);text-decoration:line-through;opacity:.7}
+.analyse-multi-opt.missed{border-color:var(--warning);background:var(--warning-bg);color:var(--warning-text)}
+.check-box{width:20px;height:20px;border:2px solid var(--card-border);border-radius:6px;flex-shrink:0;margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.analyse-multi-opt.selected .check-box{background:var(--eco);border-color:var(--eco)}
+.analyse-multi-opt.selected .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.good .check-box{background:var(--success);border-color:var(--success)}.analyse-multi-opt.good .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.bad .check-box{background:var(--danger);border-color:var(--danger)}.analyse-multi-opt.bad .check-box::after{content:'✗';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.missed .check-box{background:var(--warning);border-color:var(--warning)}.analyse-multi-opt.missed .check-box::after{content:'!';color:#fff;font-size:12px;font-weight:700}
+.analyse-validate{width:100%;padding:12px;border-radius:10px;background:var(--eco);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:opacity .2s}
+.analyse-validate:disabled{opacity:.4;cursor:not-allowed}
+.analyse-feedback{display:none;padding:14px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.6}
+.analyse-feedback.show{display:block}
+.analyse-feedback.good{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success)}
+.analyse-feedback.bad{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger)}
+.analyse-feedback.partial{background:var(--warning-bg);color:var(--warning-text);border:1px solid var(--warning)}
+.piege-box{display:none;margin-top:12px;padding:12px 14px;background:linear-gradient(135deg,var(--danger-bg),#fde8e8);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--danger-text);border-left:4px solid var(--danger)}
+[data-theme="dark"] .piege-box{background:linear-gradient(135deg,#3d1a1a,#3a1515)}
+.cap-tracker{margin-top:8px}.cap-unlocked{font-size:12px;font-weight:600;color:var(--success-text);background:var(--success-bg);padding:6px 12px;border-radius:8px;display:inline-block}
+.cap-progress{margin-bottom:16px;padding:12px 16px;background:var(--eco-glass);border-radius:10px;display:flex;align-items:center;gap:12px}
+.cap-progress-label{font-size:12px;font-weight:700;color:var(--eco);white-space:nowrap}
+.cap-progress-bar{flex:1;height:8px;background:var(--card-border);border-radius:4px;overflow:hidden}
+.cap-progress-fill{height:100%;background:var(--success);border-radius:4px;transition:width .5s ease;width:0}
+#analyseFinal{display:none;margin-top:16px;padding:20px;background:var(--eco-glass);border-radius:12px;text-align:center}
+.cap-line{font-size:13px;padding:4px 0;text-align:left}.cap-line.ok{color:var(--success-text)}.cap-line.fail{color:var(--danger-text)}
+.synthese-hint{font-size:13px;color:var(--text-muted);margin-bottom:16px;font-style:italic}
+.synthese-text{font-size:14.5px;line-height:2.4}
+.trou-input{border:none;border-bottom:2px dashed var(--eco-accent);background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--eco);width:180px;padding:2px 4px;outline:none;transition:border-color .2s}
+.trou-input:focus{border-color:var(--eco)}
+.trou-input.correct-trou{border-color:var(--success);color:var(--success-text);background:var(--success-bg);border-radius:4px}
+.trou-input.wrong-trou{border-color:var(--danger);color:var(--danger-text);background:var(--danger-bg);border-radius:4px}
+.trou-correction{font-size:12px;font-weight:700;color:var(--success-text);display:none;margin-left:4px}
+.trou-correction.show{display:inline}
+.synthese-actions{display:flex;gap:10px;margin-top:20px}
+.synth-btn{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.synth-validate{background:var(--eco);color:#fff;border-color:var(--eco)}
+.synthese-score{margin-top:16px}
+.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--card-border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.nav-btn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
+.nav-btn:hover{border-color:var(--eco);color:var(--eco)}
+.nav-counter{font-size:12px;color:var(--text-muted);font-weight:600}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti-piece{position:absolute;top:-10px;border-radius:3px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-badge">📘 Économie</div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+  <h1>Les politiques sociales</h1>
+  <div class="theme-ref">Thème 6 · Sous-thème 6.4</div>
+</div>
+
+<div style="max-width:600px;margin:8px auto 0;padding:0 24px;font-size:12px;color:var(--text-muted)"><a href="../index.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Accueil</a> › <a href="../eco.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Économie</a> › <a href="../eco.html#theme6" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Thème 6</a> › <strong>6.4</strong></div>
+<div class="mode-bar">
+  <button class="mode-btn active" id="modeFicheBtn" onclick="setMode('fiche')">📝 Fiche</button>
+  <button class="mode-btn" id="modeFlashBtn" onclick="setMode('flash')">🃏 Flashcards</button>
+</div>
+
+<div class="content" id="ficheMode">
+
+<!-- ═══ ZONE 1 — SITUATION RÉELLE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z1">1</div><div><div class="zone-title">Document</div><div class="zone-subtitle">DREES — La protection sociale en France en 2024</div></div></div>
+  <div class="zone-body"><div class="situation-box">
+    <div class="doc-source-tag">📰 DREES — Édition 2025</div>
+    <div class="doc-extract">
+      En 2024, les <strong>prestations de protection sociale</strong> atteignent <strong>932,5 milliards d'euros</strong> en France, en hausse de 4,8 % par rapport à 2023. Elles représentent <strong>31,9 % du PIB</strong>, soit <strong>13 650 euros par habitant</strong>.<br><br>
+      Les <strong>risques vieillesse-survie</strong> (retraites) et <strong>santé</strong> représentent <strong>80 % des dépenses</strong>. La France reste le pays de l'UE-27 qui consacre la <strong>plus grande part de son PIB</strong> à la protection sociale.<br><br>
+      Le financement repose sur les <strong>cotisations sociales</strong> (+4,6 %) et les <strong>impôts et taxes affectés</strong> (+3,5 %), mais les ressources progressent moins vite que les dépenses.
+    </div>
+    <div style="text-align:right;font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic">D'après DREES, « La protection sociale en France et en Europe en 2024 », décembre 2025</div>
+
+    <div class="mini-doc">
+      <div class="mini-doc-header">📊 Document 2 — Répartition des prestations sociales (2024)</div>
+      <div class="mini-doc-body">
+        <div class="doc-data" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="doc-data-item"><div class="doc-data-value">932,5 Md€</div><div class="doc-data-label">Prestations sociales totales</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">31,9 %</div><div class="doc-data-label">Part dans le PIB</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">13 650 €</div><div class="doc-data-label">Par habitant / an</div></div>
+        </div>
+        <div class="doc-data" style="margin-top:10px">
+          <div class="doc-data-item"><div class="doc-data-value">45 %</div><div class="doc-data-label">Vieillesse-survie (retraites)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">35 %</div><div class="doc-data-label">Santé (maladie, invalidité)</div></div>
+        </div>
+        <div class="mini-doc-source">Source : DREES, Comptes de la protection sociale 2024 ; INSEE</div>
+      </div>
+    </div>
+
+    <div class="doc-question-box">
+      <div class="q-label">Question d'analyse</div>
+      <div class="q-text">❓ Comment la protection sociale permet-elle de réduire les inégalités ? Quelle différence entre une logique d'assurance et une logique d'assistance ?</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 2 — NOTIONS ULTRA-CLAIRES ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z2">2</div><div><div class="zone-title">Les notions à connaître</div><div class="zone-subtitle">7 notions — touche pour développer</div></div></div>
+  <div class="zone-body"><div class="notions-grid">
+
+    <!-- N1 — Les inégalités socioéconomiques -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📊</span></div>Les inégalités socioéconomiques</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Les inégalités socioéconomiques désignent les différences d'accès aux ressources (revenus, patrimoine, éducation, santé) entre les individus ou les groupes sociaux. Elles justifient l'intervention de l'État par la redistribution.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les différents types d'inégalités</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Inégalités de revenus</strong> → écart entre hauts et bas salaires, entre revenus du travail et du capital</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Inégalités de patrimoine</strong> → écart de richesse accumulée (immobilier, épargne, placements)</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>Inégalités sociales</strong> → accès inégal à la santé, à l'éducation, au logement, à la culture</div></div>
+        </div>
+        <div class="n-retenir">Les inégalités justifient l'intervention de l'État via la <strong>redistribution</strong>. Sans politique sociale, les écarts de revenus et de conditions de vie seraient bien plus importants.</div>
+        <div class="n-example">En France, les 10 % les plus riches détiennent environ 50 % du patrimoine total. La protection sociale réduit ces écarts en transférant des ressources vers les plus modestes.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Inégalités de revenus</span><span class="n-kw-def">écart entre hauts et bas revenus</span></div><div class="n-kw"><span class="n-kw-term">Inégalités de patrimoine</span><span class="n-kw-def">écart de richesse accumulée</span></div><div class="n-kw"><span class="n-kw-term">Redistribution</span><span class="n-kw-def">transfert de ressources pour réduire les inégalités</span></div></div>
+      </div>
+    </div>
+
+    <!-- N2 — Redistribution horizontale et verticale -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🔄</span></div>Redistribution horizontale et verticale</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La redistribution peut prendre deux formes : horizontale (couvrir les risques sociaux sans condition de revenus) et verticale (réduire les inégalités entre riches et pauvres).</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">↔️ Redistribution horizontale</div>
+            <div class="nc-item"><strong>Objectif :</strong> protéger contre les risques sociaux</div>
+            <div class="nc-item"><strong>Logique :</strong> des bien-portants vers les malades, des actifs vers les retraités</div>
+            <div class="nc-item"><strong>Condition :</strong> avoir cotisé (assurance)</div>
+            <div class="nc-item"><strong>Exemples :</strong> remboursements maladie, retraites, allocations chômage</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">↕️ Redistribution verticale</div>
+            <div class="nc-item"><strong>Objectif :</strong> réduire les inégalités de revenus</div>
+            <div class="nc-item"><strong>Logique :</strong> des plus riches vers les plus pauvres</div>
+            <div class="nc-item"><strong>Condition :</strong> être en situation de besoin</div>
+            <div class="nc-item"><strong>Exemples :</strong> RSA, prime d'activité, impôt progressif</div>
+          </div>
+        </div>
+        <div class="n-retenir"><strong>Horizontale</strong> = transfert entre personnes exposées à des risques différents (actifs → retraités, bien-portants → malades). <strong>Verticale</strong> = transfert des riches vers les pauvres pour réduire les écarts de revenus.</div>
+        <div class="n-example">Quand un salarié touche des indemnités chômage après un licenciement, c'est de la redistribution horizontale (couverture d'un risque). Quand un foyer modeste reçoit le RSA financé par l'impôt, c'est de la redistribution verticale (réduction des inégalités).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Redistribution horizontale</span><span class="n-kw-def">couverture des risques sociaux</span></div><div class="n-kw"><span class="n-kw-term">Redistribution verticale</span><span class="n-kw-def">réduction des inégalités riches/pauvres</span></div></div>
+      </div>
+    </div>
+
+    <!-- N3 — La protection sociale -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🛡️</span></div>La protection sociale</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La protection sociale est l'ensemble des mécanismes collectifs qui protègent les individus contre les risques sociaux. En France, elle représente 932,5 milliards d'euros en 2024 (31,9 % du PIB).</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les 6 principaux risques sociaux couverts</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Vieillesse-survie</strong> → retraites, pensions de réversion (45 % des dépenses)</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Maladie-invalidité</strong> → remboursements de soins, arrêts maladie (35 % des dépenses)</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>Famille</strong> → allocations familiales, congé parental, crèches</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Emploi-chômage</strong> → allocations chômage (ARE), formation professionnelle</div></div>
+          <div class="n-step"><div class="n-step-num">5</div><div class="n-step-text"><strong>Logement</strong> → APL, ALS, aide au logement</div></div>
+          <div class="n-step"><div class="n-step-num">6</div><div class="n-step-text"><strong>Pauvreté-exclusion</strong> → RSA, prime d'activité, hébergement d'urgence</div></div>
+        </div>
+        <div class="n-schema">
+          <div class="n-schema-title">Deux types de prestations</div>
+          <div class="n-schema-body">
+            <div class="n-schema-row"><strong>Prestations pécuniaires</strong> (en argent) <span class="n-arr">→</span> retraite, allocations chômage, RSA, APL</div>
+            <div class="n-schema-row"><strong>Prestations en nature</strong> (services) <span class="n-arr">→</span> remboursements de soins, crèches, hébergement</div>
+          </div>
+        </div>
+        <div class="n-retenir">La protection sociale couvre <strong>6 risques</strong>. Les retraites et la santé représentent à eux seuls <strong>80 %</strong> des dépenses. La France est le <strong>1er pays de l'UE</strong> en part du PIB consacrée à la protection sociale.</div>
+        <div class="n-example">En 2024, la protection sociale représente 13 650 € par habitant et par an en France, soit plus de 1 100 € par mois en moyenne. Les retraites seules pèsent 45 % du total.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Protection sociale</span><span class="n-kw-def">mécanismes collectifs contre les risques sociaux</span></div><div class="n-kw"><span class="n-kw-term">Risque social</span><span class="n-kw-def">événement qui réduit les ressources d'un individu</span></div><div class="n-kw"><span class="n-kw-term">Prestation sociale</span><span class="n-kw-def">versement en argent ou en nature</span></div></div>
+      </div>
+    </div>
+
+    <!-- N4 — Logique d'assurance et logique d'assistance -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>⚖️</span></div>Assurance et assistance</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La protection sociale repose sur deux logiques complémentaires : l'assurance (cotiser pour être couvert) et l'assistance (aider ceux qui sont dans le besoin, sans condition de cotisation).</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">🔒 Logique d'assurance</div>
+            <div class="nc-item"><strong>Principe :</strong> on cotise pour se protéger contre un risque</div>
+            <div class="nc-item"><strong>Condition :</strong> avoir cotisé suffisamment</div>
+            <div class="nc-item"><strong>Financement :</strong> cotisations sociales</div>
+            <div class="nc-item"><strong>Exemples :</strong> retraites, chômage, maladie</div>
+            <div class="nc-item"><strong>Référence :</strong> modèle bismarckien (1883)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">🤝 Logique d'assistance</div>
+            <div class="nc-item"><strong>Principe :</strong> la collectivité aide ceux qui en ont besoin</div>
+            <div class="nc-item"><strong>Condition :</strong> être en situation de besoin (sous condition de ressources)</div>
+            <div class="nc-item"><strong>Financement :</strong> impôts</div>
+            <div class="nc-item"><strong>Exemples :</strong> RSA, CMU-C, hébergement d'urgence</div>
+            <div class="nc-item"><strong>Référence :</strong> modèle beveridgien (1942)</div>
+          </div>
+        </div>
+        <div class="n-retenir"><strong>Assurance</strong> = j'ai cotisé, j'ai droit (contributif). <strong>Assistance</strong> = je suis dans le besoin, la collectivité m'aide (non contributif). La France <strong>combine les deux</strong> logiques.</div>
+        <div class="n-example">Un salarié licencié touche le chômage parce qu'il a cotisé → logique d'assurance. Une personne sans emploi ni droits au chômage touche le RSA → logique d'assistance (financé par l'impôt, sans cotisation préalable).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Assurance</span><span class="n-kw-def">cotiser pour être couvert (contributif)</span></div><div class="n-kw"><span class="n-kw-term">Assistance</span><span class="n-kw-def">aide sans cotisation, sous condition de ressources</span></div><div class="n-kw"><span class="n-kw-term">Bismarckien</span><span class="n-kw-def">modèle fondé sur les cotisations (Allemagne 1883)</span></div><div class="n-kw"><span class="n-kw-term">Beveridgien</span><span class="n-kw-def">modèle universel financé par l'impôt (UK 1942)</span></div></div>
+      </div>
+    </div>
+
+    <!-- N5 — Impôts et cotisations sociales -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>💶</span></div>Impôts et cotisations sociales</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La protection sociale est financée par deux sources principales : les cotisations sociales (prélevées sur les salaires) et les impôts (prélevés sur les revenus ou la consommation). Ensemble, ils forment les prélèvements obligatoires.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">💳 Cotisations sociales</div>
+            <div class="nc-item"><strong>Qui paie :</strong> employeurs + salariés</div>
+            <div class="nc-item"><strong>Base :</strong> prélevées sur le salaire brut</div>
+            <div class="nc-item"><strong>Logique :</strong> assurance (ouvrent des droits)</div>
+            <div class="nc-item"><strong>Financement :</strong> retraites, chômage, maladie</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">🏛️ Impôts et taxes</div>
+            <div class="nc-item"><strong>Qui paie :</strong> tous les contribuables</div>
+            <div class="nc-item"><strong>Base :</strong> revenus (IR) ou consommation (TVA)</div>
+            <div class="nc-item"><strong>Logique :</strong> solidarité nationale</div>
+            <div class="nc-item"><strong>Financement :</strong> RSA, CMU-C, CSG</div>
+          </div>
+        </div>
+        <div class="n-retenir"><strong>Cotisations</strong> = prélevées sur les salaires, ouvrent des droits (assurance). <strong>Impôts</strong> = prélevés sur les revenus/consommation, financent la solidarité (assistance). La <strong>CSG</strong> est un impôt affecté à la protection sociale.</div>
+        <div class="n-example">Sur un salaire brut de 2 500 €, environ 500 € de cotisations salariales sont prélevés (retraite, maladie, chômage). L'employeur verse en plus environ 1 000 € de cotisations patronales. Le salarié paie aussi la CSG (9,2 %) sur ses revenus.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Cotisations sociales</span><span class="n-kw-def">prélèvements sur le salaire brut</span></div><div class="n-kw"><span class="n-kw-term">CSG</span><span class="n-kw-def">Contribution Sociale Généralisée (impôt)</span></div><div class="n-kw"><span class="n-kw-term">Prélèvements obligatoires</span><span class="n-kw-def">cotisations + impôts + taxes</span></div></div>
+      </div>
+    </div>
+
+    <!-- N6 — La progressivité des prélèvements -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📈</span></div>La progressivité des prélèvements</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Un prélèvement est progressif lorsque son taux augmente avec le revenu : plus on gagne, plus le taux est élevé. C'est un outil de redistribution verticale.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">📈 Impôt progressif</div>
+            <div class="nc-item"><strong>Principe :</strong> le taux augmente avec le revenu</div>
+            <div class="nc-item"><strong>Exemple :</strong> impôt sur le revenu (IR) → barème par tranches de 0 % à 45 %</div>
+            <div class="nc-item"><strong>Effet :</strong> réduit les inégalités (redistribution verticale)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">➡️ Impôt proportionnel</div>
+            <div class="nc-item"><strong>Principe :</strong> le taux est fixe, quel que soit le revenu</div>
+            <div class="nc-item"><strong>Exemple :</strong> TVA (20 %), CSG (9,2 %)</div>
+            <div class="nc-item"><strong>Effet :</strong> pèse proportionnellement plus sur les bas revenus</div>
+          </div>
+        </div>
+        <div class="n-retenir">L'<strong>impôt sur le revenu</strong> est progressif (barème par tranches). La <strong>TVA</strong> et la <strong>CSG</strong> sont proportionnelles (taux fixe). Un impôt progressif réduit davantage les inégalités car il prélève plus aux riches.</div>
+        <div class="n-example">Un foyer gagnant 20 000 € paie 0 % d'IR (sous le seuil). Un foyer gagnant 100 000 € paie un taux effectif d'environ 20-25 %. En revanche, tous paient 20 % de TVA au supermarché, quel que soit leur revenu.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Progressif</span><span class="n-kw-def">taux qui augmente avec le revenu</span></div><div class="n-kw"><span class="n-kw-term">Proportionnel</span><span class="n-kw-def">taux fixe quel que soit le revenu</span></div><div class="n-kw"><span class="n-kw-term">Barème par tranches</span><span class="n-kw-def">système de l'IR : 0 %, 11 %, 30 %, 41 %, 45 %</span></div></div>
+      </div>
+    </div>
+
+    <!-- N7 — Le débat sur l'efficacité -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>💬</span></div>Débat sur l'efficacité des politiques sociales</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">L'efficacité des politiques sociales est discutée. Le débat porte sur le financement (soutenabilité) et la capacité à atteindre les objectifs (réduction des inégalités, couverture des risques).</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">✅ Arguments favorables</div>
+            <div class="nc-item">Réduit fortement les inégalités de revenus</div>
+            <div class="nc-item">Protège contre les accidents de la vie</div>
+            <div class="nc-item">Stabilise la consommation en crise (amortisseur social)</div>
+            <div class="nc-item">Garantit un revenu minimum (RSA)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">⚠️ Limites et critiques</div>
+            <div class="nc-item">Coût croissant (vieillissement, santé)</div>
+            <div class="nc-item">Risque de « trappes à inactivité »</div>
+            <div class="nc-item">Financement qui pèse sur la compétitivité (coût du travail)</div>
+            <div class="nc-item">Non-recours : des bénéficiaires ne réclament pas leurs droits</div>
+          </div>
+        </div>
+        <div class="n-retenir">La protection sociale est un puissant outil de réduction des inégalités, mais son financement est mis sous pression par le <strong>vieillissement</strong> de la population et la <strong>hausse des dépenses de santé</strong>. Le débat oppose efficacité sociale et soutenabilité financière.</div>
+        <div class="n-example">En 2024, les dépenses de protection sociale (932,5 Md€) augmentent de 4,8 %, plus vite que les recettes (+3,9 %). Cet écart creuse le déficit de la Sécurité sociale et relance le débat sur la soutenabilité du modèle.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Trappe à inactivité</span><span class="n-kw-def">risque que les aides découragent la reprise d'emploi</span></div><div class="n-kw"><span class="n-kw-term">Non-recours</span><span class="n-kw-def">ne pas réclamer une prestation à laquelle on a droit</span></div><div class="n-kw"><span class="n-kw-term">Soutenabilité</span><span class="n-kw-def">capacité à financer durablement le système</span></div></div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 3 — ANALYSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z3">3</div><div><div class="zone-title">Acquérir les capacités</div><div class="zone-subtitle">5 questions — mobilise tes connaissances sur les données DREES</div></div></div>
+  <div class="zone-body">
+
+    <div class="cap-progress"><div class="cap-progress-label" id="capPct">0 / 5</div><div class="cap-progress-bar"><div class="cap-progress-fill" id="capBar"></div></div></div>
+
+    <div class="analyse-step" data-step="a1" data-cap="Désigner les objectifs des politiques sociales">
+      <div class="analyse-step-header"><div class="analyse-step-num">1</div><div><div class="analyse-step-label">Objectifs</div><div class="analyse-step-title">Pourquoi une protection sociale ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes concernant les objectifs de la protection sociale ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La protection sociale vise à protéger les individus contre les risques sociaux (maladie, chômage, vieillesse)</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>La protection sociale a pour seul objectif de verser un revenu minimum aux plus pauvres</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>La protection sociale permet de réduire les inégalités socioéconomiques par la redistribution</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>En 2024, la France consacre 31,9 % de son PIB à la protection sociale, le plus haut niveau de l'UE</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! La protection sociale a un <strong>double objectif</strong> : couvrir les <strong>risques sociaux</strong> (redistribution horizontale) et <strong>réduire les inégalités</strong> (redistribution verticale). La France y consacre 31,9 % du PIB." data-partial="Attention : la protection sociale ne se limite pas à un revenu minimum. Elle couvre <strong>6 risques sociaux</strong> (maladie, vieillesse, famille, emploi, logement, pauvreté) et réduit aussi les inégalités." data-bad="Double objectif : 1) couvrir les <strong>risques sociaux</strong> (maladie, chômage, vieillesse…), 2) <strong>réduire les inégalités</strong> par la redistribution. La France y consacre 31,9 % du PIB (1er rang UE)."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> La protection sociale ne se limite <strong>pas</strong> à l'assistance aux plus pauvres. Elle couvre aussi les risques de tous (maladie, retraite, chômage) via la logique d'<strong>assurance</strong>.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a2" data-cap="Énumérer et expliquer les principaux risques sociaux">
+      <div class="analyse-step-header"><div class="analyse-step-num">2</div><div><div class="analyse-step-label">Risques sociaux</div><div class="analyse-step-title">Quels risques sont couverts ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Les risques vieillesse et santé représentent 80 % des dépenses. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,2,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La protection sociale ne couvre que la maladie et le chômage</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Les 6 risques sociaux sont : vieillesse, maladie, famille, emploi, logement, pauvreté-exclusion</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le risque vieillesse-survie (retraites) est le premier poste de dépenses de protection sociale en France (45 %)</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Les prestations sociales peuvent être pécuniaires (en argent) ou en nature (services)</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>6 risques</strong> sont couverts. Les <strong>retraites</strong> représentent le 1er poste (45 %). Les prestations sont versées en <strong>argent</strong> (allocations) ou en <strong>nature</strong> (soins, crèches)." data-partial="Attention : la protection sociale couvre <strong>6 risques</strong>, pas seulement 2 ! Vieillesse (45 %), santé (35 %), puis famille, emploi, logement et pauvreté." data-bad="La protection sociale couvre <strong>6 risques</strong> : vieillesse (45 %), santé (35 %), famille, emploi, logement, pauvreté. Prestations en <strong>argent</strong> ou en <strong>nature</strong>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Ne pas oublier le <strong>logement</strong> (APL) et la <strong>pauvreté-exclusion</strong> (RSA) dans la liste des risques sociaux. Ce ne sont pas uniquement maladie, retraite et chômage.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a3" data-cap="Distinguer redistribution horizontale et verticale">
+      <div class="analyse-step-header"><div class="analyse-step-num">3</div><div><div class="analyse-step-label">Redistribution</div><div class="analyse-step-title">Horizontale ou verticale ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes sur la redistribution ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La redistribution horizontale transfère des ressources des bien-portants vers les malades et des actifs vers les retraités</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>La redistribution horizontale vise à réduire les inégalités entre riches et pauvres</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le RSA est un exemple de redistribution horizontale car il protège contre le risque de pauvreté</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La redistribution verticale utilise l'impôt progressif et les prestations sous condition de ressources pour réduire les écarts de revenus</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Horizontale</strong> = entre exposés à des risques différents (actifs → retraités). <strong>Verticale</strong> = des riches vers les pauvres (impôt progressif, RSA). Le RSA est bien une redistribution <strong>verticale</strong>." data-partial="Attention à la distinction ! <strong>Horizontale</strong> = couverture des risques (actifs → retraités). <strong>Verticale</strong> = réduction des inégalités (riches → pauvres). Le RSA est <strong>vertical</strong>." data-bad="<strong>Horizontale</strong> = couverture des risques entre groupes (actifs/retraités, bien-portants/malades). <strong>Verticale</strong> = transfert riches → pauvres (RSA, impôt progressif)."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Le RSA est de la redistribution <strong>verticale</strong> (des riches vers les pauvres), pas horizontale. Même si la pauvreté est un « risque social », le RSA vise à réduire les <strong>inégalités de revenus</strong>.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a4" data-cap="Distinguer logique d'assurance et logique d'assistance">
+      <div class="analyse-step-header"><div class="analyse-step-num">4</div><div><div class="analyse-step-label">Assurance vs Assistance</div><div class="analyse-step-title">Deux logiques complémentaires</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le financement repose sur les cotisations et les impôts. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>L'assurance sociale est financée par l'impôt et ne nécessite aucune cotisation préalable</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>La logique d'assurance repose sur les cotisations sociales : on cotise pour acquérir des droits (retraite, chômage)</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>La logique d'assistance exige d'avoir cotisé pendant au moins 5 ans pour bénéficier d'aides</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La logique d'assistance est financée par l'impôt et verse des prestations sous condition de ressources, sans cotisation préalable</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Assurance</strong> = cotisations → droits (contributif). <strong>Assistance</strong> = impôt → aides sous condition de ressources (non contributif). La France combine les deux logiques." data-partial="Attention : <strong>assurance</strong> = financée par les cotisations. <strong>Assistance</strong> = financée par l'impôt, SANS condition de cotisation. Ce sont deux logiques distinctes." data-bad="<strong>Assurance</strong> = cotisations → droits (retraite, chômage). <strong>Assistance</strong> = impôt → aide sous condition de ressources, SANS cotisation préalable (RSA, CMU-C)."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> <strong>Assurance</strong> ≠ Assistance. L'assurance exige des cotisations (contributif). L'assistance est universelle pour ceux dans le besoin (non contributif). Ne <strong>jamais</strong> inverser les financements.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a5" data-cap="Caractériser la progressivité des prélèvements obligatoires">
+      <div class="analyse-step-header"><div class="analyse-step-num">5</div><div><div class="analyse-step-label">Progressivité</div><div class="analyse-step-title">Progressif ou proportionnel ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes sur la progressivité des prélèvements ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>L'impôt sur le revenu est progressif : son taux augmente par tranches de 0 % à 45 % selon le revenu</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>La TVA est un impôt progressif car tout le monde la paie au même taux</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Un impôt progressif contribue davantage à la redistribution verticale qu'un impôt proportionnel</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La CSG est un impôt progressif car elle finance la protection sociale</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! L'<strong>IR</strong> est progressif (barème par tranches). La <strong>TVA</strong> et la <strong>CSG</strong> sont proportionnelles (taux fixe). Un impôt progressif est plus <strong>redistributif</strong> car il prélève davantage aux hauts revenus." data-partial="Attention : la TVA (20 %) et la CSG (9,2 %) sont <strong>proportionnelles</strong>, pas progressives. Un taux fixe ≠ progressif. Seul l'IR est progressif (barème par tranches)." data-bad="<strong>Progressif</strong> = taux augmente avec le revenu (IR : 0 % à 45 %). <strong>Proportionnel</strong> = taux fixe (TVA : 20 %, CSG : 9,2 %). Financer la protection sociale ne rend pas un impôt progressif."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Un impôt dont <strong>tout le monde paie le même taux</strong> est <strong>proportionnel</strong>, pas progressif. La TVA à 20 % pèse proportionnellement <strong>plus lourd</strong> sur les bas revenus (ils consomment une plus grande part de leur revenu).</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div id="analyseFinal">
+      <div id="analyseScoreText" style="font-size:18px;font-weight:700;color:var(--eco)"></div>
+      <div id="analyseScoreMsg" style="font-size:14px;color:var(--text-muted);margin:8px 0 12px"></div>
+      <div id="capSummary"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ ZONE 4 — SYNTHÈSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z4">4</div><div><div class="zone-title">Synthèse à trous</div><div class="zone-subtitle">Complète avec le bon vocabulaire</div></div></div>
+  <div class="zone-body">
+    <div class="synthese-hint">💡 Utilise les notions pour retrouver les mots. Pas besoin de majuscule.</div>
+    <div class="synthese-text">
+      La protection sociale vise à couvrir les <input class="trou-input" data-answer="risques sociaux" placeholder="..." style="width:150px"><span class="trou-correction"></span> et à réduire les <input class="trou-input" data-answer="inégalités" placeholder="..." style="width:130px"><span class="trou-correction"></span> socioéconomiques.
+      La redistribution <input class="trou-input" data-answer="horizontale" placeholder="..." style="width:140px"><span class="trou-correction"></span> transfère des ressources des bien-portants vers les malades, tandis que la redistribution <input class="trou-input" data-answer="verticale" placeholder="..." style="width:120px"><span class="trou-correction"></span> réduit les écarts entre riches et pauvres.
+      La logique d'<input class="trou-input" data-answer="assurance" placeholder="..." style="width:130px"><span class="trou-correction"></span> repose sur les cotisations sociales, alors que la logique d'<input class="trou-input" data-answer="assistance" placeholder="..." style="width:130px"><span class="trou-correction"></span> est financée par l'impôt.
+      L'impôt sur le revenu est un impôt <input class="trou-input" data-answer="progressif" placeholder="..." style="width:130px"><span class="trou-correction"></span> dont le taux augmente avec le revenu.
+      En 2024, les prestations sociales atteignent <input class="trou-input" data-answer="932,5" placeholder="..." style="width:80px"><span class="trou-correction"></span> milliards d'euros en France, soit <input class="trou-input" data-answer="31,9" placeholder="..." style="width:70px"><span class="trou-correction"></span> % du PIB.
+    </div>
+    <div class="synthese-actions">
+      <button class="synth-btn synth-validate" onclick="validateSynthese()">✅ Vérifier</button>
+      <button class="synth-btn synth-reset" onclick="resetSynthese()">🔄 Réessayer</button>
+    </div>
+    <div class="synthese-score" id="synthScore"></div>
+  </div>
+</div>
+</div>
+
+<!-- FLASHCARD MODE -->
+<div class="content flashcard-mode" id="flashMode">
+<div class="zone"><div class="zone-body">
+  <div class="fc-container"><div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-face fc-front"><div class="fc-num" id="fcNum"></div><h3 id="fcTitle"></h3><div class="fc-tap">👆 Touche pour retourner</div></div>
+    <div class="fc-face fc-back"><p id="fcDef"></p><div class="fc-exemple" id="fcEx"></div></div>
+  </div></div>
+  <div class="fc-rating"><button class="fc-rate green" onclick="rateCard('green')">✅ Je sais</button><button class="fc-rate yellow" onclick="rateCard('yellow')">🟡 Pas sûr</button><button class="fc-rate red" onclick="rateCard('red')">❌ À revoir</button></div>
+  <div class="fc-score-bar" id="fcScoreBar"></div>
+  <div class="fc-nav"><button class="fc-nav-btn prev" onclick="prevCard()">←</button><span class="fc-counter" id="fcCounter"></span><button class="fc-nav-btn next" onclick="nextCard()">→</button></div>
+</div></div>
+</div>
+
+<div class="nav-bottom">
+  <a class="nav-btn prev" href="fiche-eco-6-3.html">← 6.3</a>
+  <span class="nav-counter">Éco 6.4 / 6.4</span>
+  <a class="nav-btn next" href="../eco.html#theme7">Thème 7 →</a>
+</div>
+<div class="confetti-container" id="confettiBox"></div>
+
+<script>
+const FICHE_ID='eco-6-4';
+const fcData=[
+  {title:"Les inégalités socioéconomiques",def:"Différences d'accès aux ressources entre individus :<br><br>→ <strong>Revenus</strong> : écarts de salaires<br>→ <strong>Patrimoine</strong> : richesse accumulée<br>→ <strong>Sociales</strong> : santé, éducation, logement<br><br>Elles justifient la <strong>redistribution</strong> par l'État.",ex:"Les 10 % les plus riches détiennent environ 50 % du patrimoine total en France."},
+  {title:"Redistribution horizontale vs verticale",def:"<strong>Horizontale</strong> = couverture des risques sociaux<br>→ Actifs → retraités, bien-portants → malades<br>→ Condition : avoir cotisé<br><br><strong>Verticale</strong> = réduction des inégalités<br>→ Riches → pauvres<br>→ Outils : impôt progressif, RSA",ex:"Indemnités chômage = horizontal (risque). RSA = vertical (inégalités de revenus)."},
+  {title:"La protection sociale",def:"Mécanismes collectifs couvrant <strong>6 risques sociaux</strong> :<br><br>1. Vieillesse-survie (45 %)<br>2. Santé (35 %)<br>3. Famille<br>4. Emploi-chômage<br>5. Logement<br>6. Pauvreté-exclusion<br><br><strong>932,5 Md€</strong> en 2024 = 31,9 % du PIB",ex:"13 650 € par habitant/an en France (2024). 1er pays de l'UE en part du PIB."},
+  {title:"Assurance vs Assistance",def:"<strong>Assurance</strong> (bismarckien) :<br>→ Cotisations → droits (contributif)<br>→ Ex : retraites, chômage, maladie<br><br><strong>Assistance</strong> (beveridgien) :<br>→ Impôt → aide sous condition de ressources<br>→ Ex : RSA, CMU-C, hébergement d'urgence<br><br>La France <strong>combine</strong> les deux.",ex:"Salarié licencié → chômage (assurance). Personne sans emploi ni droits → RSA (assistance)."},
+  {title:"Impôts et cotisations sociales",def:"<strong>Cotisations sociales</strong> :<br>→ Prélevées sur le salaire brut<br>→ Employeur + salarié<br>→ Financent : retraite, chômage, maladie<br><br><strong>Impôts et taxes</strong> :<br>→ IR, TVA, CSG<br>→ Financent : RSA, CMU-C, solidarité",ex:"Sur 2 500 € brut : ~500 € de cotisations salariales + ~1 000 € de cotisations patronales."},
+  {title:"Progressivité des prélèvements",def:"<strong>Progressif</strong> = taux augmente avec le revenu<br>→ Impôt sur le revenu : 0 % à 45 %<br>→ Fort effet redistributif<br><br><strong>Proportionnel</strong> = taux fixe<br>→ TVA (20 %), CSG (9,2 %)<br>→ Pèse plus sur les bas revenus",ex:"Foyer à 20 000 € → 0 % d'IR. Foyer à 100 000 € → ~25 % d'IR. Mais tous paient 20 % de TVA."},
+  {title:"Débat sur l'efficacité",def:"<strong>Arguments pour</strong> :<br>→ Réduit les inégalités, protège contre les accidents de la vie, stabilise la consommation en crise<br><br><strong>Limites</strong> :<br>→ Coût croissant (vieillissement), trappes à inactivité, non-recours, poids sur la compétitivité",ex:"2024 : dépenses +4,8 % mais recettes +3,9 % → écart qui creuse le déficit de la Sécurité sociale."}
+];
+let fcIndex=0,fcRatings={};
+function toggleTheme(){const d=document.documentElement,dk=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dk?'light':'dark');document.getElementById('themeBtn').textContent=dk?'🌙':'☀️';try{localStorage.setItem('stmg-theme',dk?'light':'dark')}catch(e){}}
+function setMode(m){document.getElementById('modeFicheBtn').classList.toggle('active',m==='fiche');document.getElementById('modeFlashBtn').classList.toggle('active',m==='flash');document.getElementById('ficheMode').style.display=m==='fiche'?'block':'none';document.getElementById('flashMode').style.display=m==='flash'?'block':'none';if(m==='flash')loadCard()}
+function loadCard(){const c=fcData[fcIndex];document.getElementById('fcNum').textContent=(fcIndex+1)+'/'+fcData.length;document.getElementById('fcTitle').textContent=c.title;document.getElementById('fcDef').innerHTML=c.def;document.getElementById('fcEx').innerHTML='💡 '+c.ex;document.getElementById('fcCounter').textContent=(fcIndex+1)+' / '+fcData.length;document.getElementById('fcCard').classList.remove('flipped');updateFcScore()}
+function flipCard(){document.getElementById('fcCard').classList.toggle('flipped')}
+function nextCard(){fcIndex=(fcIndex+1)%fcData.length;loadCard()}
+function prevCard(){fcIndex=(fcIndex-1+fcData.length)%fcData.length;loadCard()}
+function rateCard(c){fcRatings[fcIndex]=c;try{localStorage.setItem(FICHE_ID+'-fcr',JSON.stringify(fcRatings))}catch(e){}saveProgress();updateFcScore();nextCard()}
+function updateFcScore(){const g=Object.values(fcRatings).filter(v=>v==='green').length,y=Object.values(fcRatings).filter(v=>v==='yellow').length,r=Object.values(fcRatings).filter(v=>v==='red').length;document.getElementById('fcScoreBar').innerHTML=(g?'<span class="fc-score-tag" style="background:var(--success-bg);color:var(--success-text)">✅ '+g+'</span>':'')+(y?'<span class="fc-score-tag" style="background:var(--warning-bg);color:var(--warning-text)">🟡 '+y+'</span>':'')+(r?'<span class="fc-score-tag" style="background:var(--danger-bg);color:var(--danger-text)">❌ '+r+'</span>':'');if(g===fcData.length)launchConfetti()}
+function toggleNotion(c){c.parentElement.querySelectorAll('.notion-card').forEach(n=>{if(n!==c)n.classList.remove('open')});c.classList.toggle('open')}
+let capsUnlocked=0;const totalCaps=5;
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2013\u2014]/g,' ').replace(/\s+/g,' ').trim()}
+document.addEventListener('click',function(e){const m=e.target.closest('.analyse-multi-opt');if(!m||m.classList.contains('locked'))return;m.classList.toggle('selected');const s=m.closest('.analyse-step'),b=s.querySelector('.analyse-validate');b.disabled=s.querySelectorAll('.analyse-multi-opt.selected').length===0});
+function validateMulti(btn){const step=btn.closest('.analyse-step'),container=step.querySelector('.analyse-opts'),cs=new Set(container.getAttribute('data-answers').split(','));let perfect=true,anyWrong=false;step.querySelectorAll('.analyse-multi-opt').forEach(o=>{const i=o.getAttribute('data-idx'),c=cs.has(i),s=o.classList.contains('selected');o.classList.add('locked');if(c&&s)o.classList.add('good');else if(c&&!s){o.classList.add('missed');perfect=false}else if(!c&&s){o.classList.add('bad');anyWrong=true;perfect=false}});btn.disabled=true;btn.style.display='none';const fb=step.querySelector('.analyse-feedback');if(perfect){fb.innerHTML=fb.getAttribute('data-good');fb.className='analyse-feedback show good';step.classList.add('completed');unlockCap(step)}else if(anyWrong){fb.innerHTML=fb.getAttribute('data-bad');fb.className='analyse-feedback show bad'}else{fb.innerHTML=fb.getAttribute('data-partial');fb.className='analyse-feedback show partial'}step.querySelector('.piege-box').style.display='block';checkAnalyseDone()}
+function unlockCap(step){capsUnlocked++;saveProgress();step.querySelector('.cap-tracker').innerHTML='<div class="cap-unlocked">🔓 Capacité débloquée : '+step.getAttribute('data-cap')+'</div>';document.getElementById('capPct').textContent=capsUnlocked+' / '+totalCaps;document.getElementById('capBar').style.width=(capsUnlocked/totalCaps*100)+'%'}
+function checkAnalyseDone(){const d=document.querySelectorAll('.analyse-step.completed').length;if(d<document.querySelectorAll('.analyse-step').length)return;const el=document.getElementById('analyseFinal');el.style.display='block';document.getElementById('analyseScoreText').textContent=capsUnlocked+' / '+totalCaps+' capacités débloquées';document.getElementById('analyseScoreMsg').textContent=capsUnlocked===totalCaps?'🏆 Toutes les capacités maîtrisées !':'Certaines capacités restent à travailler.';let h='';document.querySelectorAll('.analyse-step').forEach(s=>{const ok=s.classList.contains('completed');h+='<div class="cap-line '+(ok?'ok':'fail')+'">'+(ok?'✅':'❌')+' '+s.getAttribute('data-cap')+'</div>'});document.getElementById('capSummary').innerHTML=h;if(capsUnlocked===totalCaps)launchConfetti()}
+function validateSynthese(){setTimeout(saveProgress,100);const inputs=document.querySelectorAll('.trou-input');let c=0,t=inputs.length;inputs.forEach(inp=>{const a=normalize(inp.getAttribute('data-answer')),v=normalize(inp.value),cr=inp.nextElementSibling;inp.classList.remove('correct-trou','wrong-trou');if(v===a){inp.classList.add('correct-trou');c++;cr.classList.remove('show')}else{inp.classList.add('wrong-trou');cr.textContent='\u2192 '+inp.getAttribute('data-answer');cr.classList.add('show')}inp.readOnly=true});const el=document.getElementById('synthScore');el.className='synthese-score show';if(c===t){el.innerHTML='<div style="background:var(--success-bg);color:var(--success-text);padding:16px;border-radius:12px"><strong>🏆 '+c+'/'+t+' — Parfait !</strong><br>Tu maîtrises le vocabulaire.</div>';launchConfetti()}else if(c>=t-2){el.innerHTML='<div style="background:var(--warning-bg);color:var(--warning-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+' — Presque !</strong><br>Les corrections sont en vert.</div>'}else{el.innerHTML='<div style="background:var(--danger-bg);color:var(--danger-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+'</strong><br>Revois les notions puis réessaie.</div>'}}
+function resetSynthese(){document.querySelectorAll('.trou-input').forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('correct-trou','wrong-trou');i.nextElementSibling.classList.remove('show');i.nextElementSibling.textContent=''});document.getElementById('synthScore').className='synthese-score';document.getElementById('synthScore').innerHTML=''}
+function launchConfetti(){const b=document.getElementById('confettiBox'),c=['#AF7AC5','#5B2C6F','#F39C12','#2ECC71','#E74C3C','#3498DB','#F1C40F'];for(let i=0;i<60;i++){const p=document.createElement('div');p.classList.add('confetti-piece');p.style.left=Math.random()*100+'%';p.style.background=c[Math.floor(Math.random()*c.length)];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2+Math.random()*2)+'s';p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';b.appendChild(p)}setTimeout(()=>{b.innerHTML=''},4000)}
+
+function saveProgress(){
+  const fc=Object.values(fcRatings);
+  const g=fc.filter(v=>v==='green').length;
+  const y=fc.filter(v=>v==='yellow').length;
+  const r=fc.filter(v=>v==='red').length;
+  const rated=fc.length;
+  const inputs=document.querySelectorAll('.trou-input');
+  let synthOk=0,synthTot=inputs.length;
+  inputs.forEach(inp=>{if(inp.classList.contains('correct-trou'))synthOk++});
+  const allCaps=capsUnlocked>=totalCaps;
+  const allSynth=synthTot>0&&synthOk===synthTot;
+  const allFc=rated===fcData.length&&r===0&&y===0;
+  const completed=allCaps&&allSynth&&allFc;
+  const data={caps:capsUnlocked,totalCaps:totalCaps,synthese:synthOk,totalSynthese:synthTot,flashcards:{green:g,yellow:y,red:r,total:fcData.length},completed:completed,lastVisit:Date.now()};
+  try{localStorage.setItem('progress-'+FICHE_ID,JSON.stringify(data))}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{try{const t=localStorage.getItem('stmg-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'}}catch(e){}try{const r=JSON.parse(localStorage.getItem(FICHE_ID+'-fcr'));if(r)fcRatings=r}catch(e){}loadCard();saveProgress()});
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#0f1221"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ba5fa"/><stop offset="50%" stop-color="#b49bff"/><stop offset="100%" stop-color="#3ee0a5"/></linearGradient></defs>
+<text x="256" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="120" fill="url(#g)">OBJ</text>
+<text x="256" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="140" fill="url(#g)">BAC</text>
+<text x="256" y="430" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="48" fill="rgba(255,255,255,.4)">ÉCO-DROIT</text>
+</svg>

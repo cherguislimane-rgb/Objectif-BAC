@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Économie — Objectif BAC</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1221;--surface:rgba(255,255,255,.06);--surface-h:rgba(255,255,255,.10);--border:rgba(255,255,255,.10);--border-h:rgba(255,255,255,.20);--t1:#f2f2f8;--t2:rgba(255,255,255,.60);--t3:rgba(255,255,255,.32);--blue:#6ba5fa;--violet:#b49bff;--green:#3ee0a5;--green-g:rgba(62,224,165,.30);--teal:#2dd4bf;--amber:#fbbf24;--red:#fb7185;--success:#22c55e;--glass:blur(40px) saturate(1.8);--r:22px;--rs:16px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit}
+
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%}
+.amb .o1{width:650px;height:650px;top:-20%;right:-15%;background:radial-gradient(circle,var(--green-g),transparent 60%);filter:blur(90px);animation:fl 30s ease-in-out infinite}
+.amb .o2{width:400px;height:400px;bottom:-10%;left:-10%;background:radial-gradient(circle,rgba(45,212,191,.2),transparent 60%);filter:blur(80px);animation:fl 26s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-50px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
+.amb::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
+.amb::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.02'/%3E%3C/svg%3E");opacity:.7}
+
+.sh{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:0 18px}
+
+.glass{position:relative;background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:var(--r);transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
+.glass::before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);border-radius:1px;z-index:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px;position:sticky;top:0;z-index:50}
+.top::before{content:'';position:absolute;top:-18px;left:-18px;right:-18px;bottom:-10px;background:linear-gradient(var(--bg) 50%,transparent);z-index:-1;pointer-events:none}
+.top-l{display:flex;gap:6px}
+.tb{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:var(--t2);font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:5px}
+.tb:hover{background:var(--surface-h);border-color:var(--border-h);color:var(--t1)}
+
+.hdr{padding:24px 0 12px}
+.hdr-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.hdr-emoji{font-size:44px;filter:drop-shadow(0 4px 16px rgba(62,224,165,.3))}
+.hdr h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:clamp(32px,8vw,42px);line-height:.95;letter-spacing:-.03em}
+.hdr h1 em{font-style:normal;background:linear-gradient(135deg,var(--green),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-stats{display:flex;align-items:center;gap:14px}
+.hdr-stat{font-size:14px;color:var(--t2);font-weight:500}
+.hdr-stat strong{color:var(--t1);font-family:'Outfit',sans-serif;font-weight:700}
+.hdr-bar{flex:1;max-width:180px;height:4px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.hdr-bar div{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--teal));transition:width .8s ease}
+
+.bread{font-size:12px;color:var(--t3);margin-bottom:24px;padding:0 2px}
+.bread a{color:var(--green);font-weight:600;transition:color .2s}
+.bread a:hover{color:var(--teal)}
+
+.fc-rand{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;margin-bottom:28px;border-radius:var(--rs);cursor:pointer;border:1.5px dashed rgba(62,224,165,.25);background:rgba(62,224,165,.04);font:700 14px 'DM Sans',sans-serif;color:var(--green);transition:all .25s}
+.fc-rand:hover{background:rgba(62,224,165,.1);border-color:rgba(62,224,165,.4);transform:translateY(-2px)}
+
+.theme-blk{margin-bottom:20px;overflow:hidden}
+.theme-blk .tb-head{display:flex;align-items:flex-start;gap:14px;padding:22px 22px 16px}
+.tb-num{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:20px;color:#fff;box-shadow:0 4px 20px rgba(62,224,165,.2)}
+.tb-info{flex:1}
+.tb-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;line-height:1.25;margin-bottom:3px}
+.tb-q{font-size:12px;color:var(--t2);font-style:italic;line-height:1.4}
+.tb-prog{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tb-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
+.tb-bar div{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--teal));transition:width .7s ease}
+.tb-pct{font-size:11px;font-weight:700;color:var(--t3);white-space:nowrap}
+.tb-done{display:none;align-items:center;gap:6px;margin-top:10px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);padding:6px 14px;border-radius:8px;font-size:11px;font-weight:700;color:var(--success);width:fit-content}
+.tb-done.show{display:inline-flex}
+
+.fiches{padding:4px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.fiche{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);transition:all .25s;cursor:pointer}
+.fiche:hover{background:var(--surface-h);border-color:var(--border-h);transform:translateX(5px);box-shadow:0 4px 24px rgba(62,224,165,.06)}
+.fiche .st{font-size:16px;flex-shrink:0}
+.fiche .inf{flex:1}
+.fiche .nm{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.5px}
+.fiche .tt{font-size:14px;font-weight:600;line-height:1.3}
+.fiche .dt{font-size:10.5px;color:var(--t3);margin-top:2px}
+.fiche .ar{color:var(--t3);font-size:16px;transition:transform .2s,color .2s}
+.fiche:hover .ar{transform:translateX(3px);color:var(--t2)}
+
+.ft{text-align:center;padding:20px 0 50px;font-size:10px;color:var(--t3);letter-spacing:1px;text-transform:uppercase}
+
+@keyframes up{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+[data-a]{animation:up .65s cubic-bezier(.16,1,.3,1) both}
+[data-a="1"]{animation-delay:.03s}[data-a="2"]{animation-delay:.07s}[data-a="3"]{animation-delay:.12s}[data-a="4"]{animation-delay:.17s}[data-a="5"]{animation-delay:.22s}[data-a="6"]{animation-delay:.27s}
+
+@media(min-width:540px){.sh{padding:0 28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.amb i{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+<div class="sh">
+  <nav class="top">
+    <div class="top-l"><a class="tb" href="index.html">← Accueil</a><a class="tb" href="droit.html">⚖️ Droit</a></div>
+    <div class="top-l"><button class="tb" onclick="cfs(-1)">A−</button><button class="tb" onclick="cfs(1)">A+</button></div>
+  </nav>
+  <header class="hdr" data-a="1">
+    <div class="hdr-row"><div class="hdr-emoji">📊</div><h1><em>Économie</em></h1></div>
+    <div class="hdr-stats"><div class="hdr-stat"><strong id="dN">0</strong> / 12 fiches</div><div class="hdr-bar"><div id="hB" style="width:0%"></div></div></div>
+  </header>
+  <div class="bread" data-a="2"><a href="index.html">Accueil</a> › <strong>Économie</strong></div>
+  <button class="fc-rand" data-a="2" onclick="location.href='eco/revision.html'">🎲 Flashcards aléatoires — Toutes les fiches Éco</button>
+  <div id="themes"></div>
+  <div class="ft">Objectif BAC · Éco-Droit · Terminale STMG 2026</div>
+</div>
+<script>
+const TH=[
+{n:6,q:"Comment l'État peut-il intervenir dans l'économie ?",f:[
+  {id:'eco-6-1',nm:'6.1',tt:"L'intervention de l'État"},
+  {id:'eco-6-2',nm:'6.2',tt:"Défaillances des marchés et de l'État"},
+  {id:'eco-6-3',nm:'6.3',tt:"Les politiques économiques de l'État et de l'Europe"},
+  {id:'eco-6-4',nm:'6.4',tt:'Les politiques sociales'}]},
+{n:7,q:"Quelle est l'influence de l'État sur l'emploi et le chômage ?",f:[
+  {id:'eco-7-1',nm:'7.1',tt:'Activité et chômage'},
+  {id:'eco-7-2',nm:'7.2',tt:"L'offre et la demande de travail"},
+  {id:'eco-7-3',nm:'7.3',tt:"Politiques de l'emploi"}]},
+{n:8,q:"Comment organiser le commerce international ?",f:[
+  {id:'eco-8-1',nm:'8.1',tt:'Les transformations du commerce mondial'},
+  {id:'eco-8-2',nm:'8.2',tt:'Des politiques commerciales divergentes'},
+  {id:'eco-8-3',nm:'8.3',tt:"L'OMC et le règlement des différends"}]},
+{n:9,q:"Comment concilier croissance économique et développement durable ?",f:[
+  {id:'eco-9-1',nm:'9.1',tt:"Les sources d'une croissance économique soutenable"},
+  {id:'eco-9-2',nm:'9.2',tt:"La réduction de la pauvreté et le rôle de l'éducation"}]}
+];
+const gP=id=>{try{return JSON.parse(localStorage.getItem('progress-'+id))||null}catch{return null}};
+const ok=id=>{const p=gP(id);return p?p.completed===true:false};
+const st=id=>{const p=gP(id);if(!p)return'n';if(p.completed)return'd';return'w'};
+const em=s=>s==='d'?'🟢':s==='w'?'🟡':'🔴';
+const dt=id=>{const p=gP(id);if(!p)return'';const r=[];if(p.totalCaps>0)r.push(p.caps+'/'+p.totalCaps+' cap.');const fc=p.flashcards||{};if(fc.total>0)r.push(fc.green+'💚 '+fc.yellow+'💛 '+fc.red+'❤️');return r.join(' · ')};
+
+function render(){const c=document.getElementById('themes');let tot=0;
+TH.forEach((t,i)=>{const dn=t.f.filter(f=>ok(f.id)).length;tot+=dn;const tl=t.f.length,pc=Math.round(dn/tl*100),ad=dn===tl;
+let h='<div class="glass theme-blk" data-a="'+(i+3)+'" id="theme'+t.n+'"><div class="tb-head"><div class="tb-num">'+t.n+'</div><div class="tb-info"><div class="tb-title">Thème '+t.n+'</div><div class="tb-q">'+t.q+'</div><div class="tb-prog"><div class="tb-bar"><div style="width:'+pc+'%"></div></div><div class="tb-pct">'+dn+'/'+tl+'</div></div><div class="tb-done'+(ad?' show':'')+'">✅ Thème maîtrisé</div></div></div><div class="fiches">';
+t.f.forEach(f=>{const s=st(f.id),d=dt(f.id);h+='<a class="fiche" href="eco/fiche-'+f.id+'.html"><div class="st">'+em(s)+'</div><div class="inf"><div class="nm">'+f.nm+'</div><div class="tt">'+f.tt+'</div>'+(d?'<div class="dt">'+d+'</div>':'')+'</div><div class="ar">›</div></a>'});
+h+='</div></div>';c.innerHTML+=h});
+document.getElementById('dN').textContent=tot;document.getElementById('hB').style.width=(tot/12*100)+'%'}
+
+let fs=100;function cfs(d){fs=Math.max(85,Math.min(130,fs+d*10));document.body.style.fontSize=fs+'%';try{localStorage.setItem('stmg-fontsize',fs)}catch{}}
+document.addEventListener('DOMContentLoaded',()=>{try{const f=localStorage.getItem('stmg-fontsize');if(f){fs=parseInt(f);document.body.style.fontSize=fs+'%'}}catch{}render();const h=location.hash;if(h){const el=document.querySelector(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),300)}});
+</script>
+</body>
+</html>

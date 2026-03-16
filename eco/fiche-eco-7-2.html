@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Éco 7.2 — L'offre et la demande de travail</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--card-border:#f0eeea;--eco:#5B2C6F;--eco-light:#F3E8F9;--eco-accent:#AF7AC5;--eco-glass:rgba(91,44,111,.06);--text:#2D2D2D;--text-muted:#6B7280;--success:#34D399;--success-bg:#D1FAE5;--success-text:#065F46;--warning:#FBBF24;--warning-bg:#FEF3C7;--warning-text:#92400E;--danger:#F87171;--danger-bg:#FEE2E2;--danger-text:#991B1B;--info-bg:#E8DAEF;--info-text:#5B2C6F;--shadow:0 2px 16px rgba(91,44,111,.08);--radius:16px;--sit-bg1:#FEF9E7;--sit-bg2:#FEF3C7;--sit-text:#78350F;--sit-strong:#92400E;--sit-border:#F59E0B40}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#22223b;--card-border:#333355;--eco-light:#2d1f3d;--eco-glass:rgba(175,122,197,.12);--text:#e0e0e0;--text-muted:#9ca3af;--shadow:0 2px 16px rgba(0,0,0,.3);--sit-bg1:#2d2615;--sit-bg2:#3d3320;--sit-text:#e8d5a0;--sit-strong:#f0c050;--sit-border:#f59e0b30;--info-bg:#3d2d4d;--info-text:#d4a5e8;--success-bg:#1a3d2a;--success-text:#6ee7a0;--warning-bg:#3d3320;--warning-text:#fcd34d;--danger-bg:#3d1a1a;--danger-text:#fca5a5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+.header{background:var(--eco);padding:20px 24px 24px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:60px;background:var(--bg);border-radius:50% 50% 0 0;transition:background .3s}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;color:var(--eco-accent);letter-spacing:.5px;text-transform:uppercase}
+.header h1{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;color:#fff;line-height:1.2;margin-bottom:4px}
+.header .theme-ref{color:var(--eco-accent);font-size:14px;font-weight:500}
+.theme-toggle{background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:#fff;font-size:20px}
+.theme-toggle:hover{background:rgba(255,255,255,.25)}
+.mode-bar{display:flex;gap:8px;padding:12px 16px 0;max-width:600px;margin:0 auto}
+.mode-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .2s;text-align:center}
+.mode-btn.active{background:var(--eco);color:#fff;border-color:var(--eco)}
+.content{padding:12px 16px 100px;max-width:600px;margin:0 auto}
+.zone{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;animation:slideUp .5s ease-out both;transition:background .3s,box-shadow .3s}
+.zone:nth-child(1){animation-delay:.1s}.zone:nth-child(2){animation-delay:.15s}.zone:nth-child(3){animation-delay:.2s}.zone:nth-child(4){animation-delay:.25s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.zone-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--card-border)}
+.zone-number{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.zone-number.z1{background:var(--warning-bg);color:var(--warning-text)}.zone-number.z2{background:var(--eco-light);color:var(--eco)}.zone-number.z3{background:var(--success-bg);color:var(--success-text)}.zone-number.z4{background:var(--info-bg);color:var(--info-text)}
+.zone-title{font-weight:700;font-size:16px}.zone-subtitle{font-size:12px;color:var(--text-muted);font-weight:500}
+.zone-body{padding:20px}
+.situation-box{background:linear-gradient(135deg,var(--sit-bg1),var(--sit-bg2));border-radius:12px;padding:20px}
+.doc-extract{font-size:14px;line-height:1.8;color:var(--sit-text);font-style:italic;padding:0 4px}
+.doc-extract strong{font-style:normal;color:var(--sit-strong)}
+.doc-source-tag{display:inline-flex;align-items:center;gap:6px;background:var(--eco);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:12px}
+.mini-doc{margin-top:16px;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden}
+.mini-doc-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--eco-glass);font-size:12px;font-weight:700;color:var(--eco);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--card-border)}
+.mini-doc-body{padding:14px 16px}
+.doc-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc-data-item{background:var(--eco-glass);border-radius:8px;padding:10px 12px;text-align:center}
+.doc-data-value{font-size:20px;font-weight:800;color:var(--eco);font-family:'Playfair Display',serif}
+.doc-data-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px}
+.mini-doc-source{font-size:11px;color:var(--text-muted);text-align:right;margin-top:8px;font-style:italic}
+.doc-question-box{margin-top:16px;padding:14px 16px;background:var(--eco-glass);border-radius:10px;border:1.5px solid var(--eco-accent)}
+.doc-question-box .q-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--eco);letter-spacing:.4px;margin-bottom:4px}
+.doc-question-box .q-text{font-weight:700;font-size:15px;color:var(--eco);line-height:1.5}
+.notions-grid{display:flex;flex-direction:column;gap:10px}
+.notion-card{border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s ease;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--card)}
+.notion-card:hover{border-color:var(--eco-accent);box-shadow:0 2px 12px rgba(175,122,197,.15)}
+.notion-card.open{border-color:var(--eco-accent);background:var(--eco-light)}
+.notion-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.notion-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--eco)}
+.notion-icon{width:32px;height:32px;border-radius:8px;background:var(--eco-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notion-card.open .notion-icon{background:var(--eco)}.notion-card.open .notion-icon span{filter:brightness(10)}
+.notion-chevron{transition:transform .3s ease;color:var(--text-muted)}.notion-card.open .notion-chevron{transform:rotate(180deg);color:var(--eco)}
+.notion-def{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 16px}
+.notion-card.open .notion-def{max-height:2500px;padding:0 16px 16px}
+.n-def-simple{font-size:15px;font-weight:600;color:var(--eco);margin-bottom:10px;padding:10px 14px;background:var(--eco-glass);border-radius:10px;border-left:4px solid var(--eco);line-height:1.5}
+.n-detail{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:14px;margin:10px 0;font-size:13.5px;line-height:1.7}
+.n-detail-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco);margin-bottom:8px}
+.n-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.n-step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--eco);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}.n-step-text{font-size:13.5px;line-height:1.6}
+.n-retenir{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--warning-bg),#fef6d5);border-radius:10px;font-size:13px;line-height:1.6;color:var(--warning-text);border-left:4px solid var(--warning)}
+.n-retenir::before{content:'🧠 À retenir — ';font-weight:700}
+[data-theme="dark"] .n-retenir{background:linear-gradient(135deg,#3d3320,#3a3015)}
+.n-example{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--success-bg),#e8faf0);border-radius:10px;font-size:13px;line-height:1.6;color:var(--success-text);border-left:4px solid var(--success)}
+.n-example::before{content:'🔎 Exemple concret — ';font-weight:700}
+[data-theme="dark"] .n-example{background:linear-gradient(135deg,#1a3d2a,#1f4030)}
+.n-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.n-kw{display:inline-flex;flex-direction:column;background:var(--eco);color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;line-height:1.3}
+.n-kw-term{font-weight:700}.n-kw-def{font-weight:400;opacity:.85;font-size:10px}
+.notion-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.nc-col{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.nc-col.gen{background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border:1px solid #AED6F1}
+.nc-col.prov{background:linear-gradient(135deg,var(--eco-light),#E8DAEF);border:1px solid var(--eco-accent)}
+[data-theme="dark"] .nc-col.gen{background:linear-gradient(135deg,#1a2e3d,#1f3347);border-color:#2c5f7a}
+[data-theme="dark"] .nc-col.prov{background:linear-gradient(135deg,#2d1f3d,#3a2552);border-color:#7d3c98}
+.nc-title{text-align:center;font-size:13px;font-weight:700}
+.nc-col.gen .nc-title{color:#1A5276}[data-theme="dark"] .nc-col.gen .nc-title{color:#85C1E9}
+.nc-col.prov .nc-title{color:var(--eco)}[data-theme="dark"] .nc-col.prov .nc-title{color:var(--eco-accent)}
+.nc-item{font-size:12px;line-height:1.4;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}.nc-item:first-of-type{border-top:none}
+.n-schema{margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--card-border)}
+.n-schema-title{background:var(--eco-glass);padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco)}
+.n-schema-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.n-schema-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;color:var(--text)}
+.n-schema-row strong{color:var(--eco);font-weight:700}
+.n-arr{color:var(--eco-accent);font-weight:700;font-size:15px}
+.flashcard-mode{display:none}
+.fc-container{position:relative;min-height:280px;perspective:1000px}
+.fc-card{width:100%;min-height:260px;border-radius:16px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;min-height:260px;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--eco),#7D3C98);color:#fff}
+.fc-back{background:var(--card);border:2px solid var(--eco-accent);transform:rotateY(180deg);color:var(--text);justify-content:flex-start;align-items:flex-start;text-align:left;overflow-y:auto;max-height:400px}
+.fc-num{font-size:12px;opacity:.7;margin-bottom:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.fc-front h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-bottom:12px}
+.fc-tap{font-size:13px;opacity:.6;margin-top:16px}
+.fc-back p{font-size:14px;line-height:1.7;margin-bottom:12px}
+.fc-exemple{font-size:13px;background:var(--eco-glass);border-radius:8px;padding:10px 12px;line-height:1.6;width:100%}
+.fc-rating{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.fc-rate{padding:10px 18px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.fc-rate:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fc-rate.green:hover{border-color:var(--success);background:var(--success-bg)}
+.fc-rate.yellow:hover{border-color:var(--warning);background:var(--warning-bg)}
+.fc-rate.red:hover{border-color:var(--danger);background:var(--danger-bg)}
+.fc-score-bar{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fc-score-tag{padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.fc-nav-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--card-border);background:var(--card);font-size:18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.fc-nav-btn:hover{border-color:var(--eco);background:var(--eco-light)}
+.fc-counter{font-size:14px;font-weight:600;color:var(--text-muted)}
+.analyse-step{border:1.5px solid var(--card-border);border-radius:12px;margin-bottom:16px;overflow:hidden;transition:border-color .3s}
+.analyse-step.completed{border-color:var(--success)}
+.analyse-step-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--eco-glass)}
+.analyse-step-num{width:30px;height:30px;border-radius:50%;background:var(--eco);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.analyse-step-label{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.analyse-step-title{font-weight:700;font-size:14px;color:var(--eco)}
+.analyse-step-body{padding:16px}
+.analyse-q{font-weight:600;font-size:14px;line-height:1.5;margin-bottom:4px}
+.q-ref{display:inline-block;background:var(--eco);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.analyse-q-sub{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+.analyse-multi-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--card-border);border-radius:10px;margin-bottom:8px;font-size:13px;line-height:1.5;cursor:pointer;transition:all .2s;user-select:none}
+.analyse-multi-opt:hover{border-color:var(--eco-accent);background:var(--eco-glass)}
+.analyse-multi-opt.selected{border-color:var(--eco);background:var(--eco-light)}
+.analyse-multi-opt.locked{pointer-events:none;cursor:default}
+.analyse-multi-opt.good{border-color:var(--success);background:var(--success-bg);color:var(--success-text)}
+.analyse-multi-opt.bad{border-color:var(--danger);background:var(--danger-bg);color:var(--danger-text);text-decoration:line-through;opacity:.7}
+.analyse-multi-opt.missed{border-color:var(--warning);background:var(--warning-bg);color:var(--warning-text)}
+.check-box{width:20px;height:20px;border:2px solid var(--card-border);border-radius:6px;flex-shrink:0;margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.analyse-multi-opt.selected .check-box{background:var(--eco);border-color:var(--eco)}
+.analyse-multi-opt.selected .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.good .check-box{background:var(--success);border-color:var(--success)}.analyse-multi-opt.good .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.bad .check-box{background:var(--danger);border-color:var(--danger)}.analyse-multi-opt.bad .check-box::after{content:'✗';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.missed .check-box{background:var(--warning);border-color:var(--warning)}.analyse-multi-opt.missed .check-box::after{content:'!';color:#fff;font-size:12px;font-weight:700}
+.analyse-validate{width:100%;padding:12px;border-radius:10px;background:var(--eco);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:opacity .2s}
+.analyse-validate:disabled{opacity:.4;cursor:not-allowed}
+.analyse-feedback{display:none;padding:14px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.6}
+.analyse-feedback.show{display:block}
+.analyse-feedback.good{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success)}
+.analyse-feedback.bad{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger)}
+.analyse-feedback.partial{background:var(--warning-bg);color:var(--warning-text);border:1px solid var(--warning)}
+.piege-box{display:none;margin-top:12px;padding:12px 14px;background:linear-gradient(135deg,var(--danger-bg),#fde8e8);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--danger-text);border-left:4px solid var(--danger)}
+[data-theme="dark"] .piege-box{background:linear-gradient(135deg,#3d1a1a,#3a1515)}
+.cap-tracker{margin-top:8px}.cap-unlocked{font-size:12px;font-weight:600;color:var(--success-text);background:var(--success-bg);padding:6px 12px;border-radius:8px;display:inline-block}
+.cap-progress{margin-bottom:16px;padding:12px 16px;background:var(--eco-glass);border-radius:10px;display:flex;align-items:center;gap:12px}
+.cap-progress-label{font-size:12px;font-weight:700;color:var(--eco);white-space:nowrap}
+.cap-progress-bar{flex:1;height:8px;background:var(--card-border);border-radius:4px;overflow:hidden}
+.cap-progress-fill{height:100%;background:var(--success);border-radius:4px;transition:width .5s ease;width:0}
+#analyseFinal{display:none;margin-top:16px;padding:20px;background:var(--eco-glass);border-radius:12px;text-align:center}
+.cap-line{font-size:13px;padding:4px 0;text-align:left}.cap-line.ok{color:var(--success-text)}.cap-line.fail{color:var(--danger-text)}
+.synthese-hint{font-size:13px;color:var(--text-muted);margin-bottom:16px;font-style:italic}
+.synthese-text{font-size:14.5px;line-height:2.4}
+.trou-input{border:none;border-bottom:2px dashed var(--eco-accent);background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--eco);width:180px;padding:2px 4px;outline:none;transition:border-color .2s}
+.trou-input:focus{border-color:var(--eco)}
+.trou-input.correct-trou{border-color:var(--success);color:var(--success-text);background:var(--success-bg);border-radius:4px}
+.trou-input.wrong-trou{border-color:var(--danger);color:var(--danger-text);background:var(--danger-bg);border-radius:4px}
+.trou-correction{font-size:12px;font-weight:700;color:var(--success-text);display:none;margin-left:4px}
+.trou-correction.show{display:inline}
+.synthese-actions{display:flex;gap:10px;margin-top:20px}
+.synth-btn{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.synth-validate{background:var(--eco);color:#fff;border-color:var(--eco)}
+.synthese-score{margin-top:16px}
+.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--card-border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.nav-btn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
+.nav-btn:hover{border-color:var(--eco);color:var(--eco)}
+.nav-counter{font-size:12px;color:var(--text-muted);font-weight:600}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti-piece{position:absolute;top:-10px;border-radius:3px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-badge">📘 Économie</div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+  <h1>L'offre et la demande de travail</h1>
+  <div class="theme-ref">Thème 7 · Sous-thème 7.2</div>
+</div>
+
+<div style="max-width:600px;margin:8px auto 0;padding:0 24px;font-size:12px;color:var(--text-muted)"><a href="../index.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Accueil</a> › <a href="../eco.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Économie</a> › <a href="../eco.html#theme7" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Thème 7</a> › <strong>7.2</strong></div>
+<div class="mode-bar">
+  <button class="mode-btn active" id="modeFicheBtn" onclick="setMode('fiche')">📝 Fiche</button>
+  <button class="mode-btn" id="modeFlashBtn" onclick="setMode('flash')">🃏 Flashcards</button>
+</div>
+
+<div class="content" id="ficheMode">
+
+<!-- ═══ ZONE 1 — SITUATION RÉELLE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z1">1</div><div><div class="zone-title">Document</div><div class="zone-subtitle">DARES / Ministère du Travail — Le SMIC et le marché du travail</div></div></div>
+  <div class="zone-body"><div class="situation-box">
+    <div class="doc-source-tag">📰 DARES — Novembre 2024</div>
+    <div class="doc-extract">
+      Au 1<sup>er</sup> novembre 2024, le <strong>SMIC</strong> est revalorisé de <strong>2 %</strong> et porté à <strong>11,88 € brut/heure</strong>, soit <strong>1 801,80 € brut/mois</strong> (base 35 h). Cette hausse anticipée vise à préserver le pouvoir d'achat des <strong>12,4 %</strong> de salariés du privé rémunérés au SMIC.<br><br>
+      Parallèlement, l'emploi salarié privé a <strong>stagné</strong> en 2024 malgré un taux d'emploi record de <strong>68,8 %</strong>. Les entreprises font face à un <strong>coût du travail</strong> en hausse (+15 % depuis 2019) et à des <strong>difficultés de recrutement</strong> persistantes dans certains secteurs.
+    </div>
+    <div style="text-align:right;font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic">D'après DARES, « Revalorisation du SMIC au 1ᵉʳ novembre 2024 » ; INSEE, Enquête Emploi 2024</div>
+
+    <div class="mini-doc">
+      <div class="mini-doc-header">📊 Document 2 — Le SMIC : plancher du marché du travail</div>
+      <div class="mini-doc-body">
+        <div class="doc-data">
+          <div class="doc-data-item"><div class="doc-data-value">11,88 €</div><div class="doc-data-label">SMIC horaire brut (nov. 2024)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">1 802 €</div><div class="doc-data-label">SMIC mensuel brut (35 h)</div></div>
+        </div>
+        <div class="doc-data" style="margin-top:10px">
+          <div class="doc-data-item"><div class="doc-data-value">12,4 %</div><div class="doc-data-label">Salariés au SMIC (privé)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">+15 %</div><div class="doc-data-label">Coût du travail depuis 2019</div></div>
+        </div>
+        <div class="mini-doc-source">Source : DARES, nov. 2024 ; INSEE</div>
+      </div>
+    </div>
+
+    <div class="doc-question-box">
+      <div class="q-label">Question d'analyse</div>
+      <div class="q-text">❓ Comment se fixe le salaire sur le marché du travail ? Pourquoi le SMIC peut-il provoquer du chômage selon certains économistes, et le réduire selon d'autres ?</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 2 — NOTIONS ULTRA-CLAIRES ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z2">2</div><div><div class="zone-title">Les notions à connaître</div><div class="zone-subtitle">8 notions — touche pour développer</div></div></div>
+  <div class="zone-body"><div class="notions-grid">
+
+    <!-- N1 — Offre et demande de travail -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🔄</span></div>Offre de travail et demande de travail</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">⚠️ Attention au piège classique ! L'offre de travail émane des ménages (ils offrent leur force de travail). La demande de travail émane des entreprises (elles demandent de la main-d'œuvre). Ne pas confondre avec offre/demande d'emploi !</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">👷 Offre de travail = Demande d'emploi</div>
+            <div class="nc-item"><strong>Qui ?</strong> Les ménages / travailleurs</div>
+            <div class="nc-item"><strong>Quoi ?</strong> Proposent leur force de travail</div>
+            <div class="nc-item"><strong>Comportement :</strong> offrent plus si le salaire monte ↑</div>
+            <div class="nc-item"><strong>= Demande d'emploi</strong> (cherchent un emploi)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">🏭 Demande de travail = Offre d'emploi</div>
+            <div class="nc-item"><strong>Qui ?</strong> Les entreprises</div>
+            <div class="nc-item"><strong>Quoi ?</strong> Cherchent de la main-d'œuvre</div>
+            <div class="nc-item"><strong>Comportement :</strong> demandent moins si le salaire monte ↑</div>
+            <div class="nc-item"><strong>= Offre d'emploi</strong> (proposent des postes)</div>
+          </div>
+        </div>
+        <div class="n-retenir">Le vocabulaire est <strong>inversé</strong> entre le langage courant et le langage économique. Offre de travail = les travailleurs. Demande de travail = les entreprises. Offre d'emploi = les entreprises. Demande d'emploi = les travailleurs. Au bac, toujours utiliser le <strong>vocabulaire économique</strong>.</div>
+        <div class="n-example">Quand un candidat dépose son CV sur France Travail, il constitue l'<strong>offre de travail</strong> (et la demande d'emploi). Quand une entreprise publie une annonce de recrutement, elle constitue la <strong>demande de travail</strong> (et l'offre d'emploi).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Offre de travail</span><span class="n-kw-def">ménages → proposent leur force de travail</span></div><div class="n-kw"><span class="n-kw-term">Demande de travail</span><span class="n-kw-def">entreprises → cherchent des travailleurs</span></div></div>
+      </div>
+    </div>
+
+    <!-- N2 — Les 4 facteurs de la demande de travail -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🏭</span></div>Les 4 facteurs de la demande de travail</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La demande de travail des entreprises dépend de quatre facteurs principaux : la demande de produits, la productivité du travail, la substituabilité capital/travail, et le coût du travail.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les 4 déterminants</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>La demande pour le produit</strong> → si les ventes augmentent, l'entreprise a besoin de plus de main-d'œuvre pour produire. Demande de biens ↑ → demande de travail ↑</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>La productivité du travail</strong> → si un salarié produit plus (gains de productivité), l'entreprise peut produire autant avec moins de travailleurs. Productivité ↑ → demande de travail ↓ (à production constante)</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>La substituabilité capital/travail</strong> → l'entreprise peut remplacer des travailleurs par des machines (automatisation, robots, IA). Plus le capital est substituable au travail, moins elle embauche.</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Le coût du travail</strong> → salaires + cotisations sociales. Si le coût du travail augmente, l'entreprise peut réduire ses embauches ou substituer du capital au travail. Coût ↑ → demande de travail ↓</div></div>
+        </div>
+        <div class="n-retenir">La demande de travail est une <strong>demande dérivée</strong> : elle dépend d'abord de la demande de produits. Si personne n'achète les produits, l'entreprise n'embauche pas, même si les salaires sont bas. Le coût du travail en France a augmenté de <strong>15 %</strong> depuis 2019.</div>
+        <div class="n-example">Un restaurant qui voit sa clientèle doubler embauche des serveurs (facteur 1). Une usine qui installe des robots réduit ses effectifs (facteur 3). Une entreprise qui subit une hausse des cotisations sociales ralentit ses embauches (facteur 4).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Demande dérivée</span><span class="n-kw-def">dépend de la demande de produits</span></div><div class="n-kw"><span class="n-kw-term">Productivité</span><span class="n-kw-def">production par travailleur</span></div><div class="n-kw"><span class="n-kw-term">Substituabilité K/L</span><span class="n-kw-def">remplacer travail par capital</span></div><div class="n-kw"><span class="n-kw-term">Coût du travail</span><span class="n-kw-def">salaire + cotisations</span></div></div>
+      </div>
+    </div>
+
+    <!-- N3 — L'équilibre sur le marché du travail -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>⚖️</span></div>L'équilibre sur le marché du travail</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Sur le marché du travail, l'offre (ménages) et la demande (entreprises) se rencontrent pour déterminer un salaire d'équilibre et un volume d'emploi. L'accord donne lieu à un contrat de travail.</div>
+        <div class="n-schema">
+          <div class="n-schema-title">Le mécanisme d'équilibre (théorie néoclassique)</div>
+          <div class="n-schema-body">
+            <div class="n-schema-row"><strong>Salaire ↑</strong> → offre de travail ↑ (plus de gens veulent travailler) mais demande ↓ (les entreprises embauchent moins)</div>
+            <div class="n-schema-row"><strong>Salaire ↓</strong> → offre de travail ↓ (moins de gens veulent travailler) mais demande ↑ (les entreprises embauchent plus)</div>
+            <div class="n-schema-row"><strong>Équilibre</strong> = salaire où offre = demande → <strong>plein emploi</strong> (en théorie)</div>
+          </div>
+        </div>
+        <div class="n-retenir">En théorie néoclassique, le marché du travail s'équilibre <strong>par le salaire</strong>. Si le salaire est flexible, il n'y a pas de chômage (sauf frictionnel). Mais en réalité, le marché du travail est <strong>imparfait</strong> : SMIC, conventions collectives, asymétries d'information empêchent l'ajustement par le salaire.</div>
+        <div class="n-example">Si le salaire d'équilibre est de 10 €/h mais que le SMIC est fixé à 11,88 €/h, certaines entreprises n'embauchent pas car le coût dépasse la productivité du salarié. C'est l'argument des économistes classiques pour expliquer le chômage structurel.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Salaire d'équilibre</span><span class="n-kw-def">offre = demande de travail</span></div><div class="n-kw"><span class="n-kw-term">Contrat de travail</span><span class="n-kw-def">accord offreur-demandeur</span></div><div class="n-kw"><span class="n-kw-term">Marché imparfait</span><span class="n-kw-def">rigidités empêchant l'équilibre</span></div></div>
+      </div>
+    </div>
+
+    <!-- N4 — Le salaire minimum (SMIC) -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>💰</span></div>Le salaire minimum (SMIC)</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le SMIC (Salaire Minimum Interprofessionnel de Croissance) est le salaire horaire plancher en dessous duquel aucun employeur ne peut rémunérer un salarié. Au 1ᵉʳ novembre 2024 : 11,88 € brut/heure soit 1 801,80 € brut/mois.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Fonctionnement du SMIC</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Revalorisation automatique</strong> : chaque 1ᵉʳ janvier, indexé sur l'inflation des 20 % les plus modestes + la moitié du gain de pouvoir d'achat des ouvriers/employés</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Coup de pouce</strong> possible : le gouvernement peut décider une hausse supplémentaire (revalorisation anticipée en novembre 2024)</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>12,4 %</strong> des salariés du privé sont au SMIC (DARES, nov. 2024) — en baisse par rapport au record de 17,3 % en janvier 2023</div></div>
+        </div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">✅ Arguments favorables</div>
+            <div class="nc-item">Protège le pouvoir d'achat des plus modestes</div>
+            <div class="nc-item">Réduit les inégalités salariales</div>
+            <div class="nc-item">Soutient la consommation (Keynes)</div>
+            <div class="nc-item">Empêche l'exploitation des travailleurs</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">⚠️ Limites / critiques</div>
+            <div class="nc-item">Peut créer du chômage si > productivité (classiques)</div>
+            <div class="nc-item">Augmente le coût du travail pour les entreprises</div>
+            <div class="nc-item">Freine l'embauche des peu qualifiés</div>
+            <div class="nc-item">Risque de trappe à bas salaires</div>
+          </div>
+        </div>
+        <div class="n-retenir">Le SMIC est une <strong>contrainte légale</strong> sur le marché du travail : il fixe un prix plancher. Pour les classiques, il génère du chômage. Pour les keynésiens, il soutient la demande. Au bac, il faut maîtriser <strong>les deux arguments</strong>.</div>
+        <div class="n-example">Au 1ᵉʳ novembre 2024 : SMIC à 11,88 €/h brut. Un employeur qui juge qu'un salarié ne produit que 10 €/h de valeur ne l'embauchera pas → chômage des peu qualifiés. Mais le SMIC donne 1 802 €/mois à 12,4 % des salariés, soutenant leur consommation.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">SMIC</span><span class="n-kw-def">salaire minimum légal</span></div><div class="n-kw"><span class="n-kw-term">11,88 €/h</span><span class="n-kw-def">SMIC brut nov. 2024</span></div><div class="n-kw"><span class="n-kw-term">Prix plancher</span><span class="n-kw-def">salaire en dessous duquel on ne peut pas descendre</span></div></div>
+      </div>
+    </div>
+
+    <!-- N5 — Contraintes légales et conventionnelles / Négociations salariales -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📜</span></div>Contraintes légales, conventionnelles et négociations</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le marché du travail n'est pas un marché libre : il est encadré par des règles légales (Code du travail, SMIC, durée légale) et conventionnelles (conventions collectives, accords de branche). Les salaires font aussi l'objet de négociations entre partenaires sociaux.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les sources d'imperfection du marché du travail</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Contraintes légales</strong> : SMIC, durée légale du travail (35 h), cotisations sociales obligatoires, règles de licenciement (CDI), droit du travail</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Contraintes conventionnelles</strong> : conventions collectives de branche (grilles salariales, primes, conditions de travail), accords d'entreprise</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>Négociations salariales</strong> : entre syndicats (représentant les salariés) et employeurs. Le salaire résulte d'un rapport de force, pas seulement de l'offre et la demande</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Asymétries d'information</strong> : l'employeur ne connaît pas parfaitement la productivité du candidat, le candidat ne connaît pas toutes les offres → inadéquation</div></div>
+        </div>
+        <div class="n-retenir">Le marché du travail est un marché <strong>très régulé</strong>. Le salaire ne se fixe pas librement comme sur un marché de biens. Ces rigidités peuvent créer du <strong>chômage structurel</strong> (pour les classiques) mais aussi protéger les travailleurs (pour les keynésiens).</div>
+        <div class="n-example">La convention collective de la restauration (HCR) fixe des minima salariaux par échelon. Si le SMIC dépasse le minimum conventionnel (cas en 2026), c'est le SMIC qui s'applique. Les syndicats négocient chaque année les augmentations dans les branches.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Convention collective</span><span class="n-kw-def">accord de branche professionnelle</span></div><div class="n-kw"><span class="n-kw-term">Partenaires sociaux</span><span class="n-kw-def">syndicats + employeurs</span></div><div class="n-kw"><span class="n-kw-term">Rigidité salariale</span><span class="n-kw-def">salaire ne s'ajuste pas librement</span></div></div>
+      </div>
+    </div>
+
+    <!-- N6 — Demande anticipée et chômage conjoncturel (Keynes) -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📉</span></div>Demande anticipée et chômage conjoncturel</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Pour Keynes, les entreprises embauchent en fonction de la demande qu'elles anticipent pour leurs produits (demande anticipée ou demande effective). Si cette demande est insuffisante, elles n'embauchent pas → chômage conjoncturel (involontaire).</div>
+        <div class="n-schema">
+          <div class="n-schema-title">Le mécanisme keynésien du chômage</div>
+          <div class="n-schema-body">
+            <div class="n-schema-row"><strong>Demande anticipée ↓</strong> → entreprises prévoient moins de ventes</div>
+            <div class="n-schema-row"><span class="n-arr">→</span> Réduction de la production → <strong>moins d'embauches</strong> ou licenciements</div>
+            <div class="n-schema-row"><span class="n-arr">→</span> Chômage ↑ → revenus des ménages ↓ → consommation ↓</div>
+            <div class="n-schema-row"><span class="n-arr">→</span> <strong>Cercle vicieux</strong> : moins de demande → moins de production → plus de chômage</div>
+          </div>
+        </div>
+        <div class="n-retenir">Pour Keynes, le chômage n'est <strong>pas</strong> causé par des salaires trop élevés mais par une <strong>insuffisance de la demande</strong>. Le chômage est <strong>involontaire</strong> : les travailleurs veulent travailler au salaire en vigueur mais ne trouvent pas d'emploi. La solution = relance de la demande par l'État.</div>
+        <div class="n-example">En 2024, l'emploi salarié privé stagne car les entreprises anticipent une croissance faible (+0,7 % prévu). Elles n'embauchent pas, même si des travailleurs sont disponibles. C'est un chômage lié à l'insuffisance de la demande anticipée.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Demande anticipée</span><span class="n-kw-def">prévisions de ventes des entreprises</span></div><div class="n-kw"><span class="n-kw-term">Chômage conjoncturel</span><span class="n-kw-def">insuffisance de la demande</span></div><div class="n-kw"><span class="n-kw-term">Chômage involontaire</span><span class="n-kw-def">Keynes : travailleurs veulent mais ne trouvent pas</span></div></div>
+      </div>
+    </div>
+
+    <!-- N7 — Chômage structurel et imperfections du marché -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🔧</span></div>Chômage structurel et imperfections du marché</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le chômage structurel est causé par des imperfections durables du marché du travail : inadéquation des qualifications, rigidités salariales, réglementation trop stricte, coût du travail trop élevé. Il persiste même en période de croissance.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les sources du chômage structurel</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Inadéquation offre/demande</strong> (mismatch) : les qualifications des chômeurs ne correspondent pas aux postes vacants → tensions de recrutement et chômage coexistent</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Coût du travail élevé</strong> : SMIC + cotisations sociales rendent certains emplois non rentables pour les entreprises, surtout pour les peu qualifiés</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>Rigidités réglementaires</strong> : règles de licenciement strictes freinent l'embauche (les entreprises hésitent à embaucher si elles ne peuvent pas licencier facilement)</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Trappes à inactivité</strong> : si les allocations chômage sont proches du salaire proposé, certains ont peu d'incitation à reprendre un emploi</div></div>
+        </div>
+        <div class="n-retenir">Le chômage structurel est le plus <strong>difficile à réduire</strong> car il nécessite des réformes profondes (formation, flexibilité, baisse du coût du travail). C'est le type de chômage dominant en France : à 7,3 % malgré un taux d'emploi record, il y a un <strong>noyau dur</strong> de chômage lié aux rigidités.</div>
+        <div class="n-example">En 2024, les secteurs du BTP, de la santé et de la restauration peinent à recruter alors que 2,3 millions de personnes sont au chômage. Cette coexistence postes vacants / chômeurs prouve l'inadéquation des qualifications = chômage structurel.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Inadéquation</span><span class="n-kw-def">qualifications ≠ postes vacants</span></div><div class="n-kw"><span class="n-kw-term">Rigidité</span><span class="n-kw-def">règles empêchant l'ajustement</span></div><div class="n-kw"><span class="n-kw-term">Trappe à inactivité</span><span class="n-kw-def">pas d'incitation à travailler</span></div></div>
+      </div>
+    </div>
+
+    <!-- N8 — Classiques vs Keynes : deux visions du chômage -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>⚔️</span></div>Classiques vs Keynes : deux visions</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Les économistes classiques/néoclassiques et les keynésiens s'opposent sur les causes du chômage et les solutions à y apporter. Ce débat est au cœur du programme.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">📐 Classiques / Néoclassiques</div>
+            <div class="nc-item"><strong>Cause :</strong> coût du travail trop élevé (SMIC, cotisations, rigidités)</div>
+            <div class="nc-item"><strong>Type :</strong> chômage volontaire ou structurel</div>
+            <div class="nc-item"><strong>Solution :</strong> baisser le coût du travail, flexibiliser le marché, réduire les contraintes</div>
+            <div class="nc-item"><strong>Rôle de l'État :</strong> minimal (laisser le marché s'ajuster)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">📊 Keynésiens</div>
+            <div class="nc-item"><strong>Cause :</strong> insuffisance de la demande anticipée</div>
+            <div class="nc-item"><strong>Type :</strong> chômage involontaire ou conjoncturel</div>
+            <div class="nc-item"><strong>Solution :</strong> relancer la demande (dépenses publiques, SMIC, aides sociales)</div>
+            <div class="nc-item"><strong>Rôle de l'État :</strong> central (politique de relance)</div>
+          </div>
+        </div>
+        <div class="n-retenir">Au bac, il faut <strong>maîtriser les deux analyses</strong> et savoir les associer aux bons types de chômage. Classiques → chômage structurel → flexibilisation. Keynes → chômage conjoncturel → relance de la demande. En pratique, la France combine les deux approches.</div>
+        <div class="n-example">Réforme du marché du travail 2017 (ordonnances Macron) = approche classique (flexibilité, plafonnement des indemnités prud'homales). Plan de relance 2020-2021 (100 Md€) = approche keynésienne (soutenir la demande pendant le Covid).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Classiques</span><span class="n-kw-def">coût du travail → flexibiliser</span></div><div class="n-kw"><span class="n-kw-term">Keynes</span><span class="n-kw-def">demande insuffisante → relancer</span></div></div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 3 — ANALYSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z3">3</div><div><div class="zone-title">Acquérir les capacités</div><div class="zone-subtitle">5 questions — mobilise tes connaissances</div></div></div>
+  <div class="zone-body">
+    <div class="cap-progress"><div class="cap-progress-label" id="capPct">0 / 5</div><div class="cap-progress-bar"><div class="cap-progress-fill" id="capBar"></div></div></div>
+
+    <div class="analyse-step" data-step="a1" data-cap="Définir l'offre et la demande de travail et les distinguer de l'offre et la demande d'emploi">
+      <div class="analyse-step-header"><div class="analyse-step-num">1</div><div><div class="analyse-step-label">Vocabulaire</div><div class="analyse-step-title">Offre/demande de travail vs d'emploi</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations utilisent correctement le vocabulaire économique ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>L'offre de travail émane des entreprises qui proposent des postes aux candidats</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>L'offre de travail émane des ménages qui proposent leur force de travail, ce qui correspond à la demande d'emploi</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>La demande de travail émane des entreprises qui cherchent de la main-d'œuvre, ce qui correspond à l'offre d'emploi</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Quand le salaire augmente, l'offre de travail diminue car les travailleurs sont moins motivés</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Le vocabulaire est <strong>inversé</strong> : offre de travail = ménages = demande d'emploi. Demande de travail = entreprises = offre d'emploi. Quand le salaire ↑, l'offre de travail <strong>augmente</strong> (plus de gens veulent travailler)." data-partial="Attention au piège du vocabulaire inversé ! <strong>Offre de travail = ménages</strong> (pas les entreprises). Et quand le salaire monte, l'offre de travail augmente." data-bad="Piège classique : <strong>Offre de travail = ménages</strong> (proposent leur force de travail) = demande d'emploi. <strong>Demande de travail = entreprises</strong> (cherchent des travailleurs) = offre d'emploi."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac n°1 :</strong> JAMAIS confondre offre de travail (ménages) et offre d'emploi (entreprises). Le vocabulaire économique est <strong>l'inverse</strong> du langage courant. Au bac, utiliser le vocabulaire économique.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a2" data-cap="Identifier les facteurs déterminant la demande de travail des entreprises">
+      <div class="analyse-step-header"><div class="analyse-step-num">2</div><div><div class="analyse-step-label">Facteurs</div><div class="analyse-step-title">La demande de travail des entreprises</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le coût du travail a augmenté de +15 % depuis 2019. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La demande de travail dépend de 4 facteurs : demande de produits, productivité, substituabilité K/L, et coût du travail</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Si la productivité augmente, les entreprises embauchent toujours plus de travailleurs</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le coût du travail ne comprend que le salaire net versé au salarié</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Une hausse du coût du travail peut inciter les entreprises à substituer du capital au travail (automatisation)</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! La demande de travail dépend de 4 facteurs. Une hausse de productivité peut réduire les embauches (à production constante). Le coût du travail = salaire + <strong>cotisations sociales</strong>. Une hausse du coût incite à automatiser." data-partial="Productivité ↑ peut signifier <strong>moins</strong> de travailleurs nécessaires. Et le coût du travail = salaire <strong>brut + cotisations patronales</strong>, pas seulement le net." data-bad="4 facteurs : demande de produits, productivité, substituabilité, coût. Productivité ↑ → moins de travailleurs (à production constante). Coût du travail = salaire + cotisations patronales."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Productivité ↑ ≠ toujours plus d'embauches. Si une machine fait le travail de 3 personnes, l'entreprise embauche <strong>moins</strong>. Et le coût du travail inclut les <strong>cotisations patronales</strong> (≈ 40 % du brut).</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a3" data-cap="Identifier le rôle du SMIC et des contraintes légales/conventionnelles sur le marché du travail">
+      <div class="analyse-step-header"><div class="analyse-step-num">3</div><div><div class="analyse-step-label">SMIC</div><div class="analyse-step-title">Salaire minimum et marché du travail</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le SMIC est à 11,88 €/h et concerne 12,4 % des salariés. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le SMIC est fixé librement par les entreprises en fonction de leur situation économique</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le SMIC est un prix plancher fixé par l'État, revalorisé au minimum chaque année en fonction de l'inflation</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Selon les keynésiens, le SMIC crée du chômage car il empêche le salaire de baisser au niveau d'équilibre</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Les conventions collectives et le Code du travail constituent des contraintes qui empêchent le salaire de s'ajuster librement</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Le SMIC est fixé par l'<strong>État</strong>, pas par les entreprises. C'est un prix plancher légal. Ce sont les <strong>classiques</strong> (pas les keynésiens) qui disent que le SMIC crée du chômage. Les contraintes légales/conventionnelles empêchent l'ajustement libre." data-partial="C'est les <strong>classiques</strong> qui critiquent le SMIC comme source de chômage. Les <strong>keynésiens</strong>, eux, sont favorables au SMIC car il soutient la consommation." data-bad="SMIC = fixé par l'État (pas les entreprises). Ce sont les <strong>classiques</strong> qui critiquent le SMIC. Les <strong>keynésiens</strong> le soutiennent. Les contraintes légales empêchent l'ajustement libre du salaire."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Ne PAS attribuer la critique du SMIC aux keynésiens ! <strong>Classiques</strong> → le SMIC empêche l'équilibre → chômage. <strong>Keynésiens</strong> → le SMIC soutient la demande → favorable à l'emploi.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a4" data-cap="Distinguer chômage structurel et chômage conjoncturel">
+      <div class="analyse-step-header"><div class="analyse-step-num">4</div><div><div class="analyse-step-label">Chômage</div><div class="analyse-step-title">Structurel vs conjoncturel</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> L'emploi stagne malgré des difficultés de recrutement dans certains secteurs. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le chômage structurel est causé par des inadéquations durables (qualifications, rigidités) et persiste même en période de croissance</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le chômage conjoncturel est le plus difficile à réduire car il est lié aux rigidités du marché</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le chômage conjoncturel est causé par une insuffisance de la demande anticipée et peut se résorber avec la reprise économique</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La coexistence de postes vacants et de chômeurs s'explique uniquement par le chômage conjoncturel</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Structurel</strong> = inadéquations durables, persiste en croissance, le plus difficile. <strong>Conjoncturel</strong> = insuffisance de demande, temporaire, se résorbe avec la reprise. Postes vacants + chômeurs = chômage <strong>structurel</strong> (inadéquation)." data-partial="C'est le chômage <strong>structurel</strong> qui est le plus difficile à réduire et qui explique la coexistence postes vacants / chômeurs (inadéquation)." data-bad="<strong>Structurel</strong> = rigidités durables (inadéquation, coût du travail). <strong>Conjoncturel</strong> = demande insuffisante (temporaire). Postes vacants + chômeurs = preuve d'inadéquation = <strong>structurel</strong>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> La coexistence postes vacants / chômeurs = signe de chômage <strong>structurel</strong> (inadéquation), PAS conjoncturel. Le conjoncturel est temporaire et se résorbe avec la reprise.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a5" data-cap="Opposer l'analyse classique et l'analyse keynésienne du chômage">
+      <div class="analyse-step-header"><div class="analyse-step-num">5</div><div><div class="analyse-step-label">Débat</div><div class="analyse-step-title">Classiques vs Keynes</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le coût du travail augmente (+15 %) tandis que la demande anticipe un ralentissement. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Pour Keynes, il faut baisser le SMIC et les cotisations pour réduire le coût du travail et relancer l'embauche</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Pour Keynes, le chômage est involontaire et résulte d'une insuffisance de la demande anticipée par les entreprises</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Pour les classiques, le chômage est causé par une insuffisance de la demande globale</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Pour les classiques, le chômage résulte d'un coût du travail trop élevé qui empêche le marché de s'équilibrer</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Keynes</strong> = chômage involontaire par insuffisance de demande → relancer les dépenses. <strong>Classiques</strong> = coût du travail trop élevé → flexibiliser, baisser les charges. Ne JAMAIS inverser les deux analyses !" data-partial="Attention à ne pas inverser : <strong>Keynes = demande insuffisante</strong> (pas coût du travail). <strong>Classiques = coût du travail</strong> (pas insuffisance de demande)." data-bad="<strong>Keynes</strong> = chômage involontaire, demande insuffisante, solution = relance. <strong>Classiques</strong> = coût du travail trop élevé, solution = flexibiliser. Ce sont deux visions <strong>opposées</strong>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> C'est LE piège majeur du thème 7 : ne JAMAIS attribuer aux keynésiens l'idée de baisser le coût du travail (c'est classique) ni aux classiques l'idée de relancer la demande (c'est keynésien).</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div id="analyseFinal">
+      <div id="analyseScoreText" style="font-size:18px;font-weight:700;color:var(--eco)"></div>
+      <div id="analyseScoreMsg" style="font-size:14px;color:var(--text-muted);margin:8px 0 12px"></div>
+      <div id="capSummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ZONE 4 — SYNTHÈSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z4">4</div><div><div class="zone-title">Synthèse à trous</div><div class="zone-subtitle">Complète avec le bon vocabulaire</div></div></div>
+  <div class="zone-body">
+    <div class="synthese-hint">💡 Utilise les notions pour retrouver les mots. Pas besoin de majuscule.</div>
+    <div class="synthese-text">
+      L'<input class="trou-input" data-answer="offre de travail" placeholder="..." style="width:160px"><span class="trou-correction"></span> émane des ménages tandis que la <input class="trou-input" data-answer="demande de travail" placeholder="..." style="width:180px"><span class="trou-correction"></span> émane des entreprises.
+      La demande de travail dépend notamment du <input class="trou-input" data-answer="cout du travail" placeholder="..." style="width:160px"><span class="trou-correction"></span> et de la demande pour le produit.
+      Le <input class="trou-input" data-answer="SMIC" placeholder="..." style="width:60px"><span class="trou-correction"></span> est un salaire minimum légal fixé à 11,88 €/h brut en novembre 2024, qui concerne <input class="trou-input" data-answer="12,4" placeholder="..." style="width:60px"><span class="trou-correction"></span> % des salariés du privé.
+      Pour les <input class="trou-input" data-answer="classiques" placeholder="..." style="width:120px"><span class="trou-correction"></span>, le chômage résulte d'un coût du travail trop élevé.
+      Pour <input class="trou-input" data-answer="Keynes" placeholder="..." style="width:90px"><span class="trou-correction"></span>, le chômage est <input class="trou-input" data-answer="involontaire" placeholder="..." style="width:130px"><span class="trou-correction"></span> et résulte d'une insuffisance de la demande anticipée.
+      Le chômage <input class="trou-input" data-answer="structurel" placeholder="..." style="width:120px"><span class="trou-correction"></span> persiste même en période de croissance.
+    </div>
+    <div class="synthese-actions">
+      <button class="synth-btn synth-validate" onclick="validateSynthese()">✅ Vérifier</button>
+      <button class="synth-btn synth-reset" onclick="resetSynthese()">🔄 Réessayer</button>
+    </div>
+    <div class="synthese-score" id="synthScore"></div>
+  </div>
+</div>
+</div>
+
+<!-- FLASHCARD MODE -->
+<div class="content flashcard-mode" id="flashMode">
+<div class="zone"><div class="zone-body">
+  <div class="fc-container"><div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-face fc-front"><div class="fc-num" id="fcNum"></div><h3 id="fcTitle"></h3><div class="fc-tap">👆 Touche pour retourner</div></div>
+    <div class="fc-face fc-back"><p id="fcDef"></p><div class="fc-exemple" id="fcEx"></div></div>
+  </div></div>
+  <div class="fc-rating"><button class="fc-rate green" onclick="rateCard('green')">✅ Je sais</button><button class="fc-rate yellow" onclick="rateCard('yellow')">🟡 Pas sûr</button><button class="fc-rate red" onclick="rateCard('red')">❌ À revoir</button></div>
+  <div class="fc-score-bar" id="fcScoreBar"></div>
+  <div class="fc-nav"><button class="fc-nav-btn prev" onclick="prevCard()">←</button><span class="fc-counter" id="fcCounter"></span><button class="fc-nav-btn next" onclick="nextCard()">→</button></div>
+</div></div>
+</div>
+
+<div class="nav-bottom">
+  <a class="nav-btn prev" href="fiche-eco-7-1.html">← 7.1</a>
+  <span class="nav-counter">Éco 7.2 / 7.3</span>
+  <a class="nav-btn next" href="fiche-eco-7-3.html">7.3 →</a>
+</div>
+<div class="confetti-container" id="confettiBox"></div>
+
+<script>
+const FICHE_ID='eco-7-2';
+const fcData=[
+  {title:"Offre et demande de travail",def:"<strong>Offre de travail</strong> = ménages (proposent leur force de travail) = demande d'emploi<br><strong>Demande de travail</strong> = entreprises (cherchent des travailleurs) = offre d'emploi<br><br>Le vocabulaire est <strong>inversé</strong> par rapport au langage courant !",ex:"Un candidat qui dépose son CV = offre de travail. Une entreprise qui publie une annonce = demande de travail."},
+  {title:"Les 4 facteurs de la demande de travail",def:"<strong>1.</strong> Demande pour le produit (plus de ventes → plus d'embauches)<br><strong>2.</strong> Productivité (productivité ↑ → moins de travailleurs nécessaires)<br><strong>3.</strong> Substituabilité K/L (machines remplacent les travailleurs)<br><strong>4.</strong> Coût du travail (salaire + cotisations : coût ↑ → embauches ↓)",ex:"Restaurant avec plus de clients → embauche. Usine qui installe des robots → réduit les effectifs. Hausse des cotisations → frein à l'embauche."},
+  {title:"Le SMIC",def:"<strong>Salaire Minimum Interprofessionnel de Croissance</strong><br>Prix plancher fixé par l'État<br><br>Nov. 2024 : <strong>11,88 €/h brut</strong> = 1 802 € brut/mois<br><strong>12,4 %</strong> des salariés du privé sont au SMIC<br><br>Revalorisé chaque année (inflation + pouvoir d'achat ouvriers/employés)",ex:"Un employeur ne peut PAS payer moins que 11,88 €/h. Si la productivité d'un salarié est inférieure à ce montant, l'entreprise n'embauche pas (argument classique)."},
+  {title:"Contraintes légales et conventionnelles",def:"Le marché du travail est encadré par :<br><strong>• Contraintes légales</strong> : SMIC, 35h, cotisations, droit du licenciement<br><strong>• Contraintes conventionnelles</strong> : conventions collectives, accords de branche<br><strong>• Négociations salariales</strong> : syndicats vs employeurs<br><br>→ Le salaire ne s'ajuste PAS librement",ex:"La convention collective HCR fixe des minima par échelon. Si le SMIC est supérieur au minimum conventionnel, c'est le SMIC qui s'applique."},
+  {title:"Demande anticipée et chômage conjoncturel (Keynes)",def:"<strong>Demande anticipée</strong> = prévisions de ventes des entreprises<br><br>Si demande anticipée ↓ → production ↓ → embauches ↓ → chômage ↑<br>→ Revenus ↓ → consommation ↓ → <strong>cercle vicieux</strong><br><br>Chômage <strong>involontaire</strong> : les travailleurs veulent travailler mais ne trouvent pas",ex:"En 2024, les entreprises anticipent une croissance faible (+0,7 %) → l'emploi privé stagne → chômage conjoncturel."},
+  {title:"Chômage structurel",def:"Causé par des <strong>imperfections durables</strong> du marché :<br>• Inadéquation des qualifications (mismatch)<br>• Coût du travail élevé (SMIC + cotisations)<br>• Rigidités réglementaires<br>• Trappes à inactivité<br><br>Persiste <strong>même en période de croissance</strong>",ex:"BTP, santé, restauration peinent à recruter alors que 2,3 M de chômeurs. Coexistence postes vacants / chômeurs = inadéquation = structurel."},
+  {title:"Classiques vs Keynes",def:"<strong>Classiques :</strong> coût du travail trop élevé → chômage structurel/volontaire → Solution : flexibiliser, baisser charges<br><br><strong>Keynes :</strong> demande anticipée insuffisante → chômage conjoncturel/involontaire → Solution : relance par l'État (dépenses publiques)<br><br>⚠️ Ne JAMAIS inverser les deux !",ex:"Ordonnances Macron 2017 = approche classique (flexibilité). Plan de relance Covid 2020 = approche keynésienne (soutenir la demande)."}
+];
+let fcIndex=0,fcRatings={};
+function toggleTheme(){const d=document.documentElement,dk=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dk?'light':'dark');document.getElementById('themeBtn').textContent=dk?'🌙':'☀️';try{localStorage.setItem('stmg-theme',dk?'light':'dark')}catch(e){}}
+function setMode(m){document.getElementById('modeFicheBtn').classList.toggle('active',m==='fiche');document.getElementById('modeFlashBtn').classList.toggle('active',m==='flash');document.getElementById('ficheMode').style.display=m==='fiche'?'block':'none';document.getElementById('flashMode').style.display=m==='flash'?'block':'none';if(m==='flash')loadCard()}
+function loadCard(){const c=fcData[fcIndex];document.getElementById('fcNum').textContent=(fcIndex+1)+'/'+fcData.length;document.getElementById('fcTitle').textContent=c.title;document.getElementById('fcDef').innerHTML=c.def;document.getElementById('fcEx').innerHTML='💡 '+c.ex;document.getElementById('fcCounter').textContent=(fcIndex+1)+' / '+fcData.length;document.getElementById('fcCard').classList.remove('flipped');updateFcScore()}
+function flipCard(){document.getElementById('fcCard').classList.toggle('flipped')}
+function nextCard(){fcIndex=(fcIndex+1)%fcData.length;loadCard()}
+function prevCard(){fcIndex=(fcIndex-1+fcData.length)%fcData.length;loadCard()}
+function rateCard(c){fcRatings[fcIndex]=c;try{localStorage.setItem(FICHE_ID+'-fcr',JSON.stringify(fcRatings))}catch(e){}saveProgress();updateFcScore();nextCard()}
+function updateFcScore(){const g=Object.values(fcRatings).filter(v=>v==='green').length,y=Object.values(fcRatings).filter(v=>v==='yellow').length,r=Object.values(fcRatings).filter(v=>v==='red').length;document.getElementById('fcScoreBar').innerHTML=(g?'<span class="fc-score-tag" style="background:var(--success-bg);color:var(--success-text)">✅ '+g+'</span>':'')+(y?'<span class="fc-score-tag" style="background:var(--warning-bg);color:var(--warning-text)">🟡 '+y+'</span>':'')+(r?'<span class="fc-score-tag" style="background:var(--danger-bg);color:var(--danger-text)">❌ '+r+'</span>':'');if(g===fcData.length)launchConfetti()}
+function toggleNotion(c){c.parentElement.querySelectorAll('.notion-card').forEach(n=>{if(n!==c)n.classList.remove('open')});c.classList.toggle('open')}
+let capsUnlocked=0;const totalCaps=5;
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2013\u2014]/g,' ').replace(/\s+/g,' ').trim()}
+document.addEventListener('click',function(e){const m=e.target.closest('.analyse-multi-opt');if(!m||m.classList.contains('locked'))return;m.classList.toggle('selected');const s=m.closest('.analyse-step'),b=s.querySelector('.analyse-validate');b.disabled=s.querySelectorAll('.analyse-multi-opt.selected').length===0});
+function validateMulti(btn){const step=btn.closest('.analyse-step'),container=step.querySelector('.analyse-opts'),cs=new Set(container.getAttribute('data-answers').split(','));let perfect=true,anyWrong=false;step.querySelectorAll('.analyse-multi-opt').forEach(o=>{const i=o.getAttribute('data-idx'),c=cs.has(i),s=o.classList.contains('selected');o.classList.add('locked');if(c&&s)o.classList.add('good');else if(c&&!s){o.classList.add('missed');perfect=false}else if(!c&&s){o.classList.add('bad');anyWrong=true;perfect=false}});btn.disabled=true;btn.style.display='none';const fb=step.querySelector('.analyse-feedback');if(perfect){fb.innerHTML=fb.getAttribute('data-good');fb.className='analyse-feedback show good';step.classList.add('completed');unlockCap(step)}else if(anyWrong){fb.innerHTML=fb.getAttribute('data-bad');fb.className='analyse-feedback show bad'}else{fb.innerHTML=fb.getAttribute('data-partial');fb.className='analyse-feedback show partial'}step.querySelector('.piege-box').style.display='block';checkAnalyseDone()}
+function unlockCap(step){capsUnlocked++;saveProgress();step.querySelector('.cap-tracker').innerHTML='<div class="cap-unlocked">🔓 Capacité débloquée : '+step.getAttribute('data-cap')+'</div>';document.getElementById('capPct').textContent=capsUnlocked+' / '+totalCaps;document.getElementById('capBar').style.width=(capsUnlocked/totalCaps*100)+'%'}
+function checkAnalyseDone(){const d=document.querySelectorAll('.analyse-step.completed').length;if(d<document.querySelectorAll('.analyse-step').length)return;const el=document.getElementById('analyseFinal');el.style.display='block';document.getElementById('analyseScoreText').textContent=capsUnlocked+' / '+totalCaps+' capacités débloquées';document.getElementById('analyseScoreMsg').textContent=capsUnlocked===totalCaps?'🏆 Toutes les capacités maîtrisées !':'Certaines capacités restent à travailler.';let h='';document.querySelectorAll('.analyse-step').forEach(s=>{const ok=s.classList.contains('completed');h+='<div class="cap-line '+(ok?'ok':'fail')+'">'+(ok?'✅':'❌')+' '+s.getAttribute('data-cap')+'</div>'});document.getElementById('capSummary').innerHTML=h;if(capsUnlocked===totalCaps)launchConfetti()}
+function validateSynthese(){setTimeout(saveProgress,100);const inputs=document.querySelectorAll('.trou-input');let c=0,t=inputs.length;inputs.forEach(inp=>{const a=normalize(inp.getAttribute('data-answer')),v=normalize(inp.value),cr=inp.nextElementSibling;inp.classList.remove('correct-trou','wrong-trou');if(v===a){inp.classList.add('correct-trou');c++;cr.classList.remove('show')}else{inp.classList.add('wrong-trou');cr.textContent='\u2192 '+inp.getAttribute('data-answer');cr.classList.add('show')}inp.readOnly=true});const el=document.getElementById('synthScore');el.className='synthese-score show';if(c===t){el.innerHTML='<div style="background:var(--success-bg);color:var(--success-text);padding:16px;border-radius:12px"><strong>🏆 '+c+'/'+t+' — Parfait !</strong><br>Tu maîtrises le vocabulaire.</div>';launchConfetti()}else if(c>=t-2){el.innerHTML='<div style="background:var(--warning-bg);color:var(--warning-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+' — Presque !</strong><br>Les corrections sont en vert.</div>'}else{el.innerHTML='<div style="background:var(--danger-bg);color:var(--danger-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+'</strong><br>Revois les notions puis réessaie.</div>'}}
+function resetSynthese(){document.querySelectorAll('.trou-input').forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('correct-trou','wrong-trou');i.nextElementSibling.classList.remove('show');i.nextElementSibling.textContent=''});document.getElementById('synthScore').className='synthese-score';document.getElementById('synthScore').innerHTML=''}
+function launchConfetti(){const b=document.getElementById('confettiBox'),c=['#AF7AC5','#5B2C6F','#F39C12','#2ECC71','#E74C3C','#3498DB','#F1C40F'];for(let i=0;i<60;i++){const p=document.createElement('div');p.classList.add('confetti-piece');p.style.left=Math.random()*100+'%';p.style.background=c[Math.floor(Math.random()*c.length)];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2+Math.random()*2)+'s';p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';b.appendChild(p)}setTimeout(()=>{b.innerHTML=''},4000)}
+
+function saveProgress(){
+  const fc=Object.values(fcRatings);
+  const g=fc.filter(v=>v==='green').length;
+  const y=fc.filter(v=>v==='yellow').length;
+  const r=fc.filter(v=>v==='red').length;
+  const rated=fc.length;
+  const inputs=document.querySelectorAll('.trou-input');
+  let synthOk=0,synthTot=inputs.length;
+  inputs.forEach(inp=>{if(inp.classList.contains('correct-trou'))synthOk++});
+  const allCaps=capsUnlocked>=totalCaps;
+  const allSynth=synthTot>0&&synthOk===synthTot;
+  const allFc=rated===fcData.length&&r===0&&y===0;
+  const completed=allCaps&&allSynth&&allFc;
+  const data={caps:capsUnlocked,totalCaps:totalCaps,synthese:synthOk,totalSynthese:synthTot,flashcards:{green:g,yellow:y,red:r,total:fcData.length},completed:completed,lastVisit:Date.now()};
+  try{localStorage.setItem('progress-'+FICHE_ID,JSON.stringify(data))}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{try{const t=localStorage.getItem('stmg-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'}}catch(e){}try{const r=JSON.parse(localStorage.getItem(FICHE_ID+'-fcr'));if(r)fcRatings=r}catch(e){}loadCard();saveProgress()});
+</script>
+</body>
+</html>

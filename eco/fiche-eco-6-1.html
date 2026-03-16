@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Éco 6.1 — L'intervention de l'État</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--card-border:#f0eeea;--eco:#5B2C6F;--eco-light:#F3E8F9;--eco-accent:#AF7AC5;--eco-glass:rgba(91,44,111,.06);--text:#2D2D2D;--text-muted:#6B7280;--success:#34D399;--success-bg:#D1FAE5;--success-text:#065F46;--warning:#FBBF24;--warning-bg:#FEF3C7;--warning-text:#92400E;--danger:#F87171;--danger-bg:#FEE2E2;--danger-text:#991B1B;--info-bg:#E8DAEF;--info-text:#5B2C6F;--shadow:0 2px 16px rgba(91,44,111,.08);--radius:16px;--sit-bg1:#FEF9E7;--sit-bg2:#FEF3C7;--sit-text:#78350F;--sit-strong:#92400E;--sit-border:#F59E0B40}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#22223b;--card-border:#333355;--eco-light:#2d1f3d;--eco-glass:rgba(175,122,197,.12);--text:#e0e0e0;--text-muted:#9ca3af;--shadow:0 2px 16px rgba(0,0,0,.3);--sit-bg1:#2d2615;--sit-bg2:#3d3320;--sit-text:#e8d5a0;--sit-strong:#f0c050;--sit-border:#f59e0b30;--info-bg:#3d2d4d;--info-text:#d4a5e8;--success-bg:#1a3d2a;--success-text:#6ee7a0;--warning-bg:#3d3320;--warning-text:#fcd34d;--danger-bg:#3d1a1a;--danger-text:#fca5a5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+.header{background:var(--eco);padding:20px 24px 24px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:60px;background:var(--bg);border-radius:50% 50% 0 0;transition:background .3s}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;color:var(--eco-accent);letter-spacing:.5px;text-transform:uppercase}
+.header h1{font-family:'Playfair Display',serif;font-weight:800;font-size:26px;color:#fff;line-height:1.2;margin-bottom:4px}
+.header .theme-ref{color:var(--eco-accent);font-size:14px;font-weight:500}
+.theme-toggle{background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:#fff;font-size:20px}
+.theme-toggle:hover{background:rgba(255,255,255,.25)}
+.mode-bar{display:flex;gap:8px;padding:12px 16px 0;max-width:600px;margin:0 auto}
+.mode-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .2s;text-align:center}
+.mode-btn.active{background:var(--eco);color:#fff;border-color:var(--eco)}
+.content{padding:12px 16px 100px;max-width:600px;margin:0 auto}
+.zone{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;animation:slideUp .5s ease-out both;transition:background .3s,box-shadow .3s}
+.zone:nth-child(1){animation-delay:.1s}.zone:nth-child(2){animation-delay:.15s}.zone:nth-child(3){animation-delay:.2s}.zone:nth-child(4){animation-delay:.25s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.zone-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--card-border)}
+.zone-number{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.zone-number.z1{background:var(--warning-bg);color:var(--warning-text)}.zone-number.z2{background:var(--eco-light);color:var(--eco)}.zone-number.z3{background:var(--success-bg);color:var(--success-text)}.zone-number.z4{background:var(--info-bg);color:var(--info-text)}
+.zone-title{font-weight:700;font-size:16px}.zone-subtitle{font-size:12px;color:var(--text-muted);font-weight:500}
+.zone-body{padding:20px}
+.situation-box{background:linear-gradient(135deg,var(--sit-bg1),var(--sit-bg2));border-radius:12px;padding:20px}
+.situation-emoji{font-size:32px;margin-bottom:12px;display:block}
+.situation-text{font-size:15px;line-height:1.7;color:var(--sit-text)}
+.situation-text strong{color:var(--sit-strong);font-weight:700}
+.situation-question{margin-top:16px;padding-top:16px;border-top:2px dashed var(--sit-border);font-weight:700;font-size:16px;color:var(--sit-strong)}
+.mini-doc{margin-top:16px;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden}
+.mini-doc-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--eco-glass);font-size:12px;font-weight:700;color:var(--eco);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--card-border)}
+.mini-doc-body{padding:14px 16px}
+.doc-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc-data-item{background:var(--eco-glass);border-radius:8px;padding:10px 12px;text-align:center}
+.doc-data-value{font-size:20px;font-weight:800;color:var(--eco);font-family:'Playfair Display',serif}
+.doc-data-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px}
+.mini-doc-source{font-size:11px;color:var(--text-muted);text-align:right;margin-top:8px;font-style:italic}
+.notions-grid{display:flex;flex-direction:column;gap:10px}
+.notion-card{border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s ease;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--card)}
+.notion-card:hover{border-color:var(--eco-accent);box-shadow:0 2px 12px rgba(175,122,197,.15)}
+.notion-card.open{border-color:var(--eco-accent);background:var(--eco-light)}
+.notion-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.notion-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--eco)}
+.notion-icon{width:32px;height:32px;border-radius:8px;background:var(--eco-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notion-card.open .notion-icon{background:var(--eco)}.notion-card.open .notion-icon span{filter:brightness(10)}
+.notion-chevron{transition:transform .3s ease;color:var(--text-muted)}.notion-card.open .notion-chevron{transform:rotate(180deg);color:var(--eco)}
+.notion-def{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 16px}
+.notion-card.open .notion-def{max-height:2000px;padding:0 16px 16px}
+.n-oneliner{font-size:15px;font-weight:700;color:var(--eco);margin-bottom:10px;line-height:1.5}
+.n-clair{background:var(--eco-glass);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7}
+.n-clair-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--eco);margin-bottom:4px}
+.n-clair strong{font-weight:700}
+.n-example{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--success-bg),#e8faf0);border-radius:10px;font-size:13px;line-height:1.6;color:var(--success-text);border-left:4px solid var(--success)}
+.n-example::before{content:'🔎 Exemple concret — ';font-weight:700}
+[data-theme="dark"] .n-example{background:linear-gradient(135deg,#1a3d2a,#1f4030)}
+.n-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.n-kw{display:inline-flex;flex-direction:column;background:var(--eco);color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;line-height:1.3}
+.n-kw-term{font-weight:700}.n-kw-def{font-weight:400;opacity:.85;font-size:10px}
+.n-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.n-step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--eco);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}.n-step-num:empty{background:transparent;width:26px}.n-step-emoji{flex-shrink:0;width:26px;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none}.n-step-text{font-size:13.5px;line-height:1.6}
+.n-def-simple{font-size:15px;font-weight:600;color:var(--eco);margin-bottom:10px;padding:10px 14px;background:var(--eco-glass);border-radius:10px;border-left:4px solid var(--eco);line-height:1.5}
+.n-detail{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:14px;margin:10px 0;font-size:13.5px;line-height:1.7}
+.n-detail-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco);margin-bottom:8px}
+.n-versus{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--eco-accent);padding:4px 0}
+.n-retenir{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--warning-bg),#fef6d5);border-radius:10px;font-size:13px;line-height:1.6;color:var(--warning-text);border-left:4px solid var(--warning)}
+.n-retenir::before{content:'🧠 À retenir — ';font-weight:700}
+[data-theme="dark"] .n-retenir{background:linear-gradient(135deg,#3d3320,#3a3015)}
+.doc-extract{font-size:14px;line-height:1.8;color:var(--sit-text);font-style:italic;padding:0 4px}
+.doc-extract strong{font-style:normal;color:var(--sit-strong)}
+.doc-source-tag{display:inline-flex;align-items:center;gap:6px;background:var(--eco);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:12px}
+.doc-question-box{margin-top:16px;padding:14px 16px;background:var(--eco-glass);border-radius:10px;border:1.5px solid var(--eco-accent)}
+.doc-question-box .q-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--eco);letter-spacing:.4px;margin-bottom:4px}
+.doc-question-box .q-text{font-weight:700;font-size:15px;color:var(--eco);line-height:1.5}
+.notion-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.nc-col{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.nc-col.gen{background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border:1px solid #AED6F1}
+.nc-col.prov{background:linear-gradient(135deg,var(--eco-light),#E8DAEF);border:1px solid var(--eco-accent)}
+[data-theme="dark"] .nc-col.gen{background:linear-gradient(135deg,#1a2e3d,#1f3347);border-color:#2c5f7a}
+[data-theme="dark"] .nc-col.prov{background:linear-gradient(135deg,#2d1f3d,#3a2552);border-color:#7d3c98}
+.nc-title{text-align:center;font-size:13px;font-weight:700}
+.nc-col.gen .nc-title{color:#1A5276}[data-theme="dark"] .nc-col.gen .nc-title{color:#85C1E9}
+.nc-col.prov .nc-title{color:var(--eco)}[data-theme="dark"] .nc-col.prov .nc-title{color:var(--eco-accent)}
+.nc-item{font-size:12px;line-height:1.4;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}.nc-item:first-of-type{border-top:none}
+.n-schema{margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--card-border)}
+.n-schema-title{background:var(--eco-glass);padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco)}
+.n-schema-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.n-schema-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;color:var(--text)}
+.n-schema-row strong{color:var(--eco);font-weight:700}
+.n-arr{color:var(--eco-accent);font-weight:700;font-size:15px}
+.flashcard-hint{text-align:center;padding:8px;font-size:12px;color:var(--text-muted);font-style:italic}
+.flashcard-mode{display:none}
+.fc-container{position:relative;min-height:280px;perspective:1000px}
+.fc-card{width:100%;min-height:260px;border-radius:16px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--eco),#7D3C98);color:#fff}
+.fc-front .fc-num{font-size:14px;opacity:.7;margin-bottom:8px}
+.fc-front h3{font-size:20px;font-family:'Playfair Display',serif}
+.fc-front .fc-tap{margin-top:16px;font-size:12px;opacity:.6}
+.fc-back{background:var(--card);border:2px solid var(--eco-accent);transform:rotateY(180deg);color:var(--text);text-align:left;overflow-y:auto;align-items:flex-start;justify-content:flex-start}
+.fc-back p{font-size:14px;line-height:1.7}
+.fc-back .fc-exemple{margin-top:12px;padding:10px 12px;background:var(--eco-glass);border-radius:8px;font-size:12.5px;color:var(--eco);font-style:italic}
+.fc-nav{display:flex;gap:12px;margin-top:16px;justify-content:center;align-items:center}
+.fc-nav-btn{padding:10px 24px;border-radius:10px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.fc-nav-btn.prev{background:var(--card);border:1.5px solid var(--card-border);color:var(--text-muted)}.fc-nav-btn.next{background:var(--eco);color:#fff}
+.fc-counter{font-size:14px;font-weight:700;color:var(--eco);min-width:60px;text-align:center}
+.fc-rating{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.fc-rate{padding:8px 16px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.fc-rate.green{background:var(--success-bg);color:var(--success-text)}.fc-rate.yellow{background:var(--warning-bg);color:var(--warning-text)}.fc-rate.red{background:var(--danger-bg);color:var(--danger-text)}
+.fc-rate:hover{transform:scale(1.05)}
+.fc-score-bar{display:flex;gap:6px;justify-content:center;margin-top:12px;font-size:12px;font-weight:600}
+.fc-score-tag{padding:4px 10px;border-radius:6px}
+.analyse-step{margin-bottom:20px;border:1.5px solid var(--card-border);border-radius:14px;overflow:hidden;transition:border-color .3s}
+.analyse-step.completed{border-color:var(--success)}
+.analyse-step-header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--eco-glass);border-bottom:1px solid var(--card-border)}
+.analyse-step-num{width:30px;height:30px;border-radius:50%;background:var(--eco);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;transition:background .3s}
+.analyse-step.completed .analyse-step-num{background:var(--success)}
+.analyse-step-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);font-weight:600}
+.analyse-step-title{font-size:14px;font-weight:700;color:var(--eco)}
+.analyse-step.completed .analyse-step-title{color:var(--success-text)}
+.analyse-step-body{padding:16px}
+.analyse-q{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.55}
+.analyse-q-sub{font-size:12.5px;color:var(--text-muted);font-style:italic;margin-bottom:12px}
+.q-ref{display:inline-block;background:var(--warning-bg);color:var(--warning-text);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:4px;vertical-align:middle}
+.analyse-opts{display:flex;flex-direction:column;gap:8px}
+.analyse-multi-opt{padding:12px 16px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13.5px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;line-height:1.5}
+.analyse-multi-opt:hover:not(.locked){border-color:var(--eco-accent);background:var(--eco-light)}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid #D1D5DB;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.analyse-multi-opt.selected .check-box{background:var(--eco);border-color:var(--eco)}
+.analyse-multi-opt.selected .check-box::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+.analyse-multi-opt.locked{pointer-events:none}
+.analyse-multi-opt.locked.good{background:var(--success-bg);border-color:var(--success)}.analyse-multi-opt.locked.good .check-box{background:var(--success);border-color:var(--success)}
+.analyse-multi-opt.locked.bad{background:var(--danger-bg);border-color:var(--danger);opacity:.6}.analyse-multi-opt.locked.bad .check-box{background:var(--danger);border-color:var(--danger)}
+.analyse-multi-opt.locked.missed{border-color:var(--warning);background:var(--warning-bg);opacity:.8}.analyse-multi-opt.locked.missed .check-box{background:var(--warning);border-color:var(--warning)}
+.analyse-validate{margin-top:10px;padding:10px 20px;border-radius:10px;background:var(--eco);color:#fff;border:none;font-weight:600;font-size:14px;cursor:pointer;width:100%;transition:all .2s}
+.analyse-validate:hover{opacity:.9}.analyse-validate:disabled{opacity:.4;cursor:not-allowed}
+.analyse-feedback{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:13.5px;line-height:1.6;display:none}
+.analyse-feedback.show{display:block}
+.analyse-feedback.good{background:var(--success-bg);color:var(--success-text)}
+.analyse-feedback.bad{background:var(--danger-bg);color:var(--danger-text)}
+.analyse-feedback.partial{background:var(--warning-bg);color:var(--warning-text)}
+.piege-box{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--warning-bg);color:var(--warning-text);font-size:12.5px;line-height:1.5;border-left:4px solid var(--warning);display:none}
+.piege-box strong{font-weight:700}
+.cap-unlocked{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--success-bg);font-size:13px;font-weight:600;color:var(--success-text);animation:capPop .4s ease-out;margin-top:8px}
+@keyframes capPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.analyse-final{text-align:center;padding:20px;border-radius:14px;background:linear-gradient(135deg,var(--eco-light),#E8DAEF);margin-bottom:20px;display:none}
+.analyse-final h3{font-size:22px;color:var(--eco);margin-bottom:4px;font-family:'Playfair Display',serif}
+.analyse-final p{color:var(--text-muted);font-size:14px;margin-bottom:12px}
+.cap-summary{text-align:left;display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.cap-line{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:8px}
+.cap-line.ok{background:var(--success-bg);color:var(--success-text)}.cap-line.fail{background:var(--danger-bg);color:var(--danger-text)}
+.analyse-progress{padding:16px 20px;border-top:1px solid var(--card-border)}
+.analyse-progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.analyse-progress-label{font-size:13px;font-weight:600;color:var(--text-muted)}
+.analyse-progress-pct{font-size:14px;font-weight:700;color:var(--eco)}
+.analyse-bar{height:10px;background:var(--card-border);border-radius:5px;overflow:hidden}
+.analyse-bar-fill{height:100%;transition:width .5s ease;border-radius:5px;background:linear-gradient(90deg,var(--eco-accent),var(--eco))}
+.synthese-text{font-size:15px;line-height:2.4;color:var(--text)}
+.trou-input{display:inline-block;border:none;border-bottom:2.5px dashed var(--eco-accent);background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--eco);padding:2px 4px;width:160px;text-align:center;outline:none;transition:all .3s}
+.trou-input:focus{border-bottom-color:var(--eco);background:var(--eco-light);border-radius:6px 6px 0 0}
+.trou-input.correct-trou{background:var(--success-bg);border-bottom:2.5px solid var(--success);color:var(--success-text);border-radius:6px}
+.trou-input.wrong-trou{background:var(--danger-bg);border-bottom:2.5px solid var(--danger);color:var(--danger-text);border-radius:6px}
+.trou-correction{display:none;font-size:12px;color:var(--success-text);font-weight:600;margin-left:4px}
+.trou-correction.show{display:inline}
+.synthese-hint{font-size:12px;color:var(--text-muted);font-style:italic;margin-bottom:16px;padding:10px 14px;background:var(--eco-glass);border-radius:8px}
+.synthese-actions{display:flex;gap:10px;margin-top:20px}
+.synth-btn{flex:1;padding:12px;border-radius:10px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.synth-validate{background:var(--eco);color:#fff}.synth-reset{background:var(--card-border);color:var(--text-muted)}
+.synthese-score{text-align:center;padding:16px;border-radius:12px;margin-top:16px;display:none}.synthese-score.show{display:block}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti-piece{position:absolute;top:-10px;border-radius:2px;animation:confettiFall 3s ease-in forwards}
+@keyframes confettiFall{0%{transform:translateX(0) rotate(0deg);opacity:1}100%{transform:translateX(var(--drift,30px)) rotate(720deg);opacity:0;top:100vh}}
+.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--card-border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100;transition:background .3s}
+.nav-btn{padding:10px 16px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-weight:600;font-size:13px;cursor:pointer;color:var(--text);transition:all .2s}
+.nav-btn:hover{border-color:var(--eco);color:var(--eco)}
+.nav-counter{font-size:13px;font-weight:600;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top"><div class="header-badge">📘 Économie</div><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+  <h1>L'intervention de l'État</h1>
+  <div class="theme-ref">Thème 6 · Sous-thème 6.1</div>
+</div>
+<div style="max-width:600px;margin:8px auto 0;padding:0 24px;font-size:12px;color:var(--text-muted)"><a href="../index.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Accueil</a> › <a href="../eco.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Économie</a> › <a href="../eco.html#theme6" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Thème 6</a> › <strong>6.1</strong></div>
+<div class="mode-bar"><button class="mode-btn active" id="modeFicheBtn" onclick="setMode('fiche')">📖 Fiche</button><button class="mode-btn" id="modeFlashBtn" onclick="setMode('flash')">🔄 Flashcards</button></div>
+
+<div class="content" id="ficheMode">
+
+<!-- ═══ ZONE 1 — SITUATION RÉELLE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z1">1</div><div><div class="zone-title">Document</div><div class="zone-subtitle">Article de presse + données chiffrées</div></div></div>
+  <div class="zone-body"><div class="situation-box">
+    <div class="doc-source-tag">📰 France 24 — 8 juin 2023</div>
+    <div class="doc-extract">
+      « L'État détient à présent <strong>l'intégralité du capital</strong> et des droits de vote d'EDF », a indiqué Bercy dans un communiqué. <strong>Bruno Le Maire</strong>, ministre de l'Économie, a salué l'opération chiffrée à <strong>9,7 milliards d'euros</strong> : « Cette reprise de contrôle total de notre électricien national était une priorité du gouvernement. »<br><br>
+      La renationalisation, annoncée en <strong>juillet 2022</strong>, « était indispensable pour permettre à EDF de mener de manière accélérée plusieurs chantiers décisifs », notamment celui de la <strong>construction de 6 nouveaux réacteurs nucléaires EPR</strong>. L'État, qui détenait déjà <strong>84 %</strong> du capital, a racheté les <strong>16 % restants</strong> aux actionnaires privés.<br><br>
+      Seul hic : EDF affiche une <strong>dette record de 64,5 milliards d'euros</strong> et une <strong>perte nette de 17,9 milliards</strong> en 2022. Parallèlement, les <strong>finances publiques</strong> françaises sont sous tension.
+    </div>
+    <div style="text-align:right;font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic">D'après France 24, 8 juin 2023</div>
+
+    <div class="mini-doc">
+      <div class="mini-doc-header">📊 Document 2 — Les finances publiques en France (2024)</div>
+      <div class="mini-doc-body">
+        <div class="doc-data" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="doc-data-item"><div class="doc-data-value">1 502 Mds</div><div class="doc-data-label">Recettes publiques</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">1 670 Mds</div><div class="doc-data-label">Dépenses publiques</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">−170 Mds</div><div class="doc-data-label">Déficit public</div></div>
+        </div>
+        <div class="doc-data" style="margin-top:10px">
+          <div class="doc-data-item"><div class="doc-data-value">5,8 %</div><div class="doc-data-label">Déficit / PIB (limite UE : 3 %)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">3 305 Mds</div><div class="doc-data-label">Dette publique = 113 % du PIB (limite : 60 %)</div></div>
+        </div>
+        <div class="mini-doc-source">Source : INSEE, comptes nationaux des administrations publiques, mars 2025</div>
+      </div>
+    </div>
+
+    <div class="doc-question-box">
+      <div class="q-label">Question d'analyse</div>
+      <div class="q-text">❓ Pourquoi l'État a-t-il renationalisé EDF ? En quoi cette décision illustre-t-elle les choix d'intervention de l'État dans l'économie ?</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 2 — NOTIONS ULTRA-CLAIRES ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z2">2</div><div><div class="zone-title">Les notions à connaître</div><div class="zone-subtitle">6 notions — touche pour développer</div></div></div>
+  <div class="zone-body"><div class="notions-grid">
+
+    <!-- N1 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🏛️</span></div>État-gendarme vs État-providence</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Il existe deux conceptions du rôle de l'État : une intervention minimale (État-gendarme) ou une intervention étendue à la protection sociale et à l'économie (État-providence).</div>
+        <div class="n-detail">
+          <div class="n-detail-title">👮 L'État-gendarme</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text">L'État se limite au <strong>strict minimum</strong>. Il n'assure que <strong>4 missions</strong> appelées <strong>fonctions régaliennes</strong> :</div></div>
+          <div class="n-step"><div class="n-step-num"></div><div class="n-step-text">🔹 <strong>Police</strong> → maintien de l'ordre public<br>🔹 <strong>Justice</strong> → application des lois<br>🔹 <strong>Armée</strong> → défense du territoire<br>🔹 <strong>Impôt</strong> → financement de ces trois missions</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text">Tout le reste (santé, éducation, aides sociales, transports…) <strong>ne relève pas de l'État</strong>. Ce sont les acteurs privés et le marché qui s'en chargent.</div></div>
+        </div>
+        <div class="n-versus">VS</div>
+        <div class="n-detail">
+          <div class="n-detail-title">🏥 L'État-providence</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text">L'État va <strong>bien au-delà</strong> des fonctions régaliennes. Il conserve ces 4 missions de base, <strong>mais y ajoute</strong> :</div></div>
+          <div class="n-step"><div class="n-step-num"></div><div class="n-step-text">🔹 <strong>Santé</strong> → hôpitaux publics, Sécurité sociale<br>🔹 <strong>Éducation</strong> → enseignement public gratuit<br>🔹 <strong>Protection sociale</strong> → RSA, APL, allocations<br>🔹 <strong>Régulation économique</strong> → intervention sur les marchés, investissements publics</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>La France est un État-providence.</strong> Les impôts élevés financent l'ensemble de ces missions de service public.</div></div>
+        </div>
+        <div class="n-retenir">« Régalien » = police, justice, armée, impôt. Exclusivement. Tout ce qui dépasse cette liste relève de l'État-providence.</div>
+        <div class="n-example">La renationalisation d'EDF relève de l'État-providence : l'énergie ne figure pas parmi les fonctions régaliennes. L'État intervient au-delà de son rôle minimal.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Fonctions régaliennes</span><span class="n-kw-def">police, justice, armée, impôt</span></div><div class="n-kw"><span class="n-kw-term">Redistribution</span><span class="n-kw-def">réduire les inégalités par les transferts sociaux</span></div><div class="n-kw"><span class="n-kw-term">Services publics</span><span class="n-kw-def">hôpitaux, écoles, transports…</span></div></div>
+      </div>
+    </div>
+
+    <!-- N2 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>⚖️</span></div>Interventionnisme vs libéralisme</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Deux visions de l'économie s'opposent : le libéralisme considère que le marché s'autorégule, l'interventionnisme estime que l'État doit corriger les défaillances du marché.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">📘 Le libéralisme économique</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text">Principe : l'offre et la demande s'équilibrent <strong>naturellement</strong> grâce aux mécanismes du marché. L'intervention de l'État est jugée inutile, voire nuisible.</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text">Penseur de référence : <strong>Adam Smith</strong> (1776) → théorie de la « main invisible » du marché.</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text">Arguments : la libre concurrence stimule l'innovation, la pression fiscale excessive freine la croissance, le secteur privé est plus efficient que le secteur public.</div></div>
+        </div>
+        <div class="n-versus">VS</div>
+        <div class="n-detail">
+          <div class="n-detail-title">📕 L'interventionnisme</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text">Principe : le marché présente des <strong>défaillances</strong> (chômage, inégalités, externalités négatives). L'État doit intervenir pour les corriger.</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text">Penseur de référence : <strong>Keynes</strong> (1936) → l'État doit relancer l'activité économique en période de crise.</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text">Arguments : certains secteurs stratégiques (santé, énergie, défense) ne peuvent être confiés au seul marché. L'État protège l'intérêt général.</div></div>
+        </div>
+        <div class="n-retenir">C'est un <strong>choix de société</strong>. Chaque pays place le curseur différemment entre ces deux visions. Les États-Unis penchent vers le libéralisme, la France vers l'interventionnisme.</div>
+        <div class="n-example">La renationalisation d'EDF est un choix interventionniste : l'État reprend le contrôle d'un secteur stratégique. Un libéral argumenterait que le secteur privé investirait plus efficacement dans le nucléaire.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Libéralisme</span><span class="n-kw-def">autorégulation du marché par l'offre et la demande</span></div><div class="n-kw"><span class="n-kw-term">Interventionnisme</span><span class="n-kw-def">action correctrice de l'État face aux défaillances</span></div><div class="n-kw"><span class="n-kw-term">Défaillances du marché</span><span class="n-kw-def">situations où le marché ne produit pas un résultat optimal</span></div><div class="n-kw"><span class="n-kw-term">Choix de société</span><span class="n-kw-def">arbitrage entre liberté économique et protection collective</span></div></div>
+      </div>
+    </div>
+
+    <!-- N3 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🏭</span></div>Publique, semi-publique, privée</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le degré de participation de l'État au capital d'une entreprise détermine son statut : publique (100 % État), semi-publique (capital mixte) ou privée (0 % État).</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les 3 statuts d'une entreprise</div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">🟣</div><div class="n-step-text"><strong>Entreprise publique</strong> = l'État détient <strong>100 % du capital</strong>. Il exerce seul le pouvoir de décision.<br>→ Exemples : <strong>SNCF</strong>, <strong>RATP</strong>, et depuis 2023 : <strong>EDF</strong></div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">🟡</div><div class="n-step-text"><strong>Entreprise semi-publique</strong> = l'État détient <strong>une partie du capital</strong>, le reste appartient à des actionnaires privés.<br>→ Exemple : <strong>EDF avant 2022</strong> (84 % État + 16 % actionnaires privés)</div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">⚪</div><div class="n-step-text"><strong>Entreprise privée</strong> = l'État ne détient <strong>aucune part</strong>. Le capital appartient exclusivement à des actionnaires privés.<br>→ Exemples : <strong>Orange</strong> (ex-France Télécom), <strong>TotalEnergies</strong></div></div>
+        </div>
+        <div class="n-detail">
+          <div class="n-detail-title">Nationalisation ↔ Privatisation (deux opérations inverses)</div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">➡️</div><div class="n-step-text"><strong>Nationalisation</strong> = l'État <strong>acquiert</strong> des parts d'une entreprise → il renforce son contrôle<br>→ EDF en 2023 : l'État passe de 84 % à 100 % du capital</div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">⬅️</div><div class="n-step-text"><strong>Privatisation</strong> = l'État <strong>cède</strong> ses parts au secteur privé → il réduit son contrôle<br>→ France Télécom en 2004 : l'État vend ses parts → l'entreprise devient Orange (privée)</div></div>
+        </div>
+        <div class="n-retenir">Nationaliser = acquérir des parts (renforcer le contrôle public). Privatiser = céder des parts (transférer au secteur privé). Ce sont deux opérations inverses.</div>
+        <div class="n-example">EDF avant 2022 = semi-publique (84 % État). L'État rachète les 16 % restants pour 9,7 Mds € → EDF redevient 100 % publique. C'est une nationalisation.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Nationalisation</span><span class="n-kw-def">acquisition de parts par l'État → contrôle public</span></div><div class="n-kw"><span class="n-kw-term">Privatisation</span><span class="n-kw-def">cession de parts par l'État → contrôle privé</span></div><div class="n-kw"><span class="n-kw-term">Capital</span><span class="n-kw-def">ensemble des parts de propriété d'une entreprise</span></div></div>
+      </div>
+    </div>
+
+    <!-- N4 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🧾</span></div>Les prélèvements obligatoires</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Les prélèvements obligatoires (PO) désignent l'ensemble des versements imposés par les administrations publiques aux ménages et aux entreprises, sans contrepartie directe.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Deux composantes des prélèvements obligatoires</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>LES IMPÔTS</strong> — On distingue deux catégories :</div></div>
+          <div class="n-step"><div class="n-step-num"></div><div class="n-step-text">
+            🔹 <strong>Impôts directs</strong> = versés directement par le contribuable à l'administration fiscale<br>
+            → <strong>IR</strong> (impôt sur le revenu) = prélevé sur les revenus des ménages<br>
+            → <strong>IS</strong> (impôt sur les sociétés) = prélevé sur les bénéfices des entreprises<br><br>
+            🔹 <strong>Impôts indirects</strong> = intégrés dans le prix des biens et services, supportés par le consommateur<br>
+            → <strong>TVA</strong> (taxe sur la valeur ajoutée) = 20 % du prix de la plupart des biens et services
+          </div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>LES COTISATIONS SOCIALES</strong><br>
+            → Prélevées <strong>sur les salaires</strong> (visibles sur la fiche de paie)<br>
+            → Elles financent la <strong>Sécurité sociale</strong> : assurance maladie, retraite, chômage<br>
+            → C'est la raison de l'écart entre le salaire brut et le salaire net (montant effectivement perçu)</div></div>
+        </div>
+        <div class="n-retenir">PO = impôts + cotisations sociales. En France, ils représentent environ 45 % du PIB, soit l'un des taux les plus élevés d'Europe.</div>
+        <div class="n-example">Un achat à 8 € inclut 1,33 € de TVA (impôt indirect). Sur une fiche de paie, l'IR et les cotisations sont prélevés avant versement du salaire net (impôt direct + cotisations). L'ensemble constitue les prélèvements obligatoires.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Impôt direct</span><span class="n-kw-def">versé directement à l'administration : IR, IS</span></div><div class="n-kw"><span class="n-kw-term">Impôt indirect</span><span class="n-kw-def">intégré dans les prix : TVA</span></div><div class="n-kw"><span class="n-kw-term">Cotisations sociales</span><span class="n-kw-def">prélevées sur les salaires → Sécurité sociale</span></div><div class="n-kw"><span class="n-kw-term">PO ≈ 45 % du PIB</span><span class="n-kw-def">parmi les taux les plus élevés d'Europe</span></div></div>
+      </div>
+    </div>
+
+    <!-- N5 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>💸</span></div>Les dépenses publiques</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Les dépenses publiques représentent l'ensemble des dépenses effectuées par les administrations publiques (État, collectivités territoriales, Sécurité sociale) pour assurer leurs missions de service public.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Trois catégories d'administrations publiques</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>L'ÉTAT CENTRAL</strong> (le gouvernement et ses ministères)<br>
+            → Défense, éducation nationale, police, justice<br>
+            → Principal poste de dépenses publiques</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>LES COLLECTIVITÉS TERRITORIALES</strong> (administrations locales)<br>
+            → <strong>Régions</strong> (ex : Île-de-France) → lycées, transports régionaux<br>
+            → <strong>Départements</strong> (ex : Bouches-du-Rhône) → collèges, action sociale<br>
+            → <strong>Communes</strong> (ex : Marseille) → écoles primaires, voirie, équipements culturels</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>LA SÉCURITÉ SOCIALE</strong> (administrations de sécurité sociale)<br>
+            → Remboursement des dépenses de santé<br>
+            → Versement des pensions de retraite<br>
+            → Indemnisation du chômage</div></div>
+        </div>
+        <div class="n-retenir">En France, les dépenses publiques représentent environ 57 % du PIB (2ᵉ taux le plus élevé d'Europe). Plus de la moitié de la richesse nationale transite par les administrations publiques.</div>
+        <div class="n-example">Les 9,7 Mds € pour la renationalisation d'EDF constituent une dépense de l'État central. La rémunération d'un enseignant est une dépense publique. Le remboursement d'une consultation médicale relève des dépenses de la Sécurité sociale.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">État central</span><span class="n-kw-def">gouvernement et ministères</span></div><div class="n-kw"><span class="n-kw-term">Collectivités territoriales</span><span class="n-kw-def">régions, départements, communes</span></div><div class="n-kw"><span class="n-kw-term">Sécurité sociale</span><span class="n-kw-def">maladie, retraite, chômage</span></div><div class="n-kw"><span class="n-kw-term">57 % du PIB</span><span class="n-kw-def">2ᵉ taux le plus élevé d'Europe</span></div></div>
+      </div>
+    </div>
+
+    <!-- N6 -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📊</span></div>Déficit public vs dette publique</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le déficit public et la dette publique sont deux notions distinctes : le déficit mesure l'écart annuel entre recettes et dépenses (flux), la dette représente le cumul de tous les emprunts passés (stock).</div>
+        <div class="n-detail">
+          <div class="n-detail-title">💡 Comprendre par analogie</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text">Un ménage perçoit <strong>1 000 €</strong> de revenus mais engage <strong>1 200 €</strong> de dépenses.<br>→ Il enregistre un <strong>déficit de 200 €</strong> et doit emprunter pour combler l'écart.</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text">Le mois suivant, même situation : déficit de <strong>150 €</strong>, nouvel emprunt.</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text">Sa <strong>dette</strong> totale = 200 + 150 = <strong>350 €</strong>. C'est l'accumulation de tous les déficits passés.</div></div>
+        </div>
+        <div class="n-detail">
+          <div class="n-detail-title">🇫🇷 Application aux finances publiques françaises</div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">📥</div><div class="n-step-text"><strong>Recettes publiques 2024</strong> : 1 502 milliards d'euros</div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">📤</div><div class="n-step-text"><strong>Dépenses publiques 2024</strong> : 1 670 milliards d'euros</div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">📉</div><div class="n-step-text"><strong>Déficit public 2024</strong> : −170 milliards = <strong>5,8 % du PIB</strong><br>→ Critère européen : <strong>3 %</strong> maximum → la France le dépasse</div></div>
+          <div class="n-step"><div class="n-step-num" style="background:none;font-size:16px">💰</div><div class="n-step-text"><strong>Dette publique totale</strong> : 3 305 milliards = <strong>113 % du PIB</strong><br>→ Critère européen : <strong>60 %</strong> maximum → la France le dépasse également</div></div>
+        </div>
+        <div class="n-retenir">Déficit = <strong>flux</strong> (écart annuel recettes − dépenses). Dette = <strong>stock</strong> (cumul de tous les emprunts). Ne jamais confondre ces deux notions au baccalauréat.</div>
+        <div class="n-example">Pour financer la renationalisation d'EDF (9,7 Mds €), l'État a eu recours à l'emprunt → cela accroît la dette publique. Dans la mesure où les dépenses excédaient déjà les recettes, cette opération creuse également le déficit.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Déficit = flux</span><span class="n-kw-def">écart annuel entre recettes et dépenses</span></div><div class="n-kw"><span class="n-kw-term">Dette = stock</span><span class="n-kw-def">cumul de l'ensemble des emprunts passés</span></div><div class="n-kw"><span class="n-kw-term">Critères UE</span><span class="n-kw-def">déficit &lt; 3 % du PIB, dette &lt; 60 % du PIB</span></div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="flashcard-hint">👆 Touche une notion pour révéler son explication</div>
+  </div>
+</div>
+
+<!-- ═══ ZONE 3 — ANALYSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z3">3</div><div><div class="zone-title">Acquérir les capacités</div><div class="zone-subtitle">5 questions — mobilise tes connaissances sur le cas EDF</div></div></div>
+  <div class="zone-body">
+
+    <div class="analyse-step" data-step="a1" data-cap="Expliquer les différences entre État-gendarme et État-providence">
+      <div class="analyse-step-header"><div class="analyse-step-num">1</div><div><div class="analyse-step-label">Rôle de l'État</div><div class="analyse-step-title">État-gendarme ou État-providence ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes concernant le rôle de l'État et la renationalisation d'EDF ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La renationalisation relève de l'État-gendarme car l'énergie est un enjeu de sécurité nationale, donc régalien</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>La renationalisation relève de l'État-providence car l'intervention dans le secteur énergétique dépasse les fonctions régaliennes</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Les fonctions régaliennes englobent l'énergie, la santé et l'éducation</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>L'État-gendarme se limite strictement aux fonctions de police, justice, armée et impôt</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! La renationalisation d'EDF relève de l'<strong>État-providence</strong>. L'énergie ne figure pas parmi les fonctions régaliennes, qui se limitent à la police, la justice, l'armée et l'impôt." data-partial="Presque ! Les fonctions régaliennes se limitent <strong>strictement</strong> à la police, la justice, l'armée et l'impôt. L'énergie, la santé et l'éducation relèvent de l'État-providence." data-bad="Relisez la notion 1. Les fonctions <strong>régaliennes</strong> = police, justice, armée, impôt exclusivement. Le secteur énergétique relève de l'<strong>État-providence</strong>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> L'énergie est « stratégique » mais pas « régalienne ». <strong>Régalien = police, justice, armée, impôt</strong> exclusivement. Ne pas confondre « important » et « régalien ».</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a2" data-cap="Énumérer les différents modes de financement des dépenses publiques">
+      <div class="analyse-step-header"><div class="analyse-step-num">2</div><div><div class="analyse-step-label">Financement</div><div class="analyse-step-title">Comment l'État finance-t-il ses dépenses ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes concernant le financement des dépenses publiques ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Les impôts (IR, TVA, IS) constituent des prélèvements obligatoires qui financent les dépenses publiques</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>L'État peut créer de la monnaie pour financer ses projets d'investissement</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Les cotisations sociales sont des prélèvements obligatoires qui financent la Sécurité sociale</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>L'emprunt sur les marchés financiers est un mode de financement qui accroît la dette publique</div>
+          <div class="analyse-multi-opt" data-idx="4"><div class="check-box"></div>Les amendes représentent la principale source de recettes de l'État</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Trois sources de financement : <strong>impôts + cotisations</strong> (= prélèvements obligatoires) + <strong>emprunt</strong> (qui accroît la dette). L'État ne peut pas créer de monnaie (compétence de la BCE), et les amendes sont marginales." data-partial="Presque ! Les trois grandes sources sont : <strong>impôts</strong>, <strong>cotisations sociales</strong> et <strong>emprunt</strong>. Seule la BCE détient le pouvoir de création monétaire." data-bad="Les trois modes de financement : <strong>impôts + cotisations = prélèvements obligatoires</strong>, et <strong>emprunt</strong>. L'État ne dispose pas du pouvoir de création monétaire (compétence exclusive de la BCE)."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> L'État ne dispose pas du pouvoir de création monétaire. Depuis l'adoption de l'euro, seule la <strong>BCE</strong> (Banque centrale européenne) détient cette compétence. Lorsque l'État manque de ressources, il doit <strong>emprunter</strong> sur les marchés financiers.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a3" data-cap="Distinguer le déficit public de la dette publique">
+      <div class="analyse-step-header"><div class="analyse-step-num">3</div><div><div class="analyse-step-label">Déficit et dette</div><div class="analyse-step-title">Flux ou stock ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le déficit atteint 5,8 % du PIB et la dette 113 %. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2,4">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le déficit public est un flux : il mesure l'écart entre recettes et dépenses sur une année</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Si le déficit est de 5,8 %, la dette est nécessairement du même ordre de grandeur</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>La dette publique est un stock : elle représente le cumul de tous les emprunts passés</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La France respecte automatiquement les critères européens en tant que membre de l'UE</div>
+          <div class="analyse-multi-opt" data-idx="4"><div class="check-box"></div>La France dépasse les deux seuils fixés par les critères européens (3 % et 60 %)</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Déficit = flux (annuel)</strong>, <strong>dette = stock (cumulé)</strong>. La France dépasse les deux seuils européens : 5,8 % > 3 % et 113 % > 60 %." data-partial="Attention : déficit ≠ dette. Le premier est un <strong>flux annuel</strong>, le second est un <strong>stock cumulé</strong>. L'appartenance à l'UE n'exempte pas du respect des critères de convergence." data-bad="<strong>Déficit = flux annuel</strong> (écart recettes − dépenses). <strong>Dette = stock cumulé</strong> (total des emprunts). Ce sont deux notions distinctes. La France ne respecte aucun des deux critères européens."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Ne jamais confondre déficit et dette ! Le <strong>déficit</strong> = flux annuel (écart recettes − dépenses). La <strong>dette</strong> = stock cumulé. Et l'appartenance à l'UE n'implique pas le respect automatique des critères de convergence.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a4" data-cap="Envisager le degré de participation de l'État via les entreprises publiques, semi-publiques et privées">
+      <div class="analyse-step-header"><div class="analyse-step-num">4</div><div><div class="analyse-step-label">Statut d'EDF</div><div class="analyse-step-title">Publique, semi-publique ou privée ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> À propos du statut d'EDF, quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Avant 2022, EDF était une entreprise privée car des actionnaires privés détenaient une partie du capital</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Avant 2022, EDF était une entreprise semi-publique (84 % détenu par l'État, 16 % par des actionnaires privés)</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>L'État a privatisé EDF en acquérant les 16 % de capital restants</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Depuis 2023, EDF est une entreprise publique car l'État détient la totalité du capital</div>
+          <div class="analyse-multi-opt" data-idx="4"><div class="check-box"></div>La nationalisation désigne l'opération par laquelle l'État cède ses parts au secteur privé</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Avant 2022 = <strong>semi-publique</strong> (capital mixte, 84 % État). Depuis 2023 = <strong>publique</strong> (100 % État). Il s'agit d'une <strong>nationalisation</strong> (acquisition de parts)." data-partial="Attention : semi-publique ≠ privée. Dès lors que l'État détient la majorité du capital, l'entreprise est <strong>semi-publique</strong>. Et acquérir des parts = nationaliser, non privatiser." data-bad="<strong>Semi-publique</strong> = capital mixte (État + privé). <strong>Publique</strong> = 100 % État. <strong>Nationalisation</strong> = acquisition de parts par l'État. <strong>Privatisation</strong> = cession de parts. Ce sont deux opérations <em>inverses</em>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Semi-publique ≠ privée ! Et nationalisation ≠ privatisation : ce sont deux opérations <strong>inverses</strong> (acquérir vs céder des parts).</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a5" data-cap="Opposer interventionnisme et libéralisme comme choix de société">
+      <div class="analyse-step-header"><div class="analyse-step-num">5</div><div><div class="analyse-step-label">Débat</div><div class="analyse-step-title">Arguments interventionnistes vs libéraux</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q">Quels arguments correspondent à la vision <strong>interventionniste</strong> de l'économie ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues — distinguer les arguments interventionnistes des arguments libéraux</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,4">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le secteur privé investirait de manière plus efficiente dans le nucléaire que l'État</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>L'énergie est un bien stratégique dont le contrôle doit revenir à la puissance publique</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>L'État ne devrait pas recourir à l'endettement pour acquérir une entreprise</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La libre concurrence entre entreprises privées permet de réduire les prix pour le consommateur</div>
+          <div class="analyse-multi-opt" data-idx="4"><div class="check-box"></div>Seule la puissance publique peut financer des investissements de très long terme (ex : réacteurs EPR)</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Vision interventionniste : l'énergie est un <strong>bien stratégique</strong> relevant de la puissance publique, et les <strong>investissements de long terme</strong> nécessitent l'intervention de l'État. Les trois autres propositions relèvent de la vision <strong>libérale</strong>." data-partial="« Le privé investirait mieux », « la concurrence réduit les prix », « l'État ne devrait pas s'endetter » = arguments <strong>libéraux</strong>. La vision interventionniste place l'État au centre de la régulation économique." data-bad="Vision interventionniste = <strong>l'État doit intervenir</strong> pour corriger les défaillances du marché. « Le privé serait plus efficient » = argument <strong>libéral</strong>. Ce sont deux visions <strong>opposées</strong>."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Libéral = « le marché est plus efficient ». Interventionniste = « l'État doit agir car le marché présente des défaillances ». Deux visions <strong>opposées</strong> de l'économie.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-final" id="analyseFinal"><h3 id="analyseScoreText"></h3><p id="analyseScoreMsg"></p><div class="cap-summary" id="capSummary"></div></div>
+  </div>
+  <div class="analyse-progress"><div class="analyse-progress-header"><span class="analyse-progress-label">Capacités débloquées</span><span class="analyse-progress-pct" id="capPct">0 / 5</span></div><div class="analyse-bar"><div class="analyse-bar-fill" id="capBar" style="width:0%"></div></div></div>
+</div>
+
+<!-- ═══ ZONE 4 — SYNTHÈSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z4">4</div><div><div class="zone-title">Synthèse à trous</div><div class="zone-subtitle">Complète avec le bon vocabulaire</div></div></div>
+  <div class="zone-body">
+    <div class="synthese-hint">💡 Utilise les notions pour retrouver les mots. Pas besoin de majuscule.</div>
+    <div class="synthese-text">
+      En rachetant 100 % d'EDF, l'État a réalisé une <input class="trou-input" data-answer="nationalisation" placeholder="..."><span class="trou-correction"></span>.
+      Avant 2022, EDF était une entreprise <input class="trou-input" data-answer="semi-publique" placeholder="..."><span class="trou-correction"></span> car l'État détenait 84 % du capital.
+      Cette décision relève de l'État-<input class="trou-input" data-answer="providence" placeholder="..."><span class="trou-correction"></span> car l'énergie dépasse les fonctions régaliennes.
+      C'est un choix <input class="trou-input" data-answer="interventionniste" placeholder="..."><span class="trou-correction"></span>, opposé au <input class="trou-input" data-answer="libéralisme" placeholder="..."><span class="trou-correction"></span> qui préfère laisser le marché agir seul.
+      Pour financer ses dépenses, l'État utilise les <input class="trou-input" data-answer="prélèvements obligatoires" placeholder="..." style="width:220px"><span class="trou-correction"></span> (impôts et cotisations) et l'<input class="trou-input" data-answer="emprunt" placeholder="..."><span class="trou-correction"></span>, ce qui augmente la <input class="trou-input" data-answer="dette" placeholder="..." style="width:100px"><span class="trou-correction"></span> publique.
+      En 2024, le <input class="trou-input" data-answer="déficit" placeholder="..." style="width:100px"><span class="trou-correction"></span> public atteint 5,8 % du PIB, bien au-delà de la limite européenne de 3 %.
+    </div>
+    <div class="synthese-actions">
+      <button class="synth-btn synth-validate" onclick="validateSynthese()">✅ Vérifier</button>
+      <button class="synth-btn synth-reset" onclick="resetSynthese()">🔄 Réessayer</button>
+    </div>
+    <div class="synthese-score" id="synthScore"></div>
+  </div>
+</div>
+</div>
+
+<!-- FLASHCARD MODE -->
+<div class="content flashcard-mode" id="flashMode">
+<div class="zone"><div class="zone-body">
+  <div class="fc-container"><div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-face fc-front"><div class="fc-num" id="fcNum"></div><h3 id="fcTitle"></h3><div class="fc-tap">👆 Touche pour retourner</div></div>
+    <div class="fc-face fc-back"><p id="fcDef"></p><div class="fc-exemple" id="fcEx"></div></div>
+  </div></div>
+  <div class="fc-rating"><button class="fc-rate green" onclick="rateCard('green')">✅ Je sais</button><button class="fc-rate yellow" onclick="rateCard('yellow')">🟡 Pas sûr</button><button class="fc-rate red" onclick="rateCard('red')">❌ À revoir</button></div>
+  <div class="fc-score-bar" id="fcScoreBar"></div>
+  <div class="fc-nav"><button class="fc-nav-btn prev" onclick="prevCard()">←</button><span class="fc-counter" id="fcCounter"></span><button class="fc-nav-btn next" onclick="nextCard()">→</button></div>
+</div></div>
+</div>
+
+<div class="nav-bottom">
+  <a class="nav-btn prev" href="../eco.html#theme6">← Thème 6</a>
+  <span class="nav-counter">Éco 6.1 / 6.4</span>
+  <a class="nav-btn next" href="fiche-eco-6-2.html">6.2 →</a>
+</div>
+<div class="confetti-container" id="confettiBox"></div>
+
+<script>
+const FICHE_ID='eco-6-1';
+const fcData=[
+  {title:"État-gendarme vs État-providence",def:"<strong>État-gendarme</strong> = intervention minimale.<br>Seulement 4 missions : police, justice, armée, impôt.<br><br><strong>État-providence</strong> = intervention large.<br>+ santé, éducation, aides sociales, régulation.<br><br>👉 La France = État-providence.",ex:"Renationaliser EDF = État-providence (l'énergie ≠ régalien)."},
+  {title:"Interventionnisme vs libéralisme",def:"<strong>Libéralisme</strong> (Smith) = le marché se régule seul, l'État ne doit pas intervenir.<br><br><strong>Interventionnisme</strong> (Keynes) = le marché a des défaillances, l'État doit corriger.<br><br>C'est un <strong>choix de société</strong>.",ex:"Nationaliser EDF = interventionnisme. « Le privé ferait mieux » = libéralisme."},
+  {title:"Publique / semi-publique / privée",def:"<strong>Publique</strong> = 100 % État (SNCF, EDF depuis 2023).<br><strong>Semi-publique</strong> = État + privé (EDF avant 2022).<br><strong>Privée</strong> = 0 % État (Orange, Total).<br><br><strong>Nationalisation</strong> = l'État rachète.<br><strong>Privatisation</strong> = l'État vend.",ex:"EDF : semi-publique → publique = nationalisation."},
+  {title:"Les prélèvements obligatoires",def:"= <strong>Impôts</strong> + <strong>cotisations sociales</strong>.<br><br>Directs : IR, IS (payés directement).<br>Indirects : TVA (cachée dans les prix).<br>Cotisations : sur le salaire → Sécu.<br><br>≈ <strong>45 % du PIB</strong>.",ex:"Kebab 8 € → 1,33 € de TVA. Fiche de paie → cotisations. Tout ça = PO."},
+  {title:"Les dépenses publiques",def:"= État central + collectivités + Sécurité sociale.<br><br>Services publics + aides + investissements.<br><br>≈ <strong>57 % du PIB</strong> (2ᵉ en Europe).",ex:"Rachat EDF (9,7 Mds) = dépense État. Salaire prof = dépense publique."},
+  {title:"Déficit (flux) vs dette (stock)",def:"<strong>Déficit</strong> = dépenses > recettes sur <strong>1 an</strong> = flux.<br><br><strong>Dette</strong> = total de tous les emprunts = stock.<br><br>France 2024 : déficit 5,8 % (limite 3 %)<br>Dette 113 % (limite 60 %).",ex:"Ton compte : −200 € ce mois (déficit). Total dû : 350 € (dette)."}
+];
+let fcIndex=0,fcRatings={};
+function toggleTheme(){const d=document.documentElement,dk=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dk?'light':'dark');document.getElementById('themeBtn').textContent=dk?'🌙':'☀️';try{localStorage.setItem('stmg-theme',dk?'light':'dark')}catch(e){}}
+function setMode(m){document.getElementById('modeFicheBtn').classList.toggle('active',m==='fiche');document.getElementById('modeFlashBtn').classList.toggle('active',m==='flash');document.getElementById('ficheMode').style.display=m==='fiche'?'block':'none';document.getElementById('flashMode').style.display=m==='flash'?'block':'none';if(m==='flash')loadCard()}
+function loadCard(){const c=fcData[fcIndex];document.getElementById('fcNum').textContent=(fcIndex+1)+'/'+fcData.length;document.getElementById('fcTitle').textContent=c.title;document.getElementById('fcDef').innerHTML=c.def;document.getElementById('fcEx').innerHTML='💡 '+c.ex;document.getElementById('fcCounter').textContent=(fcIndex+1)+' / '+fcData.length;document.getElementById('fcCard').classList.remove('flipped');updateFcScore()}
+function flipCard(){document.getElementById('fcCard').classList.toggle('flipped')}
+function nextCard(){fcIndex=(fcIndex+1)%fcData.length;loadCard()}
+function prevCard(){fcIndex=(fcIndex-1+fcData.length)%fcData.length;loadCard()}
+function rateCard(c){fcRatings[fcIndex]=c;try{localStorage.setItem(FICHE_ID+'-fcr',JSON.stringify(fcRatings))}catch(e){}saveProgress();updateFcScore();nextCard()}
+function updateFcScore(){const g=Object.values(fcRatings).filter(v=>v==='green').length,y=Object.values(fcRatings).filter(v=>v==='yellow').length,r=Object.values(fcRatings).filter(v=>v==='red').length;document.getElementById('fcScoreBar').innerHTML=(g?'<span class="fc-score-tag" style="background:var(--success-bg);color:var(--success-text)">✅ '+g+'</span>':'')+(y?'<span class="fc-score-tag" style="background:var(--warning-bg);color:var(--warning-text)">🟡 '+y+'</span>':'')+(r?'<span class="fc-score-tag" style="background:var(--danger-bg);color:var(--danger-text)">❌ '+r+'</span>':'');if(g===fcData.length)launchConfetti()}
+function toggleNotion(c){c.parentElement.querySelectorAll('.notion-card').forEach(n=>{if(n!==c)n.classList.remove('open')});c.classList.toggle('open')}
+let capsUnlocked=0;const totalCaps=5;
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2013\u2014]/g,' ').replace(/\s+/g,' ').trim()}
+document.addEventListener('click',function(e){const m=e.target.closest('.analyse-multi-opt');if(!m||m.classList.contains('locked'))return;m.classList.toggle('selected');const s=m.closest('.analyse-step'),b=s.querySelector('.analyse-validate');b.disabled=s.querySelectorAll('.analyse-multi-opt.selected').length===0});
+function validateMulti(btn){const step=btn.closest('.analyse-step'),container=step.querySelector('.analyse-opts'),cs=new Set(container.getAttribute('data-answers').split(','));let perfect=true,anyWrong=false;step.querySelectorAll('.analyse-multi-opt').forEach(o=>{const i=o.getAttribute('data-idx'),c=cs.has(i),s=o.classList.contains('selected');o.classList.add('locked');if(c&&s)o.classList.add('good');else if(c&&!s){o.classList.add('missed');perfect=false}else if(!c&&s){o.classList.add('bad');anyWrong=true;perfect=false}});btn.disabled=true;btn.style.display='none';const fb=step.querySelector('.analyse-feedback');if(perfect){fb.innerHTML=fb.getAttribute('data-good');fb.className='analyse-feedback show good';step.classList.add('completed');unlockCap(step)}else if(anyWrong){fb.innerHTML=fb.getAttribute('data-bad');fb.className='analyse-feedback show bad'}else{fb.innerHTML=fb.getAttribute('data-partial');fb.className='analyse-feedback show partial'}step.querySelector('.piege-box').style.display='block';checkAnalyseDone()}
+function unlockCap(step){capsUnlocked++;saveProgress();step.querySelector('.cap-tracker').innerHTML='<div class="cap-unlocked">🔓 Capacité débloquée : '+step.getAttribute('data-cap')+'</div>';document.getElementById('capPct').textContent=capsUnlocked+' / '+totalCaps;document.getElementById('capBar').style.width=(capsUnlocked/totalCaps*100)+'%'}
+function checkAnalyseDone(){const d=document.querySelectorAll('.analyse-step.completed').length;if(d<document.querySelectorAll('.analyse-step').length)return;const el=document.getElementById('analyseFinal');el.style.display='block';document.getElementById('analyseScoreText').textContent=capsUnlocked+' / '+totalCaps+' capacités débloquées';document.getElementById('analyseScoreMsg').textContent=capsUnlocked===totalCaps?'🏆 Toutes les capacités maîtrisées !':'Certaines capacités restent à travailler.';let h='';document.querySelectorAll('.analyse-step').forEach(s=>{const ok=s.classList.contains('completed');h+='<div class="cap-line '+(ok?'ok':'fail')+'">'+(ok?'✅':'❌')+' '+s.getAttribute('data-cap')+'</div>'});document.getElementById('capSummary').innerHTML=h;if(capsUnlocked===totalCaps)launchConfetti()}
+function validateSynthese(){setTimeout(saveProgress,100);const inputs=document.querySelectorAll('.trou-input');let c=0,t=inputs.length;inputs.forEach(inp=>{const a=normalize(inp.getAttribute('data-answer')),v=normalize(inp.value),cr=inp.nextElementSibling;inp.classList.remove('correct-trou','wrong-trou');if(v===a){inp.classList.add('correct-trou');c++;cr.classList.remove('show')}else{inp.classList.add('wrong-trou');cr.textContent='\u2192 '+inp.getAttribute('data-answer');cr.classList.add('show')}inp.readOnly=true});const el=document.getElementById('synthScore');el.className='synthese-score show';if(c===t){el.innerHTML='<div style="background:var(--success-bg);color:var(--success-text);padding:16px;border-radius:12px"><strong>🏆 '+c+'/'+t+' — Parfait !</strong><br>Tu maîtrises le vocabulaire.</div>';launchConfetti()}else if(c>=t-2){el.innerHTML='<div style="background:var(--warning-bg);color:var(--warning-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+' — Presque !</strong><br>Les corrections sont en vert.</div>'}else{el.innerHTML='<div style="background:var(--danger-bg);color:var(--danger-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+'</strong><br>Revois les notions puis réessaie.</div>'}}
+function resetSynthese(){document.querySelectorAll('.trou-input').forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('correct-trou','wrong-trou');i.nextElementSibling.classList.remove('show');i.nextElementSibling.textContent=''});document.getElementById('synthScore').className='synthese-score';document.getElementById('synthScore').innerHTML=''}
+function launchConfetti(){const b=document.getElementById('confettiBox'),c=['#AF7AC5','#5B2C6F','#F39C12','#2ECC71','#E74C3C','#3498DB','#F1C40F'];for(let i=0;i<60;i++){const p=document.createElement('div');p.classList.add('confetti-piece');p.style.left=Math.random()*100+'%';p.style.background=c[Math.floor(Math.random()*c.length)];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2+Math.random()*2)+'s';p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';b.appendChild(p)}setTimeout(()=>{b.innerHTML=''},4000)}
+
+function saveProgress(){
+  const fc=Object.values(fcRatings);
+  const g=fc.filter(v=>v==='green').length;
+  const y=fc.filter(v=>v==='yellow').length;
+  const r=fc.filter(v=>v==='red').length;
+  const rated=fc.length;
+  const inputs=document.querySelectorAll('.trou-input');
+  let synthOk=0,synthTot=inputs.length;
+  inputs.forEach(inp=>{if(inp.classList.contains('correct-trou'))synthOk++});
+  const allCaps=capsUnlocked>=totalCaps;
+  const allSynth=synthTot>0&&synthOk===synthTot;
+  const allFc=rated===fcData.length&&r===0&&y===0;
+  const completed=allCaps&&allSynth&&allFc;
+  const data={caps:capsUnlocked,totalCaps:totalCaps,synthese:synthOk,totalSynthese:synthTot,flashcards:{green:g,yellow:y,red:r,total:fcData.length},completed:completed,lastVisit:Date.now()};
+  try{localStorage.setItem('progress-'+FICHE_ID,JSON.stringify(data))}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{try{const t=localStorage.getItem('stmg-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'}}catch(e){}try{const r=JSON.parse(localStorage.getItem(FICHE_ID+'-fcr'));if(r)fcRatings=r}catch(e){}loadCard();saveProgress()});
+</script>
+</body>
+</html>

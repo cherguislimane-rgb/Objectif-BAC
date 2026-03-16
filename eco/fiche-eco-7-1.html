@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Éco 7.1 — Activité et chômage</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--card-border:#f0eeea;--eco:#5B2C6F;--eco-light:#F3E8F9;--eco-accent:#AF7AC5;--eco-glass:rgba(91,44,111,.06);--text:#2D2D2D;--text-muted:#6B7280;--success:#34D399;--success-bg:#D1FAE5;--success-text:#065F46;--warning:#FBBF24;--warning-bg:#FEF3C7;--warning-text:#92400E;--danger:#F87171;--danger-bg:#FEE2E2;--danger-text:#991B1B;--info-bg:#E8DAEF;--info-text:#5B2C6F;--shadow:0 2px 16px rgba(91,44,111,.08);--radius:16px;--sit-bg1:#FEF9E7;--sit-bg2:#FEF3C7;--sit-text:#78350F;--sit-strong:#92400E;--sit-border:#F59E0B40}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#22223b;--card-border:#333355;--eco-light:#2d1f3d;--eco-glass:rgba(175,122,197,.12);--text:#e0e0e0;--text-muted:#9ca3af;--shadow:0 2px 16px rgba(0,0,0,.3);--sit-bg1:#2d2615;--sit-bg2:#3d3320;--sit-text:#e8d5a0;--sit-strong:#f0c050;--sit-border:#f59e0b30;--info-bg:#3d2d4d;--info-text:#d4a5e8;--success-bg:#1a3d2a;--success-text:#6ee7a0;--warning-bg:#3d3320;--warning-text:#fcd34d;--danger-bg:#3d1a1a;--danger-text:#fca5a5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+.header{background:var(--eco);padding:20px 24px 24px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:60px;background:var(--bg);border-radius:50% 50% 0 0;transition:background .3s}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;color:var(--eco-accent);letter-spacing:.5px;text-transform:uppercase}
+.header h1{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;color:#fff;line-height:1.2;margin-bottom:4px}
+.header .theme-ref{color:var(--eco-accent);font-size:14px;font-weight:500}
+.theme-toggle{background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:#fff;font-size:20px}
+.theme-toggle:hover{background:rgba(255,255,255,.25)}
+.mode-bar{display:flex;gap:8px;padding:12px 16px 0;max-width:600px;margin:0 auto}
+.mode-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .2s;text-align:center}
+.mode-btn.active{background:var(--eco);color:#fff;border-color:var(--eco)}
+.content{padding:12px 16px 100px;max-width:600px;margin:0 auto}
+.zone{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;animation:slideUp .5s ease-out both;transition:background .3s,box-shadow .3s}
+.zone:nth-child(1){animation-delay:.1s}.zone:nth-child(2){animation-delay:.15s}.zone:nth-child(3){animation-delay:.2s}.zone:nth-child(4){animation-delay:.25s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.zone-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--card-border)}
+.zone-number{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.zone-number.z1{background:var(--warning-bg);color:var(--warning-text)}.zone-number.z2{background:var(--eco-light);color:var(--eco)}.zone-number.z3{background:var(--success-bg);color:var(--success-text)}.zone-number.z4{background:var(--info-bg);color:var(--info-text)}
+.zone-title{font-weight:700;font-size:16px}.zone-subtitle{font-size:12px;color:var(--text-muted);font-weight:500}
+.zone-body{padding:20px}
+.situation-box{background:linear-gradient(135deg,var(--sit-bg1),var(--sit-bg2));border-radius:12px;padding:20px}
+.doc-extract{font-size:14px;line-height:1.8;color:var(--sit-text);font-style:italic;padding:0 4px}
+.doc-extract strong{font-style:normal;color:var(--sit-strong)}
+.doc-source-tag{display:inline-flex;align-items:center;gap:6px;background:var(--eco);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:12px}
+.mini-doc{margin-top:16px;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden}
+.mini-doc-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--eco-glass);font-size:12px;font-weight:700;color:var(--eco);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--card-border)}
+.mini-doc-body{padding:14px 16px}
+.doc-data{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc-data-item{background:var(--eco-glass);border-radius:8px;padding:10px 12px;text-align:center}
+.doc-data-value{font-size:20px;font-weight:800;color:var(--eco);font-family:'Playfair Display',serif}
+.doc-data-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px}
+.mini-doc-source{font-size:11px;color:var(--text-muted);text-align:right;margin-top:8px;font-style:italic}
+.doc-question-box{margin-top:16px;padding:14px 16px;background:var(--eco-glass);border-radius:10px;border:1.5px solid var(--eco-accent)}
+.doc-question-box .q-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--eco);letter-spacing:.4px;margin-bottom:4px}
+.doc-question-box .q-text{font-weight:700;font-size:15px;color:var(--eco);line-height:1.5}
+.notions-grid{display:flex;flex-direction:column;gap:10px}
+.notion-card{border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s ease;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--card)}
+.notion-card:hover{border-color:var(--eco-accent);box-shadow:0 2px 12px rgba(175,122,197,.15)}
+.notion-card.open{border-color:var(--eco-accent);background:var(--eco-light)}
+.notion-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.notion-label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--eco)}
+.notion-icon{width:32px;height:32px;border-radius:8px;background:var(--eco-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notion-card.open .notion-icon{background:var(--eco)}.notion-card.open .notion-icon span{filter:brightness(10)}
+.notion-chevron{transition:transform .3s ease;color:var(--text-muted)}.notion-card.open .notion-chevron{transform:rotate(180deg);color:var(--eco)}
+.notion-def{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 16px}
+.notion-card.open .notion-def{max-height:2500px;padding:0 16px 16px}
+.n-def-simple{font-size:15px;font-weight:600;color:var(--eco);margin-bottom:10px;padding:10px 14px;background:var(--eco-glass);border-radius:10px;border-left:4px solid var(--eco);line-height:1.5}
+.n-detail{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:14px;margin:10px 0;font-size:13.5px;line-height:1.7}
+.n-detail-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco);margin-bottom:8px}
+.n-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.n-step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--eco);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}.n-step-text{font-size:13.5px;line-height:1.6}
+.n-retenir{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--warning-bg),#fef6d5);border-radius:10px;font-size:13px;line-height:1.6;color:var(--warning-text);border-left:4px solid var(--warning)}
+.n-retenir::before{content:'🧠 À retenir — ';font-weight:700}
+[data-theme="dark"] .n-retenir{background:linear-gradient(135deg,#3d3320,#3a3015)}
+.n-example{margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,var(--success-bg),#e8faf0);border-radius:10px;font-size:13px;line-height:1.6;color:var(--success-text);border-left:4px solid var(--success)}
+.n-example::before{content:'🔎 Exemple concret — ';font-weight:700}
+[data-theme="dark"] .n-example{background:linear-gradient(135deg,#1a3d2a,#1f4030)}
+.n-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.n-kw{display:inline-flex;flex-direction:column;background:var(--eco);color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;line-height:1.3}
+.n-kw-term{font-weight:700}.n-kw-def{font-weight:400;opacity:.85;font-size:10px}
+.notion-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.nc-col{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.nc-col.gen{background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border:1px solid #AED6F1}
+.nc-col.prov{background:linear-gradient(135deg,var(--eco-light),#E8DAEF);border:1px solid var(--eco-accent)}
+[data-theme="dark"] .nc-col.gen{background:linear-gradient(135deg,#1a2e3d,#1f3347);border-color:#2c5f7a}
+[data-theme="dark"] .nc-col.prov{background:linear-gradient(135deg,#2d1f3d,#3a2552);border-color:#7d3c98}
+.nc-title{text-align:center;font-size:13px;font-weight:700}
+.nc-col.gen .nc-title{color:#1A5276}[data-theme="dark"] .nc-col.gen .nc-title{color:#85C1E9}
+.nc-col.prov .nc-title{color:var(--eco)}[data-theme="dark"] .nc-col.prov .nc-title{color:var(--eco-accent)}
+.nc-item{font-size:12px;line-height:1.4;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}.nc-item:first-of-type{border-top:none}
+.n-schema{margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--card-border)}
+.n-schema-title{background:var(--eco-glass);padding:8px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--eco)}
+.n-schema-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.n-schema-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;color:var(--text)}
+.n-schema-row strong{color:var(--eco);font-weight:700}
+.n-arr{color:var(--eco-accent);font-weight:700;font-size:15px}
+.flashcard-mode{display:none}
+.fc-container{position:relative;min-height:280px;perspective:1000px}
+.fc-card{width:100%;min-height:260px;border-radius:16px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;min-height:260px;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--eco),#7D3C98);color:#fff}
+.fc-back{background:var(--card);border:2px solid var(--eco-accent);transform:rotateY(180deg);color:var(--text);justify-content:flex-start;align-items:flex-start;text-align:left;overflow-y:auto;max-height:400px}
+.fc-num{font-size:12px;opacity:.7;margin-bottom:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.fc-front h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-bottom:12px}
+.fc-tap{font-size:13px;opacity:.6;margin-top:16px}
+.fc-back p{font-size:14px;line-height:1.7;margin-bottom:12px}
+.fc-exemple{font-size:13px;background:var(--eco-glass);border-radius:8px;padding:10px 12px;line-height:1.6;width:100%}
+.fc-rating{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.fc-rate{padding:10px 18px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.fc-rate:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fc-rate.green:hover{border-color:var(--success);background:var(--success-bg)}
+.fc-rate.yellow:hover{border-color:var(--warning);background:var(--warning-bg)}
+.fc-rate.red:hover{border-color:var(--danger);background:var(--danger-bg)}
+.fc-score-bar{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fc-score-tag{padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.fc-nav-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--card-border);background:var(--card);font-size:18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.fc-nav-btn:hover{border-color:var(--eco);background:var(--eco-light)}
+.fc-counter{font-size:14px;font-weight:600;color:var(--text-muted)}
+.analyse-step{border:1.5px solid var(--card-border);border-radius:12px;margin-bottom:16px;overflow:hidden;transition:border-color .3s}
+.analyse-step.completed{border-color:var(--success)}
+.analyse-step-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--eco-glass)}
+.analyse-step-num{width:30px;height:30px;border-radius:50%;background:var(--eco);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.analyse-step-label{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.analyse-step-title{font-weight:700;font-size:14px;color:var(--eco)}
+.analyse-step-body{padding:16px}
+.analyse-q{font-weight:600;font-size:14px;line-height:1.5;margin-bottom:4px}
+.q-ref{display:inline-block;background:var(--eco);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.analyse-q-sub{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+.analyse-multi-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--card-border);border-radius:10px;margin-bottom:8px;font-size:13px;line-height:1.5;cursor:pointer;transition:all .2s;user-select:none}
+.analyse-multi-opt:hover{border-color:var(--eco-accent);background:var(--eco-glass)}
+.analyse-multi-opt.selected{border-color:var(--eco);background:var(--eco-light)}
+.analyse-multi-opt.locked{pointer-events:none;cursor:default}
+.analyse-multi-opt.good{border-color:var(--success);background:var(--success-bg);color:var(--success-text)}
+.analyse-multi-opt.bad{border-color:var(--danger);background:var(--danger-bg);color:var(--danger-text);text-decoration:line-through;opacity:.7}
+.analyse-multi-opt.missed{border-color:var(--warning);background:var(--warning-bg);color:var(--warning-text)}
+.check-box{width:20px;height:20px;border:2px solid var(--card-border);border-radius:6px;flex-shrink:0;margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.analyse-multi-opt.selected .check-box{background:var(--eco);border-color:var(--eco)}
+.analyse-multi-opt.selected .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.good .check-box{background:var(--success);border-color:var(--success)}.analyse-multi-opt.good .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.bad .check-box{background:var(--danger);border-color:var(--danger)}.analyse-multi-opt.bad .check-box::after{content:'✗';color:#fff;font-size:12px;font-weight:700}
+.analyse-multi-opt.missed .check-box{background:var(--warning);border-color:var(--warning)}.analyse-multi-opt.missed .check-box::after{content:'!';color:#fff;font-size:12px;font-weight:700}
+.analyse-validate{width:100%;padding:12px;border-radius:10px;background:var(--eco);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:opacity .2s}
+.analyse-validate:disabled{opacity:.4;cursor:not-allowed}
+.analyse-feedback{display:none;padding:14px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.6}
+.analyse-feedback.show{display:block}
+.analyse-feedback.good{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success)}
+.analyse-feedback.bad{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger)}
+.analyse-feedback.partial{background:var(--warning-bg);color:var(--warning-text);border:1px solid var(--warning)}
+.piege-box{display:none;margin-top:12px;padding:12px 14px;background:linear-gradient(135deg,var(--danger-bg),#fde8e8);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--danger-text);border-left:4px solid var(--danger)}
+[data-theme="dark"] .piege-box{background:linear-gradient(135deg,#3d1a1a,#3a1515)}
+.cap-tracker{margin-top:8px}.cap-unlocked{font-size:12px;font-weight:600;color:var(--success-text);background:var(--success-bg);padding:6px 12px;border-radius:8px;display:inline-block}
+.cap-progress{margin-bottom:16px;padding:12px 16px;background:var(--eco-glass);border-radius:10px;display:flex;align-items:center;gap:12px}
+.cap-progress-label{font-size:12px;font-weight:700;color:var(--eco);white-space:nowrap}
+.cap-progress-bar{flex:1;height:8px;background:var(--card-border);border-radius:4px;overflow:hidden}
+.cap-progress-fill{height:100%;background:var(--success);border-radius:4px;transition:width .5s ease;width:0}
+#analyseFinal{display:none;margin-top:16px;padding:20px;background:var(--eco-glass);border-radius:12px;text-align:center}
+.cap-line{font-size:13px;padding:4px 0;text-align:left}.cap-line.ok{color:var(--success-text)}.cap-line.fail{color:var(--danger-text)}
+.synthese-hint{font-size:13px;color:var(--text-muted);margin-bottom:16px;font-style:italic}
+.synthese-text{font-size:14.5px;line-height:2.4}
+.trou-input{border:none;border-bottom:2px dashed var(--eco-accent);background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--eco);width:180px;padding:2px 4px;outline:none;transition:border-color .2s}
+.trou-input:focus{border-color:var(--eco)}
+.trou-input.correct-trou{border-color:var(--success);color:var(--success-text);background:var(--success-bg);border-radius:4px}
+.trou-input.wrong-trou{border-color:var(--danger);color:var(--danger-text);background:var(--danger-bg);border-radius:4px}
+.trou-correction{font-size:12px;font-weight:700;color:var(--success-text);display:none;margin-left:4px}
+.trou-correction.show{display:inline}
+.synthese-actions{display:flex;gap:10px;margin-top:20px}
+.synth-btn{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--card-border);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.synth-validate{background:var(--eco);color:#fff;border-color:var(--eco)}
+.synthese-score{margin-top:16px}
+.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--card-border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.nav-btn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--card-border);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
+.nav-btn:hover{border-color:var(--eco);color:var(--eco)}
+.nav-counter{font-size:12px;color:var(--text-muted);font-weight:600}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti-piece{position:absolute;top:-10px;border-radius:3px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-badge">📘 Économie</div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+  <h1>Activité et chômage</h1>
+  <div class="theme-ref">Thème 7 · Sous-thème 7.1</div>
+</div>
+
+<div style="max-width:600px;margin:8px auto 0;padding:0 24px;font-size:12px;color:var(--text-muted)"><a href="../index.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Accueil</a> › <a href="../eco.html" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Économie</a> › <a href="../eco.html#theme7" style="color:var(--eco-accent);text-decoration:none;font-weight:600">Thème 7</a> › <strong>7.1</strong></div>
+<div class="mode-bar">
+  <button class="mode-btn active" id="modeFicheBtn" onclick="setMode('fiche')">📝 Fiche</button>
+  <button class="mode-btn" id="modeFlashBtn" onclick="setMode('flash')">🃏 Flashcards</button>
+</div>
+
+<div class="content" id="ficheMode">
+
+<!-- ═══ ZONE 1 — SITUATION RÉELLE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z1">1</div><div><div class="zone-title">Document</div><div class="zone-subtitle">INSEE — Le marché du travail en France en 2024</div></div></div>
+  <div class="zone-body"><div class="situation-box">
+    <div class="doc-source-tag">📰 INSEE — Février 2025</div>
+    <div class="doc-extract">
+      Au 4<sup>e</sup> trimestre 2024, le <strong>taux de chômage</strong> en France s'établit à <strong>7,3 %</strong> de la population active (définition BIT), quasi stable sur l'année. Le nombre de chômeurs atteint <strong>2,3 millions</strong> de personnes.<br><br>
+      Le <strong>taux d'emploi</strong> des 15-64 ans atteint <strong>68,8 %</strong>, son <strong>plus haut niveau depuis 1975</strong>. Cependant, l'emploi salarié privé a stagné en 2024, avec même <strong>50 100 destructions de postes</strong> au dernier trimestre.<br><br>
+      Le <strong>sous-emploi</strong> concerne <strong>4,3 %</strong> des personnes en emploi, principalement des personnes à temps partiel souhaitant travailler davantage.
+    </div>
+    <div style="text-align:right;font-size:11px;color:var(--text-muted);margin-top:6px;font-style:italic">D'après INSEE, « Emploi, chômage, revenus du travail », édition 2025 ; DARES, T4 2024</div>
+
+    <div class="mini-doc">
+      <div class="mini-doc-header">📊 Document 2 — Indicateurs clés du marché du travail (T4 2024)</div>
+      <div class="mini-doc-body">
+        <div class="doc-data" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="doc-data-item"><div class="doc-data-value">7,3 %</div><div class="doc-data-label">Taux de chômage (BIT)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">68,8 %</div><div class="doc-data-label">Taux d'emploi (15-64 ans)</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">73,6 %</div><div class="doc-data-label">Taux d'activité (15-64 ans)</div></div>
+        </div>
+        <div class="doc-data" style="margin-top:10px">
+          <div class="doc-data-item"><div class="doc-data-value">2,3 M</div><div class="doc-data-label">Nombre de chômeurs</div></div>
+          <div class="doc-data-item"><div class="doc-data-value">4,3 %</div><div class="doc-data-label">Sous-emploi</div></div>
+        </div>
+        <div class="mini-doc-source">Source : INSEE, Enquête Emploi T4 2024 ; DARES</div>
+      </div>
+    </div>
+
+    <div class="doc-question-box">
+      <div class="q-label">Question d'analyse</div>
+      <div class="q-text">❓ Comment peut-on avoir un taux d'emploi record (68,8 %) et pourtant un chômage qui persiste à 7,3 % ? Quelles formes de chômage expliquent cette situation ?</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 2 — NOTIONS ULTRA-CLAIRES ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z2">2</div><div><div class="zone-title">Les notions à connaître</div><div class="zone-subtitle">6 notions — touche pour développer</div></div></div>
+  <div class="zone-body"><div class="notions-grid">
+
+    <!-- N1 — Population active / inactive -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>👥</span></div>Population active et population inactive</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">La population active regroupe toutes les personnes en âge de travailler (15-64 ans) qui exercent un emploi ou qui en recherchent un. La population inactive regroupe celles qui n'occupent pas d'emploi et n'en cherchent pas.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">👷 Population active</div>
+            <div class="nc-item"><strong>Actifs occupés</strong> = personnes en emploi (salariés, indépendants)</div>
+            <div class="nc-item"><strong>Chômeurs</strong> = sans emploi, en cherchent un, disponibles (BIT)</div>
+            <div class="nc-item">Population active = actifs occupés + chômeurs</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">🏠 Population inactive</div>
+            <div class="nc-item"><strong>Étudiants</strong> à temps plein</div>
+            <div class="nc-item"><strong>Retraités</strong></div>
+            <div class="nc-item"><strong>Personnes au foyer</strong></div>
+            <div class="nc-item"><strong>Personnes découragées</strong> (ne cherchent plus)</div>
+          </div>
+        </div>
+        <div class="n-schema">
+          <div class="n-schema-title">Formule — Taux d'activité</div>
+          <div class="n-schema-body">
+            <div class="n-schema-row"><strong>Taux d'activité</strong> = Population active ÷ Population en âge de travailler × 100</div>
+            <div class="n-schema-row">En France (T4 2024) : <strong>73,6 %</strong> des 15-64 ans sont actifs</div>
+          </div>
+        </div>
+        <div class="n-retenir">Un <strong>chômeur BIT</strong> doit remplir 3 conditions : être sans emploi, rechercher activement un emploi, être disponible sous 15 jours. Quelqu'un qui ne cherche plus = <strong>inactif</strong>, pas chômeur.</div>
+        <div class="n-example">Un étudiant de 20 ans en licence est inactif. S'il travaille en alternance, il devient actif occupé. S'il arrête ses études et cherche un emploi, il devient chômeur (actif).</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Population active</span><span class="n-kw-def">en emploi + chômeurs</span></div><div class="n-kw"><span class="n-kw-term">Population inactive</span><span class="n-kw-def">ni en emploi, ni en recherche</span></div><div class="n-kw"><span class="n-kw-term">Taux d'activité</span><span class="n-kw-def">actifs ÷ 15-64 ans × 100</span></div></div>
+      </div>
+    </div>
+
+    <!-- N2 — Taux de chômage et taux d'emploi -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📏</span></div>Taux de chômage et taux d'emploi</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le taux de chômage mesure la part des chômeurs dans la population active. Le taux d'emploi mesure la part des personnes en emploi dans la population en âge de travailler. Ces deux indicateurs sont complémentaires.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">📉 Taux de chômage</div>
+            <div class="nc-item"><strong>Formule :</strong> Chômeurs ÷ Population active × 100</div>
+            <div class="nc-item"><strong>Mesure :</strong> difficulté à trouver un emploi</div>
+            <div class="nc-item"><strong>France T4 2024 :</strong> 7,3 %</div>
+            <div class="nc-item"><strong>Limite :</strong> exclut les découragés (devenus inactifs)</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">📈 Taux d'emploi</div>
+            <div class="nc-item"><strong>Formule :</strong> Actifs occupés ÷ Pop. 15-64 ans × 100</div>
+            <div class="nc-item"><strong>Mesure :</strong> capacité à mobiliser la main-d'œuvre</div>
+            <div class="nc-item"><strong>France T4 2024 :</strong> 68,8 % (record)</div>
+            <div class="nc-item"><strong>Avantage :</strong> inclut les inactifs dans le calcul</div>
+          </div>
+        </div>
+        <div class="n-schema">
+          <div class="n-schema-title">Relation entre les trois taux</div>
+          <div class="n-schema-body">
+            <div class="n-schema-row"><strong>Taux d'activité</strong> = <strong>Taux d'emploi</strong> + <strong>Taux de chômage</strong> (rapporté à la pop. 15-64 ans)</div>
+            <div class="n-schema-row">73,6 % ≈ 68,8 % + part des chômeurs dans les 15-64 ans</div>
+          </div>
+        </div>
+        <div class="n-retenir">Le taux de chômage peut baisser sans que la situation s'améliore si des chômeurs <strong>découragés</strong> deviennent inactifs. Le <strong>taux d'emploi</strong> est un indicateur plus fiable car il rapporte les emplois à toute la population en âge de travailler.</div>
+        <div class="n-example">En France en 2024 : taux de chômage 7,3 % (stable) + taux d'emploi 68,8 % (record). La réforme des retraites augmente le taux d'emploi des 60-64 ans (+3,4 points en 2024) car les seniors restent plus longtemps actifs.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Taux de chômage</span><span class="n-kw-def">chômeurs ÷ actifs × 100</span></div><div class="n-kw"><span class="n-kw-term">Taux d'emploi</span><span class="n-kw-def">en emploi ÷ 15-64 ans × 100</span></div><div class="n-kw"><span class="n-kw-term">Chômeur BIT</span><span class="n-kw-def">sans emploi + cherche + disponible</span></div></div>
+      </div>
+    </div>
+
+    <!-- N3 — Les différentes formes de chômage -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>🔀</span></div>Les différentes formes de chômage</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le chômage prend différentes formes selon ses causes. On distingue principalement le chômage conjoncturel (lié à l'activité économique) et le chômage structurel (lié au fonctionnement du marché du travail).</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Les principales formes de chômage</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Chômage conjoncturel</strong> → causé par un ralentissement de l'activité économique (récession, baisse de la demande). Temporaire, il se résorbe avec la reprise.</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>Chômage structurel</strong> → causé par des déséquilibres durables du marché du travail : inadéquation des qualifications, rigidités, coût du travail trop élevé. Persistant même en période de croissance.</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>Chômage frictionnel</strong> (ou de plein emploi) → période de transition entre deux emplois. Incompressible, il existe même quand l'économie fonctionne bien.</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Chômage volontaire</strong> → selon les économistes classiques, certaines personnes refusent de travailler au salaire du marché (ex : le salaire minimum serait trop élevé pour certains postes).</div></div>
+          <div class="n-step"><div class="n-step-num">5</div><div class="n-step-text"><strong>Chômage involontaire</strong> → selon Keynes, les travailleurs veulent travailler au salaire du marché mais ne trouvent pas d'emploi faute de demande suffisante des entreprises.</div></div>
+        </div>
+        <div class="n-retenir"><strong>Conjoncturel</strong> = lié au cycle (insuffisance de la demande → Keynes). <strong>Structurel</strong> = lié aux rigidités du marché (inadéquation offre/demande). <strong>Frictionnel</strong> = incompressible (temps entre deux emplois). Le type de chômage détermine la politique à mettre en œuvre.</div>
+        <div class="n-example">En 2024, le chômage français à 7,3 % est essentiellement structurel : malgré un taux d'emploi record, il persiste car les qualifications des chômeurs ne correspondent pas aux postes vacants (inadéquation). Le chômage frictionnel est estimé à environ 3-4 %.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Conjoncturel</span><span class="n-kw-def">lié au ralentissement économique</span></div><div class="n-kw"><span class="n-kw-term">Structurel</span><span class="n-kw-def">lié aux rigidités du marché</span></div><div class="n-kw"><span class="n-kw-term">Frictionnel</span><span class="n-kw-def">transition entre deux emplois</span></div><div class="n-kw"><span class="n-kw-term">Involontaire</span><span class="n-kw-def">Keynes : pas assez de demande</span></div></div>
+      </div>
+    </div>
+
+    <!-- N4 — Plein emploi et sous-emploi -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>⚡</span></div>Plein emploi et sous-emploi</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Le plein emploi désigne une situation où le chômage est réduit à sa composante frictionnelle (3-5 %). Le sous-emploi concerne des personnes en emploi qui souhaiteraient travailler davantage.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">✅ Plein emploi</div>
+            <div class="nc-item"><strong>Définition :</strong> seul le chômage frictionnel persiste</div>
+            <div class="nc-item"><strong>Taux :</strong> environ 3 à 5 % de chômage</div>
+            <div class="nc-item"><strong>Situation :</strong> tous ceux qui veulent travailler trouvent un emploi</div>
+            <div class="nc-item"><strong>Exemple :</strong> Allemagne 2024 ≈ 3,5 %</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">⚠️ Sous-emploi</div>
+            <div class="nc-item"><strong>Définition :</strong> personnes à temps partiel voulant travailler plus</div>
+            <div class="nc-item"><strong>Taux :</strong> 4,3 % des personnes en emploi (2024)</div>
+            <div class="nc-item"><strong>Situation :</strong> en emploi mais insuffisamment</div>
+            <div class="nc-item"><strong>Invisible :</strong> non comptabilisé dans le taux de chômage</div>
+          </div>
+        </div>
+        <div class="n-retenir">Le plein emploi <strong>≠</strong> 0 % de chômage (le frictionnel est incompressible). Le <strong>sous-emploi</strong> est un chômage caché : on est en emploi mais on voudrait travailler plus. En 2024, 4,3 % des actifs occupés sont en sous-emploi.</div>
+        <div class="n-example">La France à 7,3 % de chômage n'est pas en plein emploi (il faudrait ≈ 5 %). De plus, 4,3 % des actifs occupés sont en sous-emploi. Au total, la sous-utilisation du travail est donc plus importante que ce que le seul taux de chômage indique.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">Plein emploi</span><span class="n-kw-def">seul le chômage frictionnel persiste</span></div><div class="n-kw"><span class="n-kw-term">Sous-emploi</span><span class="n-kw-def">en emploi mais souhaite travailler plus</span></div><div class="n-kw"><span class="n-kw-term">Halo du chômage</span><span class="n-kw-def">personnes proches du chômage mais non comptées</span></div></div>
+      </div>
+    </div>
+
+    <!-- N5 — La définition du chômage (BIT vs France Travail) -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📐</span></div>Mesurer le chômage : BIT vs France Travail</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Il existe deux mesures du chômage en France. La mesure du BIT (enquête INSEE) est utilisée pour les comparaisons internationales. La mesure administrative (France Travail) comptabilise les inscrits.</div>
+        <div class="notion-compare">
+          <div class="nc-col gen">
+            <div class="nc-title">🌍 Chômage BIT (INSEE)</div>
+            <div class="nc-item"><strong>Méthode :</strong> enquête auprès des ménages</div>
+            <div class="nc-item"><strong>3 critères :</strong> sans emploi + recherche active + disponible sous 15 jours</div>
+            <div class="nc-item"><strong>Usage :</strong> comparaisons internationales</div>
+            <div class="nc-item"><strong>T4 2024 :</strong> 2,3 millions = 7,3 %</div>
+          </div>
+          <div class="nc-col prov">
+            <div class="nc-title">🏛️ Inscrits France Travail</div>
+            <div class="nc-item"><strong>Méthode :</strong> comptage des inscrits (cat. A)</div>
+            <div class="nc-item"><strong>Critère :</strong> inscrit comme demandeur d'emploi</div>
+            <div class="nc-item"><strong>Usage :</strong> suivi administratif national</div>
+            <div class="nc-item"><strong>T4 2024 :</strong> 3,14 millions (cat. A)</div>
+          </div>
+        </div>
+        <div class="n-retenir">Les deux mesures donnent des chiffres <strong>différents</strong> car les critères sont différents. Le BIT est plus strict (3 conditions). France Travail inclut plus de personnes (tous les inscrits). Pour le bac, on utilise la <strong>définition BIT</strong>.</div>
+        <div class="n-example">Au T4 2024 : 2,3 millions de chômeurs BIT mais 3,14 millions d'inscrits France Travail en catégorie A. L'écart (≈ 800 000) s'explique par les personnes inscrites mais ne remplissant pas les 3 critères BIT.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">BIT</span><span class="n-kw-def">Bureau International du Travail</span></div><div class="n-kw"><span class="n-kw-term">France Travail</span><span class="n-kw-def">ex-Pôle emploi (depuis 2024)</span></div><div class="n-kw"><span class="n-kw-term">Catégorie A</span><span class="n-kw-def">sans aucune activité</span></div></div>
+      </div>
+    </div>
+
+    <!-- N6 — Évolution des taux en France -->
+    <div class="notion-card" onclick="toggleNotion(this)">
+      <div class="notion-top"><div class="notion-label"><div class="notion-icon"><span>📊</span></div>Évolution des taux en France</div><svg class="notion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="notion-def">
+        <div class="n-def-simple">Depuis 2015, le taux de chômage français a fortement baissé (de 10,4 % à 7,3 %) tandis que le taux d'emploi a atteint un record historique (68,8 %). Mais les prévisions 2025 indiquent une possible remontée.</div>
+        <div class="n-detail">
+          <div class="n-detail-title">Chronologie du chômage en France</div>
+          <div class="n-step"><div class="n-step-num">1</div><div class="n-step-text"><strong>Mi-2015 :</strong> pic à 10,4 % — effet de la crise de 2008 et de la crise des dettes souveraines européennes</div></div>
+          <div class="n-step"><div class="n-step-num">2</div><div class="n-step-text"><strong>2015-2019 :</strong> baisse progressive jusqu'à 8,1 % — reprise économique, réformes du marché du travail</div></div>
+          <div class="n-step"><div class="n-step-num">3</div><div class="n-step-text"><strong>2020 :</strong> remontée avec le Covid → puis forte baisse grâce au « quoi qu'il en coûte » et à la reprise post-Covid</div></div>
+          <div class="n-step"><div class="n-step-num">4</div><div class="n-step-text"><strong>Fin 2022 :</strong> plus bas en 40 ans à 7,1 % — taux d'emploi record, développement de l'alternance</div></div>
+          <div class="n-step"><div class="n-step-num">5</div><div class="n-step-text"><strong>2024 :</strong> stabilisation à 7,3 % — l'emploi privé stagne, prévisions de remontée vers 7,5-8 % en 2025</div></div>
+        </div>
+        <div class="n-retenir">Le chômage a baissé de <strong>3 points</strong> entre 2015 et 2024 (10,4 % → 7,3 %). Mais la France reste <strong>au-dessus du plein emploi</strong> (≈ 5 %) et loin de l'Allemagne (3,5 %). Le taux d'emploi record (68,8 %) est en partie dû à la <strong>réforme des retraites</strong> (seniors restent plus longtemps).</div>
+        <div class="n-example">En 2024, le taux d'emploi des 60-64 ans a bondi de 3,4 points grâce à la réforme des retraites. Mais l'emploi salarié privé a stagné, avec même des destructions de postes au T4 (-50 100). La Banque de France prévoit un chômage à 7,5-8 % en 2025-2026.</div>
+        <div class="n-keywords"><div class="n-kw"><span class="n-kw-term">10,4 % (2015)</span><span class="n-kw-def">pic du chômage</span></div><div class="n-kw"><span class="n-kw-term">7,1 % (fin 2022)</span><span class="n-kw-def">plus bas en 40 ans</span></div><div class="n-kw"><span class="n-kw-term">7,3 % (T4 2024)</span><span class="n-kw-def">niveau actuel</span></div></div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ═══ ZONE 3 — ANALYSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z3">3</div><div><div class="zone-title">Acquérir les capacités</div><div class="zone-subtitle">5 questions — mobilise tes connaissances sur les données INSEE</div></div></div>
+  <div class="zone-body">
+
+    <div class="cap-progress"><div class="cap-progress-label" id="capPct">0 / 5</div><div class="cap-progress-bar"><div class="cap-progress-fill" id="capBar"></div></div></div>
+
+    <div class="analyse-step" data-step="a1" data-cap="Distinguer population active et population inactive">
+      <div class="analyse-step-header"><div class="analyse-step-num">1</div><div><div class="analyse-step-label">Population</div><div class="analyse-step-title">Actifs et inactifs</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes sur la distinction actifs/inactifs ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>La population active comprend les personnes en emploi (actifs occupés) et les chômeurs</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Un étudiant à temps plein qui ne travaille pas et ne cherche pas d'emploi fait partie de la population active</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Un chômeur découragé qui ne cherche plus d'emploi reste comptabilisé comme chômeur BIT</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Le taux d'activité des 15-64 ans en France est de 73,6 %, ce qui signifie que 26,4 % sont inactifs</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Actifs</strong> = en emploi + chômeurs. Un étudiant est <strong>inactif</strong>. Un découragé devient <strong>inactif</strong> (ne cherche plus). 73,6 % d'actifs = 26,4 % d'inactifs." data-partial="Attention : un étudiant à plein temps = inactif. Un découragé qui ne cherche plus = inactif (pas chômeur BIT, car il faut rechercher activement)." data-bad="Population active = en emploi + chômeurs. Un étudiant ou un découragé sans recherche active = <strong>inactif</strong>. Taux d'activité 73,6 % → 26,4 % d'inactifs."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Un chômeur <strong>découragé</strong> sort de la population active (il ne cherche plus). Le taux de chômage peut donc baisser sans amélioration réelle si des gens renoncent à chercher.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a2" data-cap="Calculer et interpréter les taux d'activité, de chômage et d'emploi">
+      <div class="analyse-step-header"><div class="analyse-step-num">2</div><div><div class="analyse-step-label">Calculs</div><div class="analyse-step-title">Les trois taux du marché du travail</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Quelles affirmations sont exactes sur les formules et données du document ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le taux de chômage se calcule : chômeurs ÷ population totale × 100</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le taux de chômage se calcule : chômeurs ÷ population active × 100 (soit 7,3 % en France au T4 2024)</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le taux d'emploi (68,8 %) est plus fiable que le taux de chômage car il inclut les inactifs dans le dénominateur</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Un taux d'emploi de 68,8 % signifie que 68,8 % de la population française travaille</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Taux de chômage = chômeurs ÷ <strong>population active</strong> (pas totale). Le taux d'emploi est plus fiable car il rapporte les emplois à toute la population <strong>15-64 ans</strong> (pas la population totale)." data-partial="Attention : le taux de chômage utilise la <strong>population active</strong> au dénominateur (pas la population totale). Le taux d'emploi concerne les <strong>15-64 ans</strong> (pas toute la population)." data-bad="Taux de chômage = chômeurs ÷ <strong>population active</strong>. Taux d'emploi = en emploi ÷ <strong>15-64 ans</strong> (pas toute la population). Le taux d'emploi est plus fiable car il capte les passages vers l'inactivité."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Le dénominateur est différent ! Chômage = ÷ <strong>actifs</strong>. Emploi = ÷ <strong>15-64 ans</strong>. Et 68,8 % concerne les <strong>15-64 ans</strong>, pas toute la population française.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a3" data-cap="Définir les différentes formes de chômage">
+      <div class="analyse-step-header"><div class="analyse-step-num">3</div><div><div class="analyse-step-label">Formes</div><div class="analyse-step-title">Quel type de chômage ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le chômage persiste à 7,3 % malgré un taux d'emploi record. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le chômage structurel est lié à des déséquilibres durables du marché du travail (inadéquation des qualifications, rigidités)</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le chômage conjoncturel persiste même en période de croissance car il est lié aux rigidités du marché</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le chômage frictionnel est incompressible car il correspond au temps de transition entre deux emplois</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>La France est en situation de plein emploi à 7,3 % de chômage car ce taux est historiquement bas</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! <strong>Structurel</strong> = déséquilibres durables. <strong>Frictionnel</strong> = incompressible (transition). La France n'est <strong>pas</strong> en plein emploi (il faudrait ≈ 5 %). 7,3 % reste nettement au-dessus." data-partial="Attention : c'est le chômage <strong>structurel</strong> (pas conjoncturel) qui persiste en période de croissance. Et 7,3 % ≠ plein emploi (seuil ≈ 3-5 %)." data-bad="<strong>Structurel</strong> = rigidités durables. <strong>Conjoncturel</strong> = lié au ralentissement. <strong>Frictionnel</strong> = incompressible. 7,3 % ≠ plein emploi (seuil ≈ 3-5 %)."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Ne <strong>pas</strong> confondre structurel et conjoncturel. C'est le <strong>structurel</strong> qui persiste en période de croissance. Le <strong>conjoncturel</strong> disparaît avec la reprise.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a4" data-cap="Définir plein emploi et sous-emploi">
+      <div class="analyse-step-header"><div class="analyse-step-num">4</div><div><div class="analyse-step-label">Emploi</div><div class="analyse-step-title">Plein emploi ou sous-emploi ?</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le sous-emploi concerne 4,3 % des personnes en emploi. Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="1,3">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le plein emploi signifie que le taux de chômage est de 0 %</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le plein emploi correspond à un taux de chômage réduit au seul chômage frictionnel (environ 3-5 %)</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>Le sous-emploi désigne les personnes inscrites à France Travail en catégorie A</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>Le sous-emploi concerne des personnes en emploi à temps partiel qui souhaitent travailler davantage</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Plein emploi = chômage réduit au <strong>frictionnel</strong> (3-5 %), pas 0 %. Le sous-emploi = personnes <strong>en emploi</strong> mais à temps partiel subi, qui veulent travailler plus." data-partial="Attention : plein emploi ≠ 0 %. Sous-emploi = personnes <strong>en emploi</strong> (pas des chômeurs) qui voudraient travailler plus d'heures." data-bad="Plein emploi = chômage frictionnel uniquement (≈ 3-5 %). Sous-emploi = personnes <strong>en emploi à temps partiel subi</strong>, pas des inscrits à France Travail."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Plein emploi ≠ 0 % de chômage. Et sous-emploi ≠ chômage. Ce sont des personnes <strong>en emploi</strong> mais insuffisamment. Le sous-emploi n'apparaît <strong>pas</strong> dans le taux de chômage.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div class="analyse-step" data-step="a5" data-cap="Décrire et interpréter l'évolution des taux en France">
+      <div class="analyse-step-header"><div class="analyse-step-num">5</div><div><div class="analyse-step-label">Tendances</div><div class="analyse-step-title">Interpréter l'évolution 2015-2024</div></div></div>
+      <div class="analyse-step-body">
+        <div class="analyse-q"><span class="q-ref">DOC</span> Le taux de chômage a baissé de 10,4 % (2015) à 7,3 % (2024). Quelles affirmations sont exactes ?</div>
+        <div class="analyse-q-sub">Plusieurs réponses attendues</div>
+        <div class="analyse-opts" data-type="multi" data-answers="0,2">
+          <div class="analyse-multi-opt" data-idx="0"><div class="check-box"></div>Le taux de chômage a baissé de plus de 3 points entre 2015 et 2024, se rapprochant de son plus bas en 40 ans (7,1 % fin 2022)</div>
+          <div class="analyse-multi-opt" data-idx="1"><div class="check-box"></div>Le taux d'emploi record (68,8 %) prouve que la France a atteint le plein emploi</div>
+          <div class="analyse-multi-opt" data-idx="2"><div class="check-box"></div>La hausse du taux d'emploi des 60-64 ans (+3,4 pts en 2024) s'explique en partie par la réforme des retraites</div>
+          <div class="analyse-multi-opt" data-idx="3"><div class="check-box"></div>L'emploi salarié privé a fortement progressé en 2024, ce qui explique le taux d'emploi record</div>
+        </div>
+        <button class="analyse-validate" disabled onclick="validateMulti(this)">Valider</button>
+        <div class="analyse-feedback" data-good="Exact ! Baisse de <strong>3 points</strong> du chômage. Mais record du taux d'emploi ≠ plein emploi (7,3 % > 5 %). Le taux d'emploi des seniors progresse grâce à la <strong>réforme des retraites</strong>, pas grâce à la croissance de l'emploi privé (qui a stagné en 2024)." data-partial="Le taux d'emploi record ne signifie <strong>pas</strong> plein emploi. Et l'emploi privé a <strong>stagné</strong> en 2024 (-50 100 postes au T4), pas progressé." data-bad="Chômage : -3 pts (2015→2024). Le taux d'emploi record s'explique par la réforme des retraites (seniors), pas par l'emploi privé (qui a <strong>stagné</strong>). Et 7,3 % ≠ plein emploi."></div>
+        <div class="piege-box"><strong>⚠️ Piège bac :</strong> Taux d'emploi record ≠ plein emploi. Le taux d'emploi peut monter (seniors qui travaillent plus longtemps) alors que l'emploi privé <strong>stagne</strong> ou recule. Bien distinguer les deux indicateurs.</div>
+        <div class="cap-tracker"></div>
+      </div>
+    </div>
+
+    <div id="analyseFinal">
+      <div id="analyseScoreText" style="font-size:18px;font-weight:700;color:var(--eco)"></div>
+      <div id="analyseScoreMsg" style="font-size:14px;color:var(--text-muted);margin:8px 0 12px"></div>
+      <div id="capSummary"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ ZONE 4 — SYNTHÈSE ═══ -->
+<div class="zone">
+  <div class="zone-header"><div class="zone-number z4">4</div><div><div class="zone-title">Synthèse à trous</div><div class="zone-subtitle">Complète avec le bon vocabulaire</div></div></div>
+  <div class="zone-body">
+    <div class="synthese-hint">💡 Utilise les notions pour retrouver les mots. Pas besoin de majuscule.</div>
+    <div class="synthese-text">
+      La <input class="trou-input" data-answer="population active" placeholder="..." style="width:170px"><span class="trou-correction"></span> regroupe les personnes en emploi et les chômeurs. Le taux de chômage se calcule en divisant les chômeurs par la population <input class="trou-input" data-answer="active" placeholder="..." style="width:100px"><span class="trou-correction"></span>.
+      En France au T4 2024, le taux de chômage s'établit à <input class="trou-input" data-answer="7,3" placeholder="..." style="width:60px"><span class="trou-correction"></span> % et le taux d'emploi atteint <input class="trou-input" data-answer="68,8" placeholder="..." style="width:60px"><span class="trou-correction"></span> %, un record historique.
+      Le chômage <input class="trou-input" data-answer="structurel" placeholder="..." style="width:130px"><span class="trou-correction"></span> persiste même en période de croissance car il est lié aux rigidités du marché du travail.
+      Le chômage <input class="trou-input" data-answer="frictionnel" placeholder="..." style="width:130px"><span class="trou-correction"></span> est incompressible car il correspond au temps de transition entre deux emplois.
+      Le plein emploi correspond à un taux de chômage réduit au seul chômage frictionnel, soit environ <input class="trou-input" data-answer="5" placeholder="..." style="width:40px"><span class="trou-correction"></span> %. Le <input class="trou-input" data-answer="sous-emploi" placeholder="..." style="width:130px"><span class="trou-correction"></span> concerne des personnes en emploi qui voudraient travailler davantage.
+    </div>
+    <div class="synthese-actions">
+      <button class="synth-btn synth-validate" onclick="validateSynthese()">✅ Vérifier</button>
+      <button class="synth-btn synth-reset" onclick="resetSynthese()">🔄 Réessayer</button>
+    </div>
+    <div class="synthese-score" id="synthScore"></div>
+  </div>
+</div>
+</div>
+
+<!-- FLASHCARD MODE -->
+<div class="content flashcard-mode" id="flashMode">
+<div class="zone"><div class="zone-body">
+  <div class="fc-container"><div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-face fc-front"><div class="fc-num" id="fcNum"></div><h3 id="fcTitle"></h3><div class="fc-tap">👆 Touche pour retourner</div></div>
+    <div class="fc-face fc-back"><p id="fcDef"></p><div class="fc-exemple" id="fcEx"></div></div>
+  </div></div>
+  <div class="fc-rating"><button class="fc-rate green" onclick="rateCard('green')">✅ Je sais</button><button class="fc-rate yellow" onclick="rateCard('yellow')">🟡 Pas sûr</button><button class="fc-rate red" onclick="rateCard('red')">❌ À revoir</button></div>
+  <div class="fc-score-bar" id="fcScoreBar"></div>
+  <div class="fc-nav"><button class="fc-nav-btn prev" onclick="prevCard()">←</button><span class="fc-counter" id="fcCounter"></span><button class="fc-nav-btn next" onclick="nextCard()">→</button></div>
+</div></div>
+</div>
+
+<div class="nav-bottom">
+  <a class="nav-btn prev" href="../eco.html#theme7">← Thème 7</a>
+  <span class="nav-counter">Éco 7.1 / 7.3</span>
+  <a class="nav-btn next" href="fiche-eco-7-2.html">7.2 →</a>
+</div>
+<div class="confetti-container" id="confettiBox"></div>
+
+<script>
+const FICHE_ID='eco-7-1';
+const fcData=[
+  {title:"Population active vs inactive",def:"<strong>Population active</strong> = en emploi + chômeurs<br><strong>Population inactive</strong> = ni en emploi, ni en recherche<br><br>Formule : Taux d'activité = Actifs ÷ 15-64 ans × 100<br>France T4 2024 : <strong>73,6 %</strong>",ex:"Un étudiant à plein temps = inactif. Un alternant = actif occupé. Un chômeur découragé qui arrête de chercher = inactif."},
+  {title:"Taux de chômage et taux d'emploi",def:"<strong>Taux de chômage</strong> = Chômeurs ÷ Actifs × 100<br>→ France T4 2024 : <strong>7,3 %</strong><br><br><strong>Taux d'emploi</strong> = En emploi ÷ 15-64 ans × 100<br>→ France T4 2024 : <strong>68,8 %</strong> (record)<br><br>Le taux d'emploi est plus fiable car il capte les passages vers l'inactivité.",ex:"Le taux de chômage peut baisser si des chômeurs découragés deviennent inactifs. Le taux d'emploi ne peut monter que si plus de gens travaillent réellement."},
+  {title:"Les formes de chômage",def:"<strong>Conjoncturel</strong> = ralentissement économique (temporaire)<br><strong>Structurel</strong> = rigidités du marché (durable)<br><strong>Frictionnel</strong> = transition entre emplois (incompressible)<br><strong>Volontaire</strong> = refus au salaire du marché (classiques)<br><strong>Involontaire</strong> = pas assez de demande (Keynes)",ex:"France 2024 : chômage essentiellement structurel. Malgré un taux d'emploi record, 7,3 % de chômage persiste → inadéquation des qualifications."},
+  {title:"Plein emploi et sous-emploi",def:"<strong>Plein emploi</strong> = chômage réduit au frictionnel (≈ 3-5 %)<br>≠ 0 % de chômage<br><br><strong>Sous-emploi</strong> = en emploi mais à temps partiel subi (voudrait travailler plus)<br>→ 4,3 % des actifs occupés en 2024<br>→ N'apparaît PAS dans le taux de chômage",ex:"Allemagne ≈ 3,5 % = proche du plein emploi. France 7,3 % = pas en plein emploi. Et 4,3 % de sous-emploi en plus."},
+  {title:"Mesurer le chômage : BIT vs France Travail",def:"<strong>BIT (INSEE)</strong> : 3 critères stricts<br>→ sans emploi + recherche active + disponible<br>→ T4 2024 : 2,3 millions = 7,3 %<br><br><strong>France Travail</strong> : inscrits catégorie A<br>→ T4 2024 : 3,14 millions<br><br>Écart ≈ 800 000 (critères différents)",ex:"Un inscrit France Travail qui ne cherche plus activement = compté par France Travail mais PAS par le BIT. Pour le bac → définition BIT."},
+  {title:"Évolution 2015-2024",def:"<strong>2015</strong> : pic à 10,4 %<br><strong>Fin 2022</strong> : plus bas 40 ans (7,1 %)<br><strong>T4 2024</strong> : 7,3 % (quasi stable)<br><br>Taux d'emploi : <strong>68,8 %</strong> (record historique)<br>→ Hausse des seniors (+3,4 pts chez les 60-64 ans, réforme retraites)<br>→ Mais emploi privé stagne en 2024",ex:"Prévisions 2025 : remontée du chômage vers 7,5-8 % (Banque de France). L'emploi privé a détruit 50 100 postes au T4 2024."}
+];
+let fcIndex=0,fcRatings={};
+function toggleTheme(){const d=document.documentElement,dk=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dk?'light':'dark');document.getElementById('themeBtn').textContent=dk?'🌙':'☀️';try{localStorage.setItem('stmg-theme',dk?'light':'dark')}catch(e){}}
+function setMode(m){document.getElementById('modeFicheBtn').classList.toggle('active',m==='fiche');document.getElementById('modeFlashBtn').classList.toggle('active',m==='flash');document.getElementById('ficheMode').style.display=m==='fiche'?'block':'none';document.getElementById('flashMode').style.display=m==='flash'?'block':'none';if(m==='flash')loadCard()}
+function loadCard(){const c=fcData[fcIndex];document.getElementById('fcNum').textContent=(fcIndex+1)+'/'+fcData.length;document.getElementById('fcTitle').textContent=c.title;document.getElementById('fcDef').innerHTML=c.def;document.getElementById('fcEx').innerHTML='💡 '+c.ex;document.getElementById('fcCounter').textContent=(fcIndex+1)+' / '+fcData.length;document.getElementById('fcCard').classList.remove('flipped');updateFcScore()}
+function flipCard(){document.getElementById('fcCard').classList.toggle('flipped')}
+function nextCard(){fcIndex=(fcIndex+1)%fcData.length;loadCard()}
+function prevCard(){fcIndex=(fcIndex-1+fcData.length)%fcData.length;loadCard()}
+function rateCard(c){fcRatings[fcIndex]=c;try{localStorage.setItem(FICHE_ID+'-fcr',JSON.stringify(fcRatings))}catch(e){}saveProgress();updateFcScore();nextCard()}
+function updateFcScore(){const g=Object.values(fcRatings).filter(v=>v==='green').length,y=Object.values(fcRatings).filter(v=>v==='yellow').length,r=Object.values(fcRatings).filter(v=>v==='red').length;document.getElementById('fcScoreBar').innerHTML=(g?'<span class="fc-score-tag" style="background:var(--success-bg);color:var(--success-text)">✅ '+g+'</span>':'')+(y?'<span class="fc-score-tag" style="background:var(--warning-bg);color:var(--warning-text)">🟡 '+y+'</span>':'')+(r?'<span class="fc-score-tag" style="background:var(--danger-bg);color:var(--danger-text)">❌ '+r+'</span>':'');if(g===fcData.length)launchConfetti()}
+function toggleNotion(c){c.parentElement.querySelectorAll('.notion-card').forEach(n=>{if(n!==c)n.classList.remove('open')});c.classList.toggle('open')}
+let capsUnlocked=0;const totalCaps=5;
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2013\u2014]/g,' ').replace(/\s+/g,' ').trim()}
+document.addEventListener('click',function(e){const m=e.target.closest('.analyse-multi-opt');if(!m||m.classList.contains('locked'))return;m.classList.toggle('selected');const s=m.closest('.analyse-step'),b=s.querySelector('.analyse-validate');b.disabled=s.querySelectorAll('.analyse-multi-opt.selected').length===0});
+function validateMulti(btn){const step=btn.closest('.analyse-step'),container=step.querySelector('.analyse-opts'),cs=new Set(container.getAttribute('data-answers').split(','));let perfect=true,anyWrong=false;step.querySelectorAll('.analyse-multi-opt').forEach(o=>{const i=o.getAttribute('data-idx'),c=cs.has(i),s=o.classList.contains('selected');o.classList.add('locked');if(c&&s)o.classList.add('good');else if(c&&!s){o.classList.add('missed');perfect=false}else if(!c&&s){o.classList.add('bad');anyWrong=true;perfect=false}});btn.disabled=true;btn.style.display='none';const fb=step.querySelector('.analyse-feedback');if(perfect){fb.innerHTML=fb.getAttribute('data-good');fb.className='analyse-feedback show good';step.classList.add('completed');unlockCap(step)}else if(anyWrong){fb.innerHTML=fb.getAttribute('data-bad');fb.className='analyse-feedback show bad'}else{fb.innerHTML=fb.getAttribute('data-partial');fb.className='analyse-feedback show partial'}step.querySelector('.piege-box').style.display='block';checkAnalyseDone()}
+function unlockCap(step){capsUnlocked++;saveProgress();step.querySelector('.cap-tracker').innerHTML='<div class="cap-unlocked">🔓 Capacité débloquée : '+step.getAttribute('data-cap')+'</div>';document.getElementById('capPct').textContent=capsUnlocked+' / '+totalCaps;document.getElementById('capBar').style.width=(capsUnlocked/totalCaps*100)+'%'}
+function checkAnalyseDone(){const d=document.querySelectorAll('.analyse-step.completed').length;if(d<document.querySelectorAll('.analyse-step').length)return;const el=document.getElementById('analyseFinal');el.style.display='block';document.getElementById('analyseScoreText').textContent=capsUnlocked+' / '+totalCaps+' capacités débloquées';document.getElementById('analyseScoreMsg').textContent=capsUnlocked===totalCaps?'🏆 Toutes les capacités maîtrisées !':'Certaines capacités restent à travailler.';let h='';document.querySelectorAll('.analyse-step').forEach(s=>{const ok=s.classList.contains('completed');h+='<div class="cap-line '+(ok?'ok':'fail')+'">'+(ok?'✅':'❌')+' '+s.getAttribute('data-cap')+'</div>'});document.getElementById('capSummary').innerHTML=h;if(capsUnlocked===totalCaps)launchConfetti()}
+function validateSynthese(){setTimeout(saveProgress,100);const inputs=document.querySelectorAll('.trou-input');let c=0,t=inputs.length;inputs.forEach(inp=>{const a=normalize(inp.getAttribute('data-answer')),v=normalize(inp.value),cr=inp.nextElementSibling;inp.classList.remove('correct-trou','wrong-trou');if(v===a){inp.classList.add('correct-trou');c++;cr.classList.remove('show')}else{inp.classList.add('wrong-trou');cr.textContent='\u2192 '+inp.getAttribute('data-answer');cr.classList.add('show')}inp.readOnly=true});const el=document.getElementById('synthScore');el.className='synthese-score show';if(c===t){el.innerHTML='<div style="background:var(--success-bg);color:var(--success-text);padding:16px;border-radius:12px"><strong>🏆 '+c+'/'+t+' — Parfait !</strong><br>Tu maîtrises le vocabulaire.</div>';launchConfetti()}else if(c>=t-2){el.innerHTML='<div style="background:var(--warning-bg);color:var(--warning-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+' — Presque !</strong><br>Les corrections sont en vert.</div>'}else{el.innerHTML='<div style="background:var(--danger-bg);color:var(--danger-text);padding:16px;border-radius:12px"><strong>'+c+'/'+t+'</strong><br>Revois les notions puis réessaie.</div>'}}
+function resetSynthese(){document.querySelectorAll('.trou-input').forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('correct-trou','wrong-trou');i.nextElementSibling.classList.remove('show');i.nextElementSibling.textContent=''});document.getElementById('synthScore').className='synthese-score';document.getElementById('synthScore').innerHTML=''}
+function launchConfetti(){const b=document.getElementById('confettiBox'),c=['#AF7AC5','#5B2C6F','#F39C12','#2ECC71','#E74C3C','#3498DB','#F1C40F'];for(let i=0;i<60;i++){const p=document.createElement('div');p.classList.add('confetti-piece');p.style.left=Math.random()*100+'%';p.style.background=c[Math.floor(Math.random()*c.length)];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2+Math.random()*2)+'s';p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';b.appendChild(p)}setTimeout(()=>{b.innerHTML=''},4000)}
+
+function saveProgress(){
+  const fc=Object.values(fcRatings);
+  const g=fc.filter(v=>v==='green').length;
+  const y=fc.filter(v=>v==='yellow').length;
+  const r=fc.filter(v=>v==='red').length;
+  const rated=fc.length;
+  const inputs=document.querySelectorAll('.trou-input');
+  let synthOk=0,synthTot=inputs.length;
+  inputs.forEach(inp=>{if(inp.classList.contains('correct-trou'))synthOk++});
+  const allCaps=capsUnlocked>=totalCaps;
+  const allSynth=synthTot>0&&synthOk===synthTot;
+  const allFc=rated===fcData.length&&r===0&&y===0;
+  const completed=allCaps&&allSynth&&allFc;
+  const data={caps:capsUnlocked,totalCaps:totalCaps,synthese:synthOk,totalSynthese:synthTot,flashcards:{green:g,yellow:y,red:r,total:fcData.length},completed:completed,lastVisit:Date.now()};
+  try{localStorage.setItem('progress-'+FICHE_ID,JSON.stringify(data))}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{try{const t=localStorage.getItem('stmg-theme');if(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'}}catch(e){}try{const r=JSON.parse(localStorage.getItem(FICHE_ID+'-fcr'));if(r)fcRatings=r}catch(e){}loadCard();saveProgress()});
+</script>
+</body>
+</html>

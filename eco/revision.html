@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision Économie — Objectif BAC</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1221;--surface:rgba(255,255,255,.06);--surface-h:rgba(255,255,255,.10);--border:rgba(255,255,255,.10);--border-h:rgba(255,255,255,.20);--t1:#f2f2f8;--t2:rgba(255,255,255,.60);--t3:rgba(255,255,255,.32);--c1:62,224,165;--c2:45,212,191;--glass:blur(40px) saturate(1.8);--r:22px;--rs:16px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit}
+
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%}
+.amb .o1{width:600px;height:600px;top:-18%;left:-12%;background:radial-gradient(circle,rgba(62,224,165,.3),transparent 60%);filter:blur(90px);animation:fl 28s ease-in-out infinite}
+.amb .o2{width:400px;height:400px;bottom:-10%;right:-10%;background:radial-gradient(circle,rgba(45,212,191,.25),transparent 60%);filter:blur(80px);animation:fl 24s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}
+.amb::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
+
+.sh{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:0 18px}
+
+.glass{position:relative;background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:var(--r);transition:all .3s}
+.glass::before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);border-radius:1px;z-index:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px;position:sticky;top:0;z-index:50}
+.top::before{content:'';position:absolute;top:-18px;left:-18px;right:-18px;bottom:-10px;background:linear-gradient(var(--bg) 50%,transparent);z-index:-1;pointer-events:none}
+.tb{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:var(--t2);font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:5px}
+.tb:hover{background:var(--surface-h);border-color:var(--border-h);color:var(--t1)}
+
+.hdr{text-align:center;padding:24px 0 20px}
+.hdr h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:28px;letter-spacing:-.02em;margin-bottom:4px}
+.hdr h1 em{font-style:normal;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr p{font-size:13px;color:var(--t2)}
+
+/* MODE TABS */
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab{flex:1;padding:12px;border-radius:var(--rs);border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);font:600 13px 'DM Sans',sans-serif;color:var(--t2);cursor:pointer;transition:all .25s;text-align:center}
+.tab:hover{background:var(--surface-h)}
+.tab.active{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+
+/* STATS */
+.stats{display:flex;gap:10px;margin-bottom:20px}
+.stat{flex:1;padding:14px;border-radius:var(--rs);text-align:center}
+.stat .n{font-family:'Outfit',sans-serif;font-weight:800;font-size:24px}
+.stat .l{font-size:10px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.stat.green .n{color:#22c55e}.stat.yellow .n{color:#eab308}.stat.red .n{color:#fb7185}
+
+/* FLASHCARD */
+.fc-wrap{perspective:1000px;margin-bottom:16px}
+.fc-card{position:relative;width:100%;min-height:280px;border-radius:var(--r);cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;border-radius:var(--r);backface-visibility:hidden;padding:28px 24px;display:flex;flex-direction:column}
+.fc-front{background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);align-items:center;justify-content:center;text-align:center}
+.fc-back{background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);transform:rotateY(180deg);overflow-y:auto}
+.fc-source{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.fc-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:20px;line-height:1.3}
+.fc-hint{font-size:12px;color:var(--t3);margin-top:auto;padding-top:16px}
+.fc-def{font-size:14px;line-height:1.7}
+.fc-def strong{color:var(--c1)}
+.fc-ex{margin-top:auto;padding-top:12px;font-size:12px;color:var(--t2);border-top:1px solid var(--border)}
+
+/* NAV */
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+.fc-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:var(--t1);font-size:18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.fc-btn:hover{background:var(--surface-h);border-color:var(--border-h)}
+.fc-counter{font-size:13px;color:var(--t2);font-weight:600;min-width:60px;text-align:center}
+
+/* RATE BUTTONS */
+.fc-rate{display:flex;gap:8px;justify-content:center;margin-bottom:24px}
+.rate-btn{flex:1;max-width:100px;padding:10px;border-radius:12px;border:none;font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+.rate-btn:hover{transform:scale(1.05)}
+.rate-btn.g{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.2)}.rate-btn.g:hover{background:rgba(34,197,94,.25)}
+.rate-btn.y{background:rgba(234,179,8,.15);color:#eab308;border:1px solid rgba(234,179,8,.2)}.rate-btn.y:hover{background:rgba(234,179,8,.25)}
+.rate-btn.r{background:rgba(251,113,133,.15);color:#fb7185;border:1px solid rgba(251,113,133,.2)}.rate-btn.r:hover{background:rgba(251,113,133,.25)}
+
+.empty-msg{text-align:center;padding:40px 20px;color:var(--t3);font-size:14px}
+
+.ft{text-align:center;padding:20px 0 50px;font-size:10px;color:var(--t3);letter-spacing:1px;text-transform:uppercase}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+[data-a]{animation:up .65s cubic-bezier(.16,1,.3,1) both}
+[data-a="1"]{animation-delay:.03s}[data-a="2"]{animation-delay:.08s}[data-a="3"]{animation-delay:.13s}[data-a="4"]{animation-delay:.18s}
+
+@media(min-width:540px){.sh{padding:0 28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.amb i{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+<div class="sh">
+  <nav class="top">
+    <a class="tb" href="../eco.html">📊 Éco</a>
+    <a class="tb" href="../index.html">← Accueil</a>
+  </nav>
+  <header class="hdr" data-a="1">
+    <h1>📊 <em>Révision Économie</em></h1>
+    <p id="subtitle">Mode aléatoire — toutes les flashcards</p>
+  </header>
+  <div class="tabs" data-a="2">
+    <button class="tab active" id="tabAll" onclick="setMode('all')">🎲 Aléatoire</button>
+    <button class="tab" id="tabReview" onclick="setMode('review')">🔴 À revoir</button>
+  </div>
+  <div class="stats glass" data-a="2" id="statsBox">
+    <div class="stat green"><div class="n" id="sG">0</div><div class="l">Acquis</div></div>
+    <div class="stat yellow"><div class="n" id="sY">0</div><div class="l">À revoir</div></div>
+    <div class="stat red"><div class="n" id="sR">0</div><div class="l">À apprendre</div></div>
+  </div>
+  <div id="cardArea" data-a="3">
+    <div class="fc-wrap"><div class="fc-card" id="card" onclick="flip()">
+      <div class="fc-front"><div class="fc-source" id="fcSrc"></div><div class="fc-title" id="fcTitle">Chargement...</div><div class="fc-hint">Touche pour retourner</div></div>
+      <div class="fc-back"><div class="fc-source" id="fcSrc2"></div><div class="fc-def" id="fcDef"></div><div class="fc-ex" id="fcEx"></div></div>
+    </div></div>
+    <div class="fc-nav"><button class="fc-btn" onclick="prev()">←</button><span class="fc-counter" id="fcCnt">1 / ?</span><button class="fc-btn" onclick="next()">→</button></div>
+    <div class="fc-rate"><button class="rate-btn g" onclick="rate('green')">✅ Acquis</button><button class="rate-btn y" onclick="rate('yellow')">🟡 Moyen</button><button class="rate-btn r" onclick="rate('red')">❌ Revoir</button></div>
+  </div>
+  <div class="empty-msg" id="emptyMsg" style="display:none">Aucune flashcard à revoir — bravo ! 🎉</div>
+  <div class="ft">Objectif BAC · Éco-Droit · Terminale STMG 2026</div>
+</div>
+<script>
+const allCards=[
+  {source:"eco-6-1",num:"6-1",title:"État-gendarme vs État-providence",def:"<strong>État-gendarme</strong> = intervention minimale.<br>Seulement 4 missions : police, justice, armée, impôt.<br><br><strong>État-providence</strong> = intervention large.<br>+ santé, éducation, aides sociales, régulation.<br><br>👉 La France = État-providence.",ex:"Renationaliser EDF = État-providence (l'énergie ≠ régalien)."},
+  {source:"eco-6-1",num:"6-1",title:"Interventionnisme vs libéralisme",def:"<strong>Libéralisme</strong> (Smith) = le marché se régule seul, l'État ne doit pas intervenir.<br><br><strong>Interventionnisme</strong> (Keynes) = le marché a des défaillances, l'État doit corriger.<br><br>C'est un <strong>choix de société</strong>.",ex:"Nationaliser EDF = interventionnisme. « Le privé ferait mieux » = libéralisme."},
+  {source:"eco-6-1",num:"6-1",title:"Publique / semi-publique / privée",def:"<strong>Publique</strong> = 100 % État (SNCF, EDF depuis 2023).<br><strong>Semi-publique</strong> = État + privé (EDF avant 2022).<br><strong>Privée</strong> = 0 % État (Orange, Total).<br><br><strong>Nationalisation</strong> = l'État rachète.<br><strong>Privatisation</strong> = l'État vend.",ex:"EDF : semi-publique → publique = nationalisation."},
+  {source:"eco-6-1",num:"6-1",title:"Les prélèvements obligatoires",def:"= <strong>Impôts</strong> + <strong>cotisations sociales</strong>.<br><br>Directs : IR, IS (payés directement).<br>Indirects : TVA (cachée dans les prix).<br>Cotisations : sur le salaire → Sécu.<br><br>≈ <strong>45 % du PIB</strong>.",ex:"Kebab 8 € → 1,33 € de TVA. Fiche de paie → cotisations. Tout ça = PO."},
+  {source:"eco-6-1",num:"6-1",title:"Les dépenses publiques",def:"= État central + collectivités + Sécurité sociale.<br><br>Services publics + aides + investissements.<br><br>≈ <strong>57 % du PIB</strong> (2ᵉ en Europe).",ex:"Rachat EDF (9,7 Mds) = dépense État. Salaire prof = dépense publique."},
+  {source:"eco-6-1",num:"6-1",title:"Déficit (flux) vs dette (stock)",def:"<strong>Déficit</strong> = dépenses > recettes sur <strong>1 an</strong> = flux.<br><br><strong>Dette</strong> = total de tous les emprunts = stock.<br><br>France 2024 : déficit 5,8 % (limite 3 %)<br>Dette 113 % (limite 60 %).",ex:"Ton compte : −200 € ce mois (déficit). Total dû : 350 € (dette)."},
+  {source:"eco-6-2",num:"6-2",title:"Les défaillances des marchés",def:"Le marché ne fonctionne pas toujours de manière optimale.<br><br><strong>4 types de défaillances :</strong><br>1. Asymétries d'information<br>2. Concurrence imparfaite<br>3. Externalités<br>4. Biens publics et biens communs<br><br>L'État doit intervenir pour corriger ces dysfonctionnements.",ex:"Le cartel de l'électroménager (611 M€ d'amende) = concurrence imparfaite."},
+  {source:"eco-6-2",num:"6-2",title:"Les asymétries d'information",def:"Un agent détient <strong>plus d'informations</strong> que l'autre lors d'une transaction.<br><br>Le marché ne peut plus fixer un prix juste.<br><br><strong>Corrections :</strong> labels, DPE, AMF, DGCCRF, obligations d'étiquetage.",ex:"Voiture d'occasion : le vendeur connaît les défauts cachés, pas l'acheteur → contrôle technique obligatoire."},
+  {source:"eco-6-2",num:"6-2",title:"La concurrence imparfaite",def:"Le jeu concurrentiel est faussé par :<br>- <strong>Monopole</strong> = 1 seule entreprise<br>- <strong>Oligopole</strong> = quelques entreprises<br>- <strong>Entente / cartel</strong> = accord illicite sur les prix<br><br><strong>Correction :</strong> Autorité de la concurrence (amendes, programme de clémence).",ex:"Entente électroménager : Bosch, LG, SEB, Darty, Boulanger fixaient les prix ensemble → 611 M€ d'amende."},
+  {source:"eco-6-2",num:"6-2",title:"Les externalités",def:"Effet positif ou négatif sur un tiers, <strong>sans compensation par le marché</strong>.<br><br><strong>Négative</strong> : pollution → taxer (pollueur-payeur).<br><strong>Positive</strong> : vaccination → subventionner.<br><br>Le marché surproduit le négatif et sous-produit le positif.",ex:"Usine polluant une rivière = externalité négative. Vaccination gratuite = l'État encourage une externalité positive."},
+  {source:"eco-6-2",num:"6-2",title:"Biens publics et biens communs",def:"<strong>Bien public</strong> = non-rival + non-excluable (éclairage, défense).<br>→ Personne ne paie volontairement → passager clandestin.<br>→ L'État doit produire.<br><br><strong>Bien commun</strong> = rival + non-excluable (poissons, forêts).<br>→ Risque de surexploitation.<br>→ L'État doit réglementer.",ex:"Éclairage public = bien public. Bancs de poissons = bien commun (quotas de pêche nécessaires)."},
+  {source:"eco-6-2",num:"6-2",title:"Les défaillances de l'État",def:"L'intervention de l'État n'est pas toujours optimale :<br><br>1. Inefficacité bureaucratique<br>2. Effets pervers des réglementations<br>3. Capture par des groupes d'intérêt (lobbies)<br>4. Endettement excessif<br><br>L'enjeu = trouver le <strong>juste équilibre</strong> marché / État.",ex:"Ouverture des télécoms à la concurrence → baisse des prix pour les consommateurs = le désengagement a été bénéfique."},
+  {source:"eco-6-3",num:"6-3",title:"Fluctuations et cycles économiques",def:"L'activité économique suit des cycles :<br><br><strong>4 phases :</strong><br>1. <strong>Expansion</strong> = croissance du PIB<br>2. <strong>Crise</strong> = retournement<br>3. <strong>Récession</strong> = recul du PIB pendant 2 trimestres<br>4. <strong>Dépression</strong> = récession prolongée et profonde",ex:"Zone euro 2024 : croissance de 0,9 % = ralentissement, mais pas une récession (le PIB ne recule pas)."},
+  {source:"eco-6-3",num:"6-3",title:"La politique contracyclique",def:"Agir à <strong>contre-courant</strong> du cycle :<br><br>📉 Récession → <strong>Relance</strong> (↑ dépenses, ↓ impôts, ↓ taux)<br>📈 Surchauffe → <strong>Rigueur</strong> (↓ dépenses, ↑ impôts, ↑ taux)<br><br>Objectif : <strong>lisser les fluctuations</strong> pour stabiliser l'économie.",ex:"2022 : inflation 10,6 % → BCE hausse les taux (rigueur). 2024 : inflation 2,6 % → BCE baisse les taux (relance)."},
+  {source:"eco-6-3",num:"6-3",title:"Politique budgétaire et monétaire",def:"<strong>Politique budgétaire</strong> (gouvernement) :<br>→ Outils : dépenses publiques + impôts<br>→ ↑ dépenses → ↑ demande → ↑ PIB<br><br><strong>Politique monétaire</strong> (BCE) :<br>→ Outil : taux directeurs<br>→ ↓ taux → ↓ coût du crédit → ↑ investissement → ↑ PIB",ex:"Juin 2024 : BCE baisse le taux de 4,00 % à 3,75 % → crédit immobilier moins cher → ménages empruntent davantage."},
+  {source:"eco-6-3",num:"6-3",title:"Politiques d'offre et de demande",def:"<strong>Politique de demande</strong> (conjoncturelle) :<br>→ Court terme, stimuler consommation/investissement<br>→ Outils : ↓ impôts, ↑ aides, ↓ taux<br><br><strong>Politique d'offre</strong> (structurelle) :<br>→ Long terme, améliorer la compétitivité<br>→ Outils : ↓ coût du travail, innovation, concurrence",ex:"Baisse des taux BCE = politique de demande. CICE (baisse du coût du travail) = politique d'offre."},
+  {source:"eco-6-3",num:"6-3",title:"La politique monétaire européenne",def:"La <strong>BCE</strong> gère la politique monétaire pour les 20 pays de la zone euro.<br><br>→ <strong>Indépendante</strong> des gouvernements<br>→ Objectif : stabilité des prix (<strong>inflation ≈ 2 %</strong>)<br>→ Outil : <strong>taux directeurs</strong><br><br>Les États n'ont plus de politique monétaire propre.",ex:"En 2024, la BCE a baissé ses taux 4 fois (de 4,00 % à 3,00 %) — décision applicable aux 20 pays simultanément."},
+  {source:"eco-6-3",num:"6-3",title:"Critères européens et politique budgétaire",def:"Les États conservent la politique budgétaire mais elle est <strong>encadrée</strong> par :<br><br>→ <strong>Déficit</strong> ≤ 3 % du PIB (flux annuel)<br>→ <strong>Dette</strong> ≤ 60 % du PIB (stock cumulé)<br><br>France 2023 : déficit 5,5 % et dette 110,6 % → procédure pour <strong>déficit excessif</strong>.",ex:"L'UE a ouvert une procédure contre la France car son déficit (5,5 %) est quasi le double du seuil autorisé (3 %)."},
+  {source:"eco-6-4",num:"6-4",title:"Les inégalités socioéconomiques",def:"Différences d'accès aux ressources entre individus :<br><br>→ <strong>Revenus</strong> : écarts de salaires<br>→ <strong>Patrimoine</strong> : richesse accumulée<br>→ <strong>Sociales</strong> : santé, éducation, logement<br><br>Elles justifient la <strong>redistribution</strong> par l'État.",ex:"Les 10 % les plus riches détiennent environ 50 % du patrimoine total en France."},
+  {source:"eco-6-4",num:"6-4",title:"Redistribution horizontale vs verticale",def:"<strong>Horizontale</strong> = couverture des risques sociaux<br>→ Actifs → retraités, bien-portants → malades<br>→ Condition : avoir cotisé<br><br><strong>Verticale</strong> = réduction des inégalités<br>→ Riches → pauvres<br>→ Outils : impôt progressif, RSA",ex:"Indemnités chômage = horizontal (risque). RSA = vertical (inégalités de revenus)."},
+  {source:"eco-6-4",num:"6-4",title:"La protection sociale",def:"Mécanismes collectifs couvrant <strong>6 risques sociaux</strong> :<br><br>1. Vieillesse-survie (45 %)<br>2. Santé (35 %)<br>3. Famille<br>4. Emploi-chômage<br>5. Logement<br>6. Pauvreté-exclusion<br><br><strong>932,5 Md€</strong> en 2024 = 31,9 % du PIB",ex:"13 650 € par habitant/an en France (2024). 1er pays de l'UE en part du PIB."},
+  {source:"eco-6-4",num:"6-4",title:"Assurance vs Assistance",def:"<strong>Assurance</strong> (bismarckien) :<br>→ Cotisations → droits (contributif)<br>→ Ex : retraites, chômage, maladie<br><br><strong>Assistance</strong> (beveridgien) :<br>→ Impôt → aide sous condition de ressources<br>→ Ex : RSA, CMU-C, hébergement d'urgence<br><br>La France <strong>combine</strong> les deux.",ex:"Salarié licencié → chômage (assurance). Personne sans emploi ni droits → RSA (assistance)."},
+  {source:"eco-6-4",num:"6-4",title:"Impôts et cotisations sociales",def:"<strong>Cotisations sociales</strong> :<br>→ Prélevées sur le salaire brut<br>→ Employeur + salarié<br>→ Financent : retraite, chômage, maladie<br><br><strong>Impôts et taxes</strong> :<br>→ IR, TVA, CSG<br>→ Financent : RSA, CMU-C, solidarité",ex:"Sur 2 500 € brut : ~500 € de cotisations salariales + ~1 000 € de cotisations patronales."},
+  {source:"eco-6-4",num:"6-4",title:"Progressivité des prélèvements",def:"<strong>Progressif</strong> = taux augmente avec le revenu<br>→ Impôt sur le revenu : 0 % à 45 %<br>→ Fort effet redistributif<br><br><strong>Proportionnel</strong> = taux fixe<br>→ TVA (20 %), CSG (9,2 %)<br>→ Pèse plus sur les bas revenus",ex:"Foyer à 20 000 € → 0 % d'IR. Foyer à 100 000 € → ~25 % d'IR. Mais tous paient 20 % de TVA."},
+  {source:"eco-6-4",num:"6-4",title:"Débat sur l'efficacité",def:"<strong>Arguments pour</strong> :<br>→ Réduit les inégalités, protège contre les accidents de la vie, stabilise la consommation en crise<br><br><strong>Limites</strong> :<br>→ Coût croissant (vieillissement), trappes à inactivité, non-recours, poids sur la compétitivité",ex:"2024 : dépenses +4,8 % mais recettes +3,9 % → écart qui creuse le déficit de la Sécurité sociale."},
+  {source:"eco-7-1",num:"7-1",title:"Population active vs inactive",def:"<strong>Population active</strong> = en emploi + chômeurs<br><strong>Population inactive</strong> = ni en emploi, ni en recherche<br><br>Formule : Taux d'activité = Actifs ÷ 15-64 ans × 100<br>France T4 2024 : <strong>73,6 %</strong>",ex:"Un étudiant à plein temps = inactif. Un alternant = actif occupé. Un chômeur découragé qui arrête de chercher = inactif."},
+  {source:"eco-7-1",num:"7-1",title:"Taux de chômage et taux d'emploi",def:"<strong>Taux de chômage</strong> = Chômeurs ÷ Actifs × 100<br>→ France T4 2024 : <strong>7,3 %</strong><br><br><strong>Taux d'emploi</strong> = En emploi ÷ 15-64 ans × 100<br>→ France T4 2024 : <strong>68,8 %</strong> (record)<br><br>Le taux d'emploi est plus fiable car il capte les passages vers l'inactivité.",ex:"Le taux de chômage peut baisser si des chômeurs découragés deviennent inactifs. Le taux d'emploi ne peut monter que si plus de gens travaillent réellement."},
+  {source:"eco-7-1",num:"7-1",title:"Les formes de chômage",def:"<strong>Conjoncturel</strong> = ralentissement économique (temporaire)<br><strong>Structurel</strong> = rigidités du marché (durable)<br><strong>Frictionnel</strong> = transition entre emplois (incompressible)<br><strong>Volontaire</strong> = refus au salaire du marché (classiques)<br><strong>Involontaire</strong> = pas assez de demande (Keynes)",ex:"France 2024 : chômage essentiellement structurel. Malgré un taux d'emploi record, 7,3 % de chômage persiste → inadéquation des qualifications."},
+  {source:"eco-7-1",num:"7-1",title:"Plein emploi et sous-emploi",def:"<strong>Plein emploi</strong> = chômage réduit au frictionnel (≈ 3-5 %)<br>≠ 0 % de chômage<br><br><strong>Sous-emploi</strong> = en emploi mais à temps partiel subi (voudrait travailler plus)<br>→ 4,3 % des actifs occupés en 2024<br>→ N'apparaît PAS dans le taux de chômage",ex:"Allemagne ≈ 3,5 % = proche du plein emploi. France 7,3 % = pas en plein emploi. Et 4,3 % de sous-emploi en plus."},
+  {source:"eco-7-1",num:"7-1",title:"Mesurer le chômage : BIT vs France Travail",def:"<strong>BIT (INSEE)</strong> : 3 critères stricts<br>→ sans emploi + recherche active + disponible<br>→ T4 2024 : 2,3 millions = 7,3 %<br><br><strong>France Travail</strong> : inscrits catégorie A<br>→ T4 2024 : 3,14 millions<br><br>Écart ≈ 800 000 (critères différents)",ex:"Un inscrit France Travail qui ne cherche plus activement = compté par France Travail mais PAS par le BIT. Pour le bac → définition BIT."},
+  {source:"eco-7-1",num:"7-1",title:"Évolution 2015-2024",def:"<strong>2015</strong> : pic à 10,4 %<br><strong>Fin 2022</strong> : plus bas 40 ans (7,1 %)<br><strong>T4 2024</strong> : 7,3 % (quasi stable)<br><br>Taux d'emploi : <strong>68,8 %</strong> (record historique)<br>→ Hausse des seniors (+3,4 pts chez les 60-64 ans, réforme retraites)<br>→ Mais emploi privé stagne en 2024",ex:"Prévisions 2025 : remontée du chômage vers 7,5-8 % (Banque de France). L'emploi privé a détruit 50 100 postes au T4 2024."},
+  {source:"eco-7-2",num:"7-2",title:"Offre et demande de travail",def:"<strong>Offre de travail</strong> = ménages (proposent leur force de travail) = demande d'emploi<br><strong>Demande de travail</strong> = entreprises (cherchent des travailleurs) = offre d'emploi<br><br>Le vocabulaire est <strong>inversé</strong> par rapport au langage courant !",ex:"Un candidat qui dépose son CV = offre de travail. Une entreprise qui publie une annonce = demande de travail."},
+  {source:"eco-7-2",num:"7-2",title:"Les 4 facteurs de la demande de travail",def:"<strong>1.</strong> Demande pour le produit (plus de ventes → plus d'embauches)<br><strong>2.</strong> Productivité (productivité ↑ → moins de travailleurs nécessaires)<br><strong>3.</strong> Substituabilité K/L (machines remplacent les travailleurs)<br><strong>4.</strong> Coût du travail (salaire + cotisations : coût ↑ → embauches ↓)",ex:"Restaurant avec plus de clients → embauche. Usine qui installe des robots → réduit les effectifs. Hausse des cotisations → frein à l'embauche."},
+  {source:"eco-7-2",num:"7-2",title:"Le SMIC",def:"<strong>Salaire Minimum Interprofessionnel de Croissance</strong><br>Prix plancher fixé par l'État<br><br>Nov. 2024 : <strong>11,88 €/h brut</strong> = 1 802 € brut/mois<br><strong>12,4 %</strong> des salariés du privé sont au SMIC<br><br>Revalorisé chaque année (inflation + pouvoir d'achat ouvriers/employés)",ex:"Un employeur ne peut PAS payer moins que 11,88 €/h. Si la productivité d'un salarié est inférieure à ce montant, l'entreprise n'embauche pas (argument classique)."},
+  {source:"eco-7-2",num:"7-2",title:"Contraintes légales et conventionnelles",def:"Le marché du travail est encadré par :<br><strong>• Contraintes légales</strong> : SMIC, 35h, cotisations, droit du licenciement<br><strong>• Contraintes conventionnelles</strong> : conventions collectives, accords de branche<br><strong>• Négociations salariales</strong> : syndicats vs employeurs<br><br>→ Le salaire ne s'ajuste PAS librement",ex:"La convention collective HCR fixe des minima par échelon. Si le SMIC est supérieur au minimum conventionnel, c'est le SMIC qui s'applique."},
+  {source:"eco-7-2",num:"7-2",title:"Demande anticipée et chômage conjoncturel (Keynes)",def:"<strong>Demande anticipée</strong> = prévisions de ventes des entreprises<br><br>Si demande anticipée ↓ → production ↓ → embauches ↓ → chômage ↑<br>→ Revenus ↓ → consommation ↓ → <strong>cercle vicieux</strong><br><br>Chômage <strong>involontaire</strong> : les travailleurs veulent travailler mais ne trouvent pas",ex:"En 2024, les entreprises anticipent une croissance faible (+0,7 %) → l'emploi privé stagne → chômage conjoncturel."},
+  {source:"eco-7-2",num:"7-2",title:"Chômage structurel",def:"Causé par des <strong>imperfections durables</strong> du marché :<br>• Inadéquation des qualifications (mismatch)<br>• Coût du travail élevé (SMIC + cotisations)<br>• Rigidités réglementaires<br>• Trappes à inactivité<br><br>Persiste <strong>même en période de croissance</strong>",ex:"BTP, santé, restauration peinent à recruter alors que 2,3 M de chômeurs. Coexistence postes vacants / chômeurs = inadéquation = structurel."},
+  {source:"eco-7-2",num:"7-2",title:"Classiques vs Keynes",def:"<strong>Classiques :</strong> coût du travail trop élevé → chômage structurel/volontaire → Solution : flexibiliser, baisser charges<br><br><strong>Keynes :</strong> demande anticipée insuffisante → chômage conjoncturel/involontaire → Solution : relance par l'État (dépenses publiques)<br><br>⚠️ Ne JAMAIS inverser les deux !",ex:"Ordonnances Macron 2017 = approche classique (flexibilité). Plan de relance Covid 2020 = approche keynésienne (soutenir la demande)."},
+  {source:"eco-7-3",num:"7-3",title:"Politiques actives vs passives",def:"<strong>Actives</strong> = améliorer le fonctionnement du marché (formation, allègements de cotisations, aides à l'embauche, accompagnement)<br><br><strong>Passives</strong> = atténuer les conséquences du chômage (indemnisation ARE, préretraites, aides sociales, 35h)",ex:"Apprentissage (879 000 contrats 2024) = active. ARE = passive. Allègements 39,4 Md€ = active."},
+  {source:"eco-7-3",num:"7-3",title:"Les politiques actives en détail",def:"<strong>4 outils principaux :</strong><br>1. Formation / apprentissage (réduire l'inadéquation)<br>2. Allègements de cotisations (baisser le coût du travail : 39,4 Md€)<br>3. Aides à l'embauche (primes, contrats aidés)<br>4. Accompagnement (France Travail, 5,7 M inscrits)<br><br>Allègements = approche <strong>classique</strong> (coût du travail)",ex:"Plan « 1 jeune 1 solution » (2020) : aide de 6 000€/apprenti → apprentissage ×3 en 5 ans (295 000 → 879 000)."},
+  {source:"eco-7-3",num:"7-3",title:"Les politiques passives en détail",def:"<strong>4 outils :</strong><br>1. Indemnisation chômage (ARE) = revenu de remplacement<br>2. Préretraites / retraite anticipée = retrait d'activité<br>3. Aides sociales (RSA, prime d'activité)<br>4. Réduction du temps de travail (35h)<br><br>Ne créent <strong>pas</strong> d'emploi, rendent le chômage supportable",ex:"Réforme retraites 2023 (64 ans) = INVERSE d'une politique passive (augmente la pop. active au lieu de la réduire)."},
+  {source:"eco-7-3",num:"7-3",title:"Politique de relance keynésienne",def:"Face au chômage <strong>conjoncturel</strong> :<br><br><strong>Relance budgétaire</strong> (État) : dépenses ↑ → demande ↑ → emploi ↑<br><strong>Relance monétaire</strong> (BCE) : taux ↓ → crédit ↑ → investissement ↑ → emploi ↑<br><br>Effet <strong>multiplicateur</strong> : 1€ dépensé → +1€ de PIB",ex:"Plan France Relance 2020 = 100 Md€ = relance keynésienne massive face au Covid."},
+  {source:"eco-7-3",num:"7-3",title:"Contraintes de la zone euro",def:"La France a <strong>2 contraintes</strong> dans la zone euro :<br><br>1. <strong>Politique monétaire → BCE</strong> (objectif n°1 = stabilité des prix ≈ 2%, PAS emploi)<br>2. <strong>Pacte de stabilité</strong> : déficit ≤ 3% PIB, dette ≤ 60%<br><br>France 2024 : déficit 5,5% → procédure de déficit excessif → marge de relance très limitée",ex:"2020 : règles suspendues pour les plans Covid. 2024 : règles réactivées, France contrainte. BCE : taux à 4% en 2023 (anti-inflation) puis 3,5% sept. 2024."},
+  {source:"eco-7-3",num:"7-3",title:"Diagnostic → politique adaptée",def:"<strong>Structurel</strong> (inadéquation, rigidités) → Politiques <strong>actives</strong> (formation, allègements) = approche classique<br><br><strong>Conjoncturel</strong> (demande insuffisante) → <strong>Relance</strong> (budget + monétaire) = approche keynésienne<br><br><strong>Conséquences sociales</strong> → Politiques <strong>passives</strong> (indemnisation, aides)<br><br>⚠️ Toujours commencer par le <strong>diagnostic</strong>",ex:"France 2024 : actives (apprentissage + allègements) + passives (ARE, RSA) mais relance limitée (déficit 5,5%)."},
+  {source:"eco-8-1",num:"8-1",title:"Importations et exportations",def:"<strong>Exportations</strong> = biens/services vendus à l'étranger (revenus entrants)<br><br><strong>Importations</strong> = biens/services achetés à l'étranger (revenus sortants)<br><br>Le commerce mondial a explosé grâce à la baisse des coûts de transport (conteneurs), de communication (internet) et l'ouverture des frontières (OMC, libre-échange).",ex:"💡 Un iPhone traverse 6 pays avant d'être vendu. Chaque passage de frontière = import/export comptée. Commerce mondial ×4 entre 1990 et 2024."},
+  {source:"eco-8-1",num:"8-1",title:"La segmentation internationale",def:"<strong>Segmentation</strong> = découpage du processus de production en étapes réparties dans différents pays.<br><br>Les entreprises ne produisent plus un bien entier : elles se spécialisent dans un <strong>segment</strong> (R&D, fabrication de composants, assemblage, distribution).<br><br><strong>Produits intermédiaires</strong> (composants) = +50% des échanges mondiaux<br><strong>Produits finis</strong> = prêts à la consommation",ex:"💡 Smartphone : R&D aux USA (forte VA), puces à Taïwan (VA moyenne), assemblage en Chine (faible VA = 30-50€ sur un téléphone à 800€)."},
+  {source:"eco-8-1",num:"8-1",title:"La balance des biens et services",def:"<strong>Solde</strong> = Exportations − Importations<br><br><strong>Excédent</strong> (solde positif) : le pays vend plus qu'il n'achète<br><strong>Déficit</strong> (solde négatif) : le pays achète plus qu'il ne vend<br><br>Comprend les <strong>biens</strong> (marchandises) ET les <strong>services</strong> (tourisme, transport, finance)",ex:"💡 France 2024 : déficit biens = −81,2 Md€ (énergie, électronique) mais excédent services ≈ +35 Md€ (tourisme = 1ère destination mondiale)."},
+  {source:"eco-8-1",num:"8-1",title:"Les IDE (Investissements Directs à l'Étranger)",def:"<strong>IDE</strong> = investissement productif durable d'une entreprise dans un pays étranger (créer une usine, racheter une entreprise).<br><br><strong>2 motivations :</strong><br>1. Réduction des coûts (main-d'œuvre, fiscalité)<br>2. Conquête de nouveaux marchés<br><br>≠ investissement de portefeuille (spéculation boursière)<br><br><strong>Effets :</strong> transferts de technologie, emplois… mais aussi délocalisations et concurrence fiscale.",ex:"💡 IDE entrants mondiaux 2024 = 1 330 Md$. France = 1ère en Europe pour les IDE entrants (1 322 projets). Toyota ouvre des usines en Europe = IDE de conquête de marché."},
+  {source:"eco-8-1",num:"8-1",title:"Les firmes multinationales (FMN)",def:"<strong>FMN</strong> = entreprise possédant au moins une filiale de production à l'étranger.<br><br><strong>Rôle dans le commerce mondial :</strong><br>• Commerce <strong>intra-firme</strong> ≈ 1/3 du commerce mondial (échanges entre filiales)<br>• Organisent la <strong>chaîne de valeur</strong> mondiale (décident où localiser chaque étape)<br>• Favorisent les <strong>transferts de technologie</strong> vers les pays d'accueil",ex:"💡 Apple = FMN : R&D à Cupertino (USA), puces TSMC (Taïwan), assemblage Foxconn (Chine), vente mondiale. Renault : moteurs en France, assemblage en Roumanie."},
+  {source:"eco-8-1",num:"8-1",title:"Les 3 moteurs de la transformation",def:"<strong>1. Baisse des coûts</strong><br>Transport (conteneurs) + communication (internet) → échanges moins chers<br><br><strong>2. Ouverture des frontières</strong><br>OMC, zones de libre-échange (UE) → moins de barrières douanières<br><br><strong>3. Stratégie des FMN</strong><br>Segmentation + IDE + commerce intra-firme → chaînes de valeur mondiales<br><br>⚠️ Conséquence : +50% des échanges = produits <strong>intermédiaires</strong>",ex:"💡 Le conteneur a divisé par 20 le coût du transport. L'OMC a fait baisser les droits de douane de 40% à moins de 5%. Résultat = commerce mondial ×4 en 30 ans."},
+  {source:"eco-8-2",num:"8-2",title:"Le libre-échange",def:"<strong>Libre-échange</strong> = suppression des obstacles aux échanges (droits de douane, quotas, normes).<br><br><strong>Avantages :</strong><br>• Baisse des prix<br>• Variété des produits<br>• Réduction inégalités entre pays<br>• Spécialisation → productivité<br><br><strong>Limites :</strong><br>• Inégalités internes accrues<br>• Dépendance extérieure<br>• Dumping social/environnemental",ex:"💡 CETA (UE-Canada) : 98 % des droits supprimés. Fromages FR +30 % d'exports. Mais crainte du bœuf canadien aux hormones."},
+  {source:"eco-8-2",num:"8-2",title:"Le protectionnisme",def:"<strong>Protectionnisme</strong> = protection des producteurs nationaux contre la concurrence étrangère.<br><br><strong>Objectifs :</strong><br>• Protéger les emplois<br>• Protéger les industries naissantes<br>• Assurer la souveraineté<br>• Générer des recettes (droits de douane)<br><br><strong>Limites :</strong><br>• Hausse des prix<br>• Guerres commerciales<br>• Moindre innovation",ex:"💡 USA 2024 : surtaxe 100 % sur VE chinois. VE à 25 000 $ → 50 000 $ aux USA. Protection industrie US mais prix doublé pour le consommateur."},
+  {source:"eco-8-2",num:"8-2",title:"Les droits de douane (barrières tarifaires)",def:"<strong>Droits de douane</strong> = taxes sur les importations.<br><br>Produit à 100 € + 25 % = <strong>125 €</strong><br>→ Produit national à 120 € devient compétitif<br>→ Consommateur paie plus cher<br>→ État perçoit 25 € de recettes<br><br>En baisse historique (OMC : 40 % → <5 %)<br>Mais <strong>en hausse récente</strong> sur certains secteurs",ex:"💡 UE : 10 % sur voitures + surtaxes 17-38 % sur VE chinois en 2024. VE chinois à 20 000 € → 23 400 à 27 600 € en Europe."},
+  {source:"eco-8-2",num:"8-2",title:"Les barrières non tarifaires (BNT)",def:"<strong>BNT</strong> = obstacles autres que les droits de douane.<br><br><strong>Types :</strong><br>• <strong>Quotas</strong> : limite du volume importé<br>• <strong>Normes</strong> techniques/sanitaires<br>• <strong>Procédures</strong> administratives complexes<br>• <strong>Contenu local</strong> : % de production nationale<br><br>⚠️ En <strong>forte hausse</strong> : 3 000+ nouvelles en 2024 (×5 vs 2015)<br>= nouveau visage du protectionnisme",ex:"💡 Japon : dizaines de contrôles sanitaires par lot alimentaire. Sans droits élevés, quasi rien n'entre = protectionnisme déguisé."},
+  {source:"eco-8-2",num:"8-2",title:"Le débat libre-échange vs protectionnisme",def:"<strong>3 effets du commerce international :</strong><br>✅ Baisse des prix (consommateurs)<br>✅ Réduction des inégalités entre pays<br>⚠️ Accroissement des inégalités internes<br><br>Aucun pays n'est 100 % l'un ou l'autre.<br>→ <strong>Libre-échange encadré</strong> = ouverture + protections ciblées<br><br><strong>Autarcie</strong> = fermeture totale = cas extrême",ex:"💡 UE : 0 % entre membres + 70+ accords de LE avec le monde. Mais surtaxes VE chinois + interdiction bœuf aux hormones = LE encadré."},
+  {source:"eco-8-2",num:"8-2",title:"Les instruments de politique commerciale",def:"<strong>📤 Faciliter :</strong><br>• Réduire les droits de douane<br>• Simplifier les procédures<br>• Signer des accords de LE<br>• Supprimer quotas et taxes<br><br><strong>🚫 Restreindre :</strong><br>• Imposer des droits de douane<br>• Quotas d'importation<br>• Normes strictes<br>• Contenu local<br>• Procédures complexes",ex:"💡 Faciliter : CETA (UE-Canada), JEFTA (UE-Japon). Restreindre : surtaxes US acier 25 %, contenu local Inde 50 %."},
+  {source:"eco-8-3",num:"8-3",title:"L'OMC : missions et organisation",def:"<strong>OMC</strong> = Organisation mondiale du commerce (1995).<br>Succède au GATT (1947).<br><br><strong>3 missions :</strong><br>• Négocier les règles du commerce<br>• Régler les différends (ORD)<br>• Surveiller les politiques commerciales<br><br><strong>164 membres</strong> = 98 % du commerce mondial",ex:"💡 Droits de douane moyens : 40 % (1947) → moins de 5 % aujourd'hui grâce au GATT puis à l'OMC."},
+  {source:"eco-8-3",num:"8-3",title:"Les cycles de négociations (Rounds)",def:"<strong>Rounds</strong> = cycles de négociations multilatérales pour abaisser les barrières commerciales.<br><br><strong>Rounds clés :</strong><br>• 1947 : création du GATT (23 pays)<br>• Uruguay Round (1986-94) : crée l'OMC, étend aux services + propriété intellectuelle<br>• Doha (2001-...) : enlisé, blocage sur l'agriculture<br><br>9 Rounds au total depuis 1947",ex:"💡 Uruguay Round = le plus ambitieux : 123 pays, création de l'OMC, extension aux services (AGCS) et propriété intellectuelle (ADPIC)."},
+  {source:"eco-8-3",num:"8-3",title:"Les principes de l'OMC",def:"<strong>3 principes fondamentaux :</strong><br><br>1️⃣ <strong>Clause NPF</strong> (Nation la Plus Favorisée) : même traitement pour TOUS les pays membres<br><br>2️⃣ <strong>Traitement national</strong> : produit importé traité comme un produit national (pas de discrimination)<br><br>3️⃣ <strong>Réciprocité</strong> : concessions mutuelles entre pays<br><br>⚠️ Exception : accords régionaux (UE) autorisés",ex:"💡 Si la France taxe le vin argentin à 5 %, elle doit appliquer 5 % à TOUS les membres OMC (clause NPF)."},
+  {source:"eco-8-3",num:"8-3",title:"L'Organe de règlement des différends (ORD)",def:"<strong>ORD</strong> = tribunal de l'OMC pour les litiges commerciaux.<br><br><strong>Procédure :</strong><br>1. Consultations amiables (60 j)<br>2. Groupe spécial d'experts<br>3. Appel possible<br>4. Sanctions commerciales si non-conformité<br><br>600+ différends traités depuis 1995<br>⚠️ Paralysé depuis 2019 (blocage US)",ex:"💡 Conflit Airbus/Boeing : l'OMC autorise 7,5 Mds $ de sanctions US contre l'UE. Plus gros litige de l'histoire."},
+  {source:"eco-8-3",num:"8-3",title:"Les défis et limites de l'OMC",def:"<strong>✅ Succès historiques :</strong><br>• Droits de douane ÷8<br>• 600+ différends réglés<br>• 164 pays membres<br><br><strong>❌ Limites actuelles :</strong><br>• ORD paralysé (2019)<br>• Doha enlisé (2001)<br>• Protectionnisme en hausse (×5)<br>• Commerce numérique non régulé<br><br>L'OMC doit s'adapter aux nouveaux enjeux",ex:"💡 Guerre commerciale USA-Chine : les USA imposent des surtaxes unilatérales hors cadre OMC. La Chine riposte. Illustration de la perte d'autorité de l'OMC."},
+  {source:"eco-9-1",num:"9-1",title:"La croissance économique",def:"<strong>Croissance</strong> = augmentation soutenue du <strong>PIB</strong> sur longue période.<br><br><strong>3 sources :</strong><br>• Accumulation du <strong>capital</strong> (investissement)<br>• Augmentation du <strong>travail</strong><br>• <strong>Progrès technique / innovation</strong> (source principale)<br><br>Les <strong>droits de propriété</strong> et le <strong>système financier</strong> incitent à innover et investir.",ex:"💡 PIB mondial : ×4 depuis 1990 (27 000 → 105 000 Mds $). L'essentiel vient du progrès technique (numérique, IA, biotech)."},
+  {source:"eco-9-1",num:"9-1",title:"Le développement durable",def:"<strong>Définition Brundtland (1987)</strong> : répondre aux besoins du présent sans compromettre ceux des générations futures.<br><br><strong>3 piliers :</strong><br>💰 Économique (croissance, emploi)<br>🤝 Social (pauvreté, santé, éducation)<br>🌱 Environnemental (climat, ressources)<br><br><strong>Ressources renouvelables</strong> : solaire, éolien, bois<br><strong>Non renouvelables</strong> : pétrole, gaz, métaux rares",ex:"💡 17 ODD de l'ONU : ODD 1 (pauvreté = social), ODD 8 (travail = économique), ODD 13 (climat = environnemental)."},
+  {source:"eco-9-1",num:"9-1",title:"La transition écologique",def:"Passage vers un modèle durable.<br><br><strong>3 types d'instruments :</strong><br>1️⃣ <strong>Réglementaires</strong> : normes, interdictions, quotas<br>2️⃣ <strong>Économiques</strong> : taxe carbone, marché quotas CO₂ (EU ETS), subventions vertes<br>3️⃣ <strong>Informationnels</strong> : labels, étiquetage, sensibilisation<br><br><strong>Impact</strong> : coûts ↑ à CT mais innovation + compétitivité à LT",ex:"💡 Taxe carbone FR : 44,60 €/t CO₂. Marché EU ETS = 40 % des émissions UE couvertes."},
+  {source:"eco-9-1",num:"9-1",title:"L'économie circulaire",def:"Modèle opposé au <strong>linéaire</strong> (extraire → produire → jeter).<br><br><strong>Principes :</strong><br>♻️ Recyclage<br>🔧 Réparation / réemploi<br>🏭 Éco-conception<br>🌿 Valorisation des déchets<br><br>≠ juste recycler → aussi réparer, éco-concevoir, valoriser",ex:"💡 Loi AGEC (2020) : indice de réparabilité, interdiction destruction invendus. Vinted, BackMarket = économie circulaire."},
+  {source:"eco-9-1",num:"9-1",title:"L'économie collaborative",def:"Partage et mutualisation via <strong>plateformes numériques</strong>.<br><br><strong>Formes :</strong><br>🚗 Mobilité : BlaBlaCar, Getaround<br>🏠 Hébergement : Airbnb<br>🛠️ Services : crowdfunding, TaskRabbit<br><br><strong>✅</strong> Moins de gaspillage, prix réduits<br><strong>⚠️</strong> Uberisation, concurrence déloyale, fiscalité floue",ex:"💡 BlaBlaCar : 100M utilisateurs, ~1,6M tonnes CO₂ évitées/an. Mais Uber = tensions avec taxis (précarité)."},
+  {source:"eco-9-1",num:"9-1",title:"L'ESS (économie sociale et solidaire)",def:"Organisations à <strong>utilité sociale</strong> + gouvernance démocratique + lucrativité limitée.<br><br><strong>5 acteurs :</strong><br>1. Associations (1,5M en FR)<br>2. Coopératives (SCOP = 1 personne = 1 voix)<br>3. Mutuelles<br>4. Fondations<br>5. Entreprises sociales<br><br>= 10 % emploi FR, 200 000 structures",ex:"💡 SCOP : salariés = associés majoritaires. Ex. : Biocoop, groupe Up. 1 personne = 1 voix ≠ 1 action = 1 voix."},
+  {source:"eco-9-1",num:"9-1",title:"Les biens publics mondiaux",def:"Biens <strong>non rivaux</strong> + <strong>non excluables</strong>.<br><br><strong>Exemples :</strong><br>🌍 Climat → Accords de Paris<br>🐟 Biodiversité / Océans<br>💊 Santé mondiale → COVAX<br>📚 Connaissance → Wikipédia<br><br><strong>Problème</strong> : passager clandestin (profiter sans contribuer)<br><strong>Solution</strong> : coopération internationale",ex:"💡 Accords de Paris (2015) : 196 pays, objectif +1,5 °C. Mais USA retirés en 2017 = passager clandestin."},
+  {source:"eco-9-2",num:"9-2",title:"La pauvreté absolue",def:"<strong>Définition</strong> : ne pas pouvoir satisfaire ses <strong>besoins fondamentaux</strong> (alimentation, logement, santé).<br><br><strong>Seuil mondial</strong> : <strong>2,15 $/jour</strong> en PPA (Banque mondiale).<br><br><strong>Évolution</strong> :<br>• 1990 : 38 % de la pop. mondiale<br>• 2023 : 8,5 % (700 M)<br>→ +1 milliard de personnes sorties de l'extrême pauvreté en 30 ans",ex:"💡 Chine : 750 M de pauvres absolus en 1990 → quasi 0 en 2023 grâce à 9 %/an de croissance."},
+  {source:"eco-9-2",num:"9-2",title:"La pauvreté relative",def:"<strong>Définition</strong> : vivre nettement <strong>en dessous du revenu médian</strong> de son pays.<br><br><strong>Seuil France</strong> : 60 % du médian = ~<strong>1 158 €/mois</strong> (2023).<br><br><strong>Clé</strong> : peut <strong>augmenter même si le pays s'enrichit</strong>, car elle mesure les <strong>inégalités</strong>, pas les besoins vitaux.",ex:"💡 France : 14,4 % de pauvres relatifs (9,1 M). Taux stable malgré la croissance car les inégalités persistent."},
+  {source:"eco-9-2",num:"9-2",title:"Croissance et pauvreté",def:"<strong>Effets positifs</strong> :<br>• Emplois ↑ → revenus ↑ → pauvreté absolue ↓<br>• Recettes fiscales ↑ → services publics financés<br><br><strong>Limites</strong> :<br>• Répartition inégale → inégalités ↑<br>• Pauvreté relative stable si non inclusive<br><br>→ <strong>Nécessaire mais pas suffisante</strong>",ex:"💡 Inde : pauvreté absolue 45 % → 12 %, mais 1 % détient 40 % des richesses."},
+  {source:"eco-9-2",num:"9-2",title:"Éducation et capital humain",def:"<strong>Capital humain</strong> : connaissances + compétences acquises par éducation/formation.<br><br><strong>Rendement</strong> : <strong>+10 %</strong> de revenu par année de scolarité.<br><br><strong>Effets</strong> :<br>• Productivité ↑ → croissance ↑<br>• Externalités positives (santé, innovation)<br>• Mobilité sociale → sortir de la pauvreté",ex:"💡 Corée du Sud : PIB/hab = Ghana en 1960. Éducation massive → 13e économie mondiale."},
+  {source:"eco-9-2",num:"9-2",title:"Redistribution et inégalités",def:"<strong>3 instruments</strong> :<br><br>1️⃣ <strong>Fiscalité progressive</strong> : taux ↑ avec revenus<br>2️⃣ <strong>Transferts sociaux</strong> : RSA, allocations, APL<br>3️⃣ <strong>Services publics</strong> : école, santé, logement social<br><br>→ Réduit la pauvreté de 22 % à 14,4 % en France",ex:"💡 France : la redistribution sort ~5 M de personnes de la pauvreté (-8 points)."},
+];
+
+
+let mode='all',deck=[],idx=0;
+const KEY='rev-économie-ratings';
+let ratings={};
+try{const r=localStorage.getItem(KEY);if(r)ratings=JSON.parse(r)}catch{}
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function setMode(m){
+  mode=m;
+  document.getElementById('tabAll').classList.toggle('active',m==='all');
+  document.getElementById('tabReview').classList.toggle('active',m==='review');
+  if(m==='all'){deck=shuffle(allCards);document.getElementById('subtitle').textContent='Mode aléatoire — toutes les flashcards'}
+  else{deck=shuffle(allCards.filter((_,i)=>{const r=ratings[i];return!r||r==='red'||r==='yellow'}));document.getElementById('subtitle').textContent='Mode ciblé — flashcards rouges et jaunes'}
+  idx=0;
+  if(deck.length===0){document.getElementById('cardArea').style.display='none';document.getElementById('emptyMsg').style.display='block'}
+  else{document.getElementById('cardArea').style.display='block';document.getElementById('emptyMsg').style.display='none';load()}
+  updateStats();
+}
+
+function load(){
+  if(!deck.length)return;
+  const c=deck[idx];
+  const num=c.num;
+  document.getElementById('fcSrc').textContent='Fiche '+num;
+  document.getElementById('fcSrc2').textContent='Fiche '+num;
+  document.getElementById('fcTitle').textContent=c.title;
+  document.getElementById('fcDef').innerHTML=c.def;
+  document.getElementById('fcEx').innerHTML='💡 '+c.ex;
+  document.getElementById('fcCnt').textContent=(idx+1)+' / '+deck.length;
+  document.getElementById('card').classList.remove('flipped');
+}
+
+function flip(){document.getElementById('card').classList.toggle('flipped')}
+function next(){idx=(idx+1)%deck.length;load()}
+function prev(){idx=(idx-1+deck.length)%deck.length;load()}
+
+function rate(c){
+  // Find original index in allCards
+  const card=deck[idx];
+  const origIdx=allCards.findIndex(x=>x.source===card.source&&x.title===card.title);
+  if(origIdx>=0)ratings[origIdx]=c;
+  try{localStorage.setItem(KEY,JSON.stringify(ratings))}catch{}
+  updateStats();next();
+}
+
+function updateStats(){
+  const vals=Object.values(ratings);
+  document.getElementById('sG').textContent=vals.filter(v=>v==='green').length;
+  document.getElementById('sY').textContent=vals.filter(v=>v==='yellow').length;
+  document.getElementById('sR').textContent=vals.filter(v=>v==='red').length;
+}
+
+setMode('all');
+</script>
+</body>
+</html>
